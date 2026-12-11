@@ -25,6 +25,10 @@ Dialog {
     // An account is stored, but for a different backend than the selected one:
     // saving will replace it and wipe the sync pairs.
     property bool switchesBackend: false
+    // An rclone.conf exists but cannot be read (usually its password is no
+    // longer available). Saving creates the account anew; removing it has to
+    // stay possible, because that is the way out when saving refuses.
+    property bool configUnreadable: false
 
     // What the stored account points at, kept to notice an edit of it.
     property string storedUrl: ""
@@ -111,7 +115,7 @@ Dialog {
         PullDownMenu {
             MenuItem {
                 text: qsTr("Remove account")
-                visible: page.accountExists
+                visible: page.accountExists || page.configUnreadable
                 onClicked: remorse.execute(qsTr("Removing account and all sync pairs"), function() {
                     python.removeAccount();
                 })
@@ -169,6 +173,16 @@ Dialog {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
                 text: qsTr("With 2FA the server issued a login token; the password itself is not stored. Enter it again only to re-authenticate.")
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: page.configUnreadable
+                wrapMode: Text.WordWrap
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.errorColor
+                text: qsTr("The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.")
             }
 
             Label {
@@ -284,6 +298,7 @@ Dialog {
         function loadFields(backendId) {
             call('backend_manager.get_fields', [backendId], function(fieldDefs) {
                 call('config_manager.get_account_summary', [], function(summary) {
+                    page.configUnreadable = !!(summary && summary.error);
                     var values = {};
                     for (var i = 0; i < fieldDefs.length; i++) {
                         var f = fieldDefs[i];

@@ -4,52 +4,57 @@
 <context>
     <name>AccountPage</name>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="85"/>
+        <location filename="../qml/pages/AccountPage.qml" line="117"/>
         <source>Remove account</source>
         <translation>Konto entfernen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="87"/>
+        <location filename="../qml/pages/AccountPage.qml" line="119"/>
         <source>Removing account and all sync pairs</source>
         <translation>Entferne Konto und alle Sync-Paare</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="99"/>
+        <location filename="../qml/pages/AccountPage.qml" line="131"/>
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="100"/>
+        <location filename="../qml/pages/AccountPage.qml" line="132"/>
         <source>Account</source>
         <translation>Konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="105"/>
+        <location filename="../qml/pages/AccountPage.qml" line="137"/>
         <source>Backend</source>
         <translation>Backend</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="143"/>
+        <location filename="../qml/pages/AccountPage.qml" line="175"/>
         <source>With 2FA the server issued a login token; the password itself is not stored. Enter it again only to re-authenticate.</source>
         <translation>Bei 2FA hat der Server einen Login-Token ausgestellt; das Passwort selbst wird nicht gespeichert. Nur zur erneuten Anmeldung wieder eingeben.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="315"/>
+        <location filename="../qml/pages/AccountPage.qml" line="185"/>
+        <source>The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="374"/>
         <source>Account removed</source>
         <translation>Konto entfernt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="314"/>
+        <location filename="../qml/pages/AccountPage.qml" line="373"/>
         <source>Account removed, %1 sync pair(s) deleted</source>
         <translation>Konto entfernt, %1 Sync-Paar(e) gelöscht</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="153"/>
+        <location filename="../qml/pages/AccountPage.qml" line="195"/>
         <source>Switching to another backend replaces the stored account and deletes all sync pairs - they point at the old server.</source>
         <translation>Ein Wechsel des Backends ersetzt das gespeicherte Konto und löscht alle Sync-Paare - sie zeigen auf den alten Server.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="163"/>
+        <location filename="../qml/pages/AccountPage.qml" line="205"/>
         <source>Changing the server or user means another account: all sync pairs and the stored sync state are deleted, because they describe the previous one.</source>
         <translation>Ein Wechsel von Server oder Benutzer bedeutet ein anderes Konto: Alle Sync-Paare und der gespeicherte Sync-Zustand werden gelöscht, da sie zum vorherigen Konto gehören.</translation>
     </message>
@@ -214,33 +219,44 @@
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="51"/>
+        <source>Filen email address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BackendFields.qml" line="54"/>
+        <source>API key</source>
+        <extracomment>Account form, Filen. The key that authenticates Ferry with the Filen service.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BackendFields.qml" line="56"/>
         <source>Password</source>
         <translation>Passwort</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="54"/>
+        <location filename="../qml/pages/BackendFields.qml" line="59"/>
         <source>Password or app password (with 2FA)</source>
         <extracomment>Account form, Nextcloud. An &quot;app password&quot; is Nextcloud&apos;s own term for the separate password a server with two-factor authentication issues per application.</extracomment>
         <translation>Passwort oder App-Passwort (bei 2FA)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="56"/>
+        <location filename="../qml/pages/BackendFields.qml" line="61"/>
         <source>Two-factor authentication (2FA)</source>
         <translation>Zwei-Faktor-Authentifizierung (2FA)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="59"/>
+        <location filename="../qml/pages/BackendFields.qml" line="64"/>
         <source>One-time code (OTP)</source>
         <extracomment>Account form, Seafile. OTP: the one-time code from an authenticator app.</extracomment>
         <translation>Einmalcode (OTP)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="61"/>
+        <location filename="../qml/pages/BackendFields.qml" line="66"/>
         <source>Accept self-signed certificates</source>
         <translation>Selbstsignierte Zertifikate akzeptieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="76"/>
+        <location filename="../qml/pages/BackendFields.qml" line="81"/>
         <source>The server address, or the full WebDAV URL if you know it - Ferry completes a plain server address with the WebDAV path of your account.
 Example: https://cloud.example.com/remote.php/dav/files/USERID</source>
         <extracomment>Account form, Nextcloud. The example URL is a technical address - only USERID stands for something the user fills in.</extracomment>
@@ -248,7 +264,7 @@ Example: https://cloud.example.com/remote.php/dav/files/USERID</source>
 Beispiel: https://cloud.example.com/remote.php/dav/files/USERID</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="79"/>
+        <location filename="../qml/pages/BackendFields.qml" line="84"/>
         <source>The full address of the WebDAV share, including the path it is served under. A port only where it is not the default of the scheme (https://dav.example.com:8443/dav).
 Without a scheme Ferry uses https - put http:// in front of the address for a server without TLS, which sends the password in the clear.</source>
         <extracomment>Account form, plain WebDAV. The two example addresses and the scheme names https/http are technical and stay as they are.</extracomment>
@@ -256,7 +272,13 @@ Without a scheme Ferry uses https - put http:// in front of the address for a se
 Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der Server kein TLS beherrscht; Passwort wird dann im Klartext übertragen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="82"/>
+        <location filename="../qml/pages/BackendFields.qml" line="87"/>
+        <source>Required. Create it with the Filen CLI: log in there and run &quot;filen export-api-key&quot;. With the key Ferry does not log in itself, so it works with two-factor authentication as well. After changing the Filen password, export a new key.</source>
+        <extracomment>Account form, Filen. &quot;filen export-api-key&quot; is a command and has to stay exactly as it is.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BackendFields.qml" line="90"/>
         <source>Only for a server whose certificate no public authority signed. Ferry then accepts any certificate. Use it only on a server you know.</source>
         <extracomment>Account form, warning below the certificate switch. Shown for every backend that speaks TLS.</extracomment>
         <translation>Angeschaltet ignoriert Ferry Zertifikatsprüfungen am Server und akzeptiert auch self-signed Zertifikate. Verwende dies nur bei einem Server, dem du vertraust.</translation>

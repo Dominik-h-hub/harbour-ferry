@@ -13,6 +13,7 @@ import json
 import os
 import re
 import threading
+import time
 
 import backend_manager
 import common
@@ -830,6 +831,73 @@ def _prepare_account(backend, values, params, insecure_tls):
     return (prepared or params), step
 
 
+def _unreadable_config_replaceable():
+    """Whether an rclone.conf that cannot be read may be replaced.
+
+    Returns (ok, message, detail). Only one situation is safe: rclone itself
+    reported that it cannot decrypt the file, and the password Ferry will
+    encrypt the new file with is one that stays. Everything else keeps the
+    file as it is:
+
+    - Sailfish Secrets did not answer. The password may still be there; a
+      new one would go to the file fallback, and Secrets' old value would
+      replace it on the next start - the new configuration would be
+      unreadable as well (credential_store.config_password_state).
+    - The file is not encrypted, or rclone failed for another reason (a
+      timeout, a missing binary). The configuration is probably fine, and
+      replacing it would throw away a working account.
+    """
+    if not is_config_encrypted():
+        return (False, "The stored configuration could not be read.",
+                "It is not encrypted, so this is not a password problem."
+                " Remove the account (pull-down menu) and set it up again.")
+    state = credential_store.config_password_state()
+    log("unreadable rclone.conf: config password %s" % state)
+    if state == "unavailable":
+        return (False, "The password of the stored configuration is not"
+                       " accessible in this session.",
+                "Sailfish Secrets did not answer. Close Ferry, start it from"
+                " the app grid and try again. Nothing was changed.")
+    if state == "missing":
+        # Every store was asked and none holds a password: the old file can
+        # never be decrypted again, and the new one gets a fresh password
+        # in the store that answered.
+        return True, "", ""
+    rc, out = _run_rclone(["config", "dump"], timeout=30, log_args=False)
+    if rc == 0:
+        invalidate_config_cache()
+        return (False, "The stored configuration can be read again.",
+                "Open the account page again to edit the account."
+                " Nothing was changed.")
+    if any(marker in out.lower() for marker in _CONFIG_MARKERS):
+        # A password is stored but it does not fit this file. The new file
+        # is encrypted with the stored one, so the two belong together again.
+        return True, "", ""
+    return (False, _friendly_error(out, "The stored configuration could not"
+                                        " be read."),
+            "Nothing was changed. " + out[:300])
+
+
+def _set_aside_unreadable_config():
+    """Rename an rclone.conf that cannot be decrypted, so a new one can be
+    written. Kept as a backup instead of deleted - should the password turn
+    up again, the old account is still there.
+
+    Returns (ok, detail).
+    """
+    path = rclone_conf_path()
+    backup = "%s.unreadable-%s" % (path, time.strftime("%Y%m%d-%H%M%S"))
+    try:
+        os.rename(path, backup)
+    except OSError as e:
+        log("could not set aside unreadable rclone.conf: %s" % e)
+        return False, str(e)
+    invalidate_config_cache()
+    log("unreadable rclone.conf moved to %s" % backup)
+    return True, ("the previous configuration could not be decrypted and"
+                  " was kept as %s" % os.path.basename(backup))
+
+
 def setup_and_test(backend_id, values):
     """Save the account and run the connection test.
 
@@ -845,6 +913,20 @@ def setup_and_test(backend_id, values):
         # 'rclone config update' cannot change a remote's type, so switching
         # the account to another backend means recreating it from scratch.
         existing = get_account_summary() or {}
+        # The stored rclone.conf exists but cannot be read (usually its
+        # password is no longer available from Sailfish Secrets). An error
+        # summary is not an account: treating it as one sent the form into
+        # 'rclone config update', which has to decrypt the very file it
+        # cannot read and fails every time. It is handled as a new account
+        # instead; the file is set aside once the input is complete.
+        unreadable = bool(existing.get("error"))
+        if unreadable:
+            ok, message, detail = _unreadable_config_replaceable()
+            if not ok:
+                steps.append({"title": "Read stored configuration",
+                              "ok": False, "detail": detail})
+                return _result(False, message, detail, steps)
+            existing = {}
         stored_type = existing.get("backend") or ""
         switching = bool(stored_type) \
             and stored_type != backend.BACKEND["rclone_type"]
@@ -859,6 +941,32 @@ def setup_and_test(backend_id, values):
             return _result(False, "Please fill in: %s" % ", ".join(missing),
                            "", steps)
         steps.append({"title": "Check input", "ok": True, "detail": "complete"})
+
+        if unreadable:
+            # The user is entering the full account right now, so the
+            # unreadable file is renamed and the remote created from scratch.
+            # Sync pairs are kept: re-entering the same account must not
+            # cost them.
+            ok, detail = _set_aside_unreadable_config()
+            steps.append({"title": "Replace unreadable configuration",
+                          "ok": ok, "detail": detail})
+            if not ok:
+                return _result(False, "The stored configuration could not"
+                               " be replaced", detail, steps)
+            # The pairs stay, but not what bisync remembers about the remote
+            # side: whether this is the same server and user cannot be
+            # checked against an unreadable file. Stale listings against
+            # another server read as "everything was deleted there" and
+            # would be carried over to the device; without them the next
+            # run is a resync, a union copy that deletes nothing.
+            try:
+                import sync_engine
+                sync_engine.reset_state()
+                steps.append({"title": "Reset sync state", "ok": True,
+                              "detail": "sync pairs kept - their next run"
+                                        " compares both sides from scratch"})
+            except Exception as e:
+                log("clearing the bisync state failed: %s" % e)
 
         # Before the first connection: the seafile state machine already logs
         # in to fetch its auth token, and the connection test at the end runs
