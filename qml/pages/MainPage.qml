@@ -15,6 +15,7 @@ import io.thp.pyotherside 1.5
 
 Page {
     id: page
+    allowedOrientations: Orientation.All
 
     property int currentTab: 0
     property bool loading: false
@@ -434,6 +435,7 @@ Page {
     Component {
         id: newLibraryDialog
         Dialog {
+            allowedOrientations: Orientation.All
             property string libraryName: nameField.text
 
             Column {

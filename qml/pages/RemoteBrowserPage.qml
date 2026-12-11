@@ -15,6 +15,7 @@ import io.thp.pyotherside 1.5
 
 Page {
     id: page
+    allowedOrientations: Orientation.All
 
     property string remotePath: ""
     property bool loading: false
@@ -291,6 +292,7 @@ Page {
     Component {
         id: libraryPasswordDialog
         Dialog {
+            allowedOrientations: Orientation.All
             property string library: ""
             property string libraryPassword: passwordField.text
 
@@ -323,6 +325,7 @@ Page {
     Component {
         id: newFolderDialog
         Dialog {
+            allowedOrientations: Orientation.All
             property string folderName: nameField.text
 
             Column {
@@ -347,6 +350,7 @@ Page {
     Component {
         id: renameDialog
         Dialog {
+            allowedOrientations: Orientation.All
             property string oldName: ""
             property string newName: renameField.text.trim()
 

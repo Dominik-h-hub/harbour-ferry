@@ -9,6 +9,7 @@
 # - Summary of changes
 
 * Fri Dec 11 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-1
+- ADDED: landscape mode - all pages can be rotated
 - ADDED: Filen backend support (email, password and API key from the Filen CLI - works with 2FA)
 - FIX: an account whose stored configuration can no longer be decrypted can be set up again
 

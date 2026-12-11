@@ -13,6 +13,7 @@ import io.thp.pyotherside 1.5
 
 Page {
     id: page
+    allowedOrientations: Orientation.All
 
     property bool running: false
     property string summary: ""

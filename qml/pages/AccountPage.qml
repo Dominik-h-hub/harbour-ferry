@@ -15,6 +15,7 @@ import io.thp.pyotherside 1.5
 
 Dialog {
     id: page
+    allowedOrientations: Orientation.All
 
     property var backends: []
     property var fields: []

@@ -21,6 +21,7 @@ import io.thp.pyotherside 1.5
 
 Page {
     id: page
+    allowedOrientations: Orientation.All
 
     property string localPath: ""
     property string mode: "files"
