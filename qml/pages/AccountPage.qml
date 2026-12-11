@@ -54,9 +54,37 @@ Dialog {
                 ? page.backends[backendCombo.currentIndex].terms : ({})
     }
 
-    canAccept: page.valuesRev >= 0
-               && !!formValues["url"] && !!formValues["user"]
-               && (accountExists || !!formValues["pass"])
+    canAccept: page.valuesRev >= 0 && page.requiredFilled()
+
+    // Whether a field has to be filled before the form can be saved. A
+    // backend says so per field ("required": true always, "new" only for a
+    // new account - an empty secret on an existing one keeps the stored
+    // value). Without that key the old rule applies: url and user always,
+    // the password for a new account. Filen needs the explicit form, it has
+    // no url field at all.
+    function fieldRequired(field) {
+        if (field.required !== undefined) {
+            return field.required === true
+                   || (field.required === "new" && !page.accountExists);
+        }
+        if (field.key === "url" || field.key === "user") {
+            return true;
+        }
+        return field.key === "pass" && !page.accountExists;
+    }
+
+    function requiredFilled() {
+        if (page.fields.length === 0) {
+            return false;
+        }
+        for (var i = 0; i < page.fields.length; i++) {
+            var f = page.fields[i];
+            if (page.fieldRequired(f) && !page.formValues[f.key]) {
+                return false;
+            }
+        }
+        return true;
+    }
 
     // Replace (not push): the dialog leaves the stack, so 'back' on the
     // result page lands on the settings/main page again.
@@ -213,12 +241,28 @@ Dialog {
 
     Component {
         id: passwordComponent
-        PasswordField {
+        Column {
             width: column.width
-            label: backendFields.label(field)
-            placeholderText: backendFields.placeholder(field)
-            text: page.formValues[field.key] || ""
-            onTextChanged: page.setValue(field.key, text)
+
+            PasswordField {
+                width: parent.width
+                label: backendFields.label(field)
+                placeholderText: backendFields.placeholder(field)
+                text: page.formValues[field.key] || ""
+                onTextChanged: page.setValue(field.key, text)
+            }
+
+            // Same as below the text fields: Filen's API key needs a word on
+            // where it comes from. Nothing is drawn without a description.
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: !!backendFields.description(field)
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.secondaryHighlightColor
+                text: backendFields.description(field)
+            }
         }
     }
 

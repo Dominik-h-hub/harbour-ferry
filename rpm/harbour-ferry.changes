@@ -8,6 +8,9 @@
 # * date Author's Name <author's email> version-release
 # - Summary of changes
 
+* Fri Dec 11 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-1
+- ADDED: Filen backend support (email, password and API key from the Filen CLI - works with 2FA)
+
 * Mon Nov 2 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.6-1
 - CHANGED: sync pairs in the local syncs - sorted by name
 - ADDED: rename files and folders in the remote browser

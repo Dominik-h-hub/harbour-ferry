@@ -32,6 +32,15 @@ log = common.make_logger("config")
 REMOTE_NAME = "ferry"
 _MAX_STATE_STEPS = 12
 
+# rclone options that hold a secret and go through --obscure. Most backends
+# call the password "pass"; rclone's filen backend calls it "password" and
+# has an "api_key" next to it. A secret written without --obscure would be
+# stored as given - and rclone, which reveals it on use, could not read it.
+_SECRET_OPTIONS = ("pass", "password", "api_key")
+
+# The rclone options a stored login password may sit under (see above).
+_PASSWORD_OPTIONS = ("pass", "password")
+
 
 def _status(message):
     """Push a progress message to the UI and the log."""
@@ -232,7 +241,7 @@ def _run_config_state_machine(backend, params, values, update):
     for key, value in params.items():
         base.append("%s=%s" % (key, value))
     base += ["--non-interactive"]
-    if "pass" in params:
+    if any(key in params for key in _SECRET_OPTIONS):
         base += ["--obscure"]
 
     log("config state machine start (update=%s, options: %s)"
@@ -361,7 +370,11 @@ def get_account_password():
     if rc != 0:
         return result
     remote = (_parse_json(out) or {}).get(REMOTE_NAME) or {}
-    obscured = remote.get("pass", "")
+    obscured = ""
+    for key in _PASSWORD_OPTIONS:
+        if remote.get(key):
+            obscured = remote[key]
+            break
     if not obscured:
         result["token_only"] = bool(remote.get("auth_token"))
         log("no stored password in config (token_only=%s)" % result["token_only"])
@@ -756,6 +769,27 @@ def _account_identity_changed(backend, existing, params):
         != _account_identity(backend, params.get("url"), params.get("user"))
 
 
+def _required_form_fields(backend, update):
+    """The form keys that must be filled before the account is written.
+
+    A field says so with "required" (True: always, "new": only while no
+    account is stored - an empty secret on an update keeps the stored one).
+    Without that key the old rule applies, which is the one the account form
+    has always enforced: the password for a new account. url and user are
+    checked on the rclone side by the caller, so they are left out here.
+    """
+    keys = []
+    for field in backend.BACKEND.get("config_fields", []):
+        key = field.get("key")
+        if key in ("url", "user"):
+            continue
+        required = field.get("required",
+                             "new" if key == "pass" else False)
+        if required is True or (required == "new" and not update):
+            keys.append(key)
+    return keys
+
+
 def _account_info():
     """Account fields for the result page; never raises, empty when unknown."""
     try:
@@ -817,8 +851,8 @@ def setup_and_test(backend_id, values):
         update = bool(existing) and not switching
 
         missing = [k for k in ("url", "user") if not params.get(k)]
-        if not update and not values.get("pass"):
-            missing.append("pass")
+        missing += [k for k in _required_form_fields(backend, update)
+                    if k not in missing and values.get(k) in (None, "")]
         if missing:
             steps.append({"title": "Check input", "ok": False,
                           "detail": "missing: %s" % ", ".join(missing)})

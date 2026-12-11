@@ -29,7 +29,7 @@ Ferry Sync is a native file sync and cloud browser app for Sailfish OS: connect 
 - **Upload only (one-way)** (`rclone copy`) per sync pair — pushes a local folder to the remote and never deletes anything there; for camera or document backups
 - **Download only (one-way)** (`rclone copy`) per sync pair — pulls a remote folder onto the device and never deletes anything locally
 - **Do not transfer again** (option for one-way pairs) — files already transferred are remembered and not transferred again
-- **Currently implemented backends**: **Seafile**, **Nextcloud**, **WebDAV**, **pCloud**, **SFTP** and **FTP/FTPS**
+- **Currently implemented backends**: **Seafile**, **Nextcloud**, **WebDAV**, **pCloud**, **Filen**, **SFTP** and **FTP/FTPS**
 - **Remote browser**: navigate your libraries/folders, create folders, upload, download, rename and delete
 - **Open files directly on the device**: built-in text viewer, text editor and image viewer
 - **file browser for uploads and sync pairs** — every folder below home, the SD card and the file system root; hidden files on demand, all file types, multi-select
@@ -85,6 +85,19 @@ Upload-only pairs are not affected; download-only pairs compare sizes too,
 so a server-side edit that keeps the size is not downloaded. A self-signed
 certificate is accepted
 via the switch in the account form.
+
+### Backend: Filen
+
+[Filen](https://filen.io) is end-to-end encrypted and has no WebDAV or FTP
+access, so Ferry uses rclone's native `filen` backend. The account form asks
+for three things: the email address, the password and an **API key**. The
+key is required by the bundled rclone and comes from the
+[Filen CLI](https://github.com/FilenCloudDienste/filen-cli): log in there and
+run `filen export-api-key`. With the key no interactive login takes place,
+so accounts with two-factor authentication work the same way as accounts
+without. After changing the Filen password, export a new key and enter it in
+the account form. Filen keeps modification times, so a conflict in a two-way
+pair is resolved in favour of the newer file.
 
 ## Supported Backends
 
