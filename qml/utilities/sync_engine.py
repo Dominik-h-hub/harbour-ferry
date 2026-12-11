@@ -165,7 +165,110 @@ def _exclusive_run():
         finally:
             _lock_depth -= 1
             if _lock_depth == 0:
+                # Whatever ended the run - normally, by an error or by the
+                # caller going away - nothing is running any more.
+                _clear_run_state()
                 _release_file_lock()
+
+
+# What the current run is doing: the pair being synced and the pairs still
+# waiting for their turn. The UI used to know only what the sync-status
+# events told it, and rebuilding its list (every 30 s, and after each pair)
+# reset every pair to "not running" - a pair still uploading a large file
+# showed the green tick of its previous run. With this the UI can ask.
+#
+# The state is also written to a file, because the timer helper runs in a
+# process of its own and its runs were invisible to the app. The file names
+# the process that wrote it; run_state() only believes it while that process
+# is alive, so a killed run leaves nothing behind that looks like a sync.
+_state_lock = threading.Lock()
+_run_state = {"running": "", "queued": []}
+
+
+# A state file is refreshed at least at the start of every pair, and one pair
+# never runs longer than its passes allow - anything older is a leftover.
+_RUN_STATE_MAX_AGE = 2 * RUN_TIMEOUT + STOP_GRACE
+
+
+def _run_state_path():
+    return os.path.join(common.data_dir(), "run-state.json")
+
+
+def _publish_run_state():
+    """Write the in-process state to the file (caller holds _state_lock)."""
+    path = _run_state_path()
+    try:
+        if not _run_state["running"] and not _run_state["queued"]:
+            if os.path.exists(path):
+                os.remove(path)
+            return
+        os.makedirs(common.data_dir(), exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"pid": os.getpid(), "updated": time.time(),
+                       "running": _run_state["running"],
+                       "queued": list(_run_state["queued"])}, f)
+        os.replace(tmp, path)
+    except OSError as e:
+        log("could not write the run state: %s" % e)
+
+
+def _set_run_state(running=None, queued=None, dequeue=None):
+    with _state_lock:
+        if running is not None:
+            _run_state["running"] = running
+        if queued is not None:
+            _run_state["queued"] = list(queued)
+        if dequeue and dequeue in _run_state["queued"]:
+            _run_state["queued"].remove(dequeue)
+        _publish_run_state()
+
+
+def _clear_run_state():
+    _set_run_state(running="", queued=[])
+
+
+def _pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+    return True
+
+
+def run_state():
+    """{"running": pair id or "", "queued": [pair ids], "external": bool}.
+
+    "external" marks a run of another process (the timer helper or the
+    command line) - the app gets no events from those, so the UI polls
+    this more often while it is set.
+    """
+    with _state_lock:
+        if _run_state["running"] or _run_state["queued"]:
+            return {"running": _run_state["running"],
+                    "queued": list(_run_state["queued"]), "external": False}
+    try:
+        with open(_run_state_path(), encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {"running": "", "queued": [], "external": False}
+    pid = data.get("pid")
+    try:
+        age = time.time() - float(data.get("updated") or 0)
+    except (TypeError, ValueError):
+        age = _RUN_STATE_MAX_AGE + 1
+    if pid == os.getpid() or not isinstance(pid, int) or not _pid_alive(pid) \
+            or age > _RUN_STATE_MAX_AGE:
+        # Our own leftover, or the writer is gone (killed mid-run). The age
+        # covers a pid that was reused by another process since.
+        return {"running": "", "queued": [], "external": False}
+    return {"running": str(data.get("running") or ""),
+            "queued": [str(q) for q in (data.get("queued") or [])],
+            "external": True}
 
 
 # Without pyotherside the UI events are logged instead - useful on a dev
@@ -764,7 +867,15 @@ def run_pair(pair_id, force=False, check_network=True):
         pair = sync_pairs.get_pair(pair_id)
     try:
         with _exclusive_run():
-            return _run_pair_locked(pair, force)
+            try:
+                return _run_pair_locked(pair, force)
+            except Exception as e:
+                # Without this the UI would show the pair as running until
+                # the page is reloaded.
+                log("pair %s: unexpected error: %s" % (pair_id, e))
+                _send("sync-status", {"pair": pair_id, "running": False,
+                                      "ok": False, "message": str(e)})
+                raise
     except _RunLockBusy:
         # A run is already in progress here or in the timer helper; the
         # pair keeps its previous state - no error, no notification.
@@ -778,7 +889,10 @@ def _run_pair_locked(pair, force):
     pair_id = pair["id"]
     mode = sync_pairs.pair_mode(pair)
     two_way = (mode == sync_pairs.MODE_BISYNC)
-    _send("sync-status", {"pair": pair_id, "running": True, "message": "Syncing..."})
+    _set_run_state(running=pair_id, dequeue=pair_id)
+    _send("sync-status", {"pair": pair_id, "running": True,
+                          "name": sync_pairs.display_name(pair),
+                          "message": "Syncing..."})
     log("=== sync run start: %s %r (%s %s) %s %s %s force=%s ==="
         % (pair_id, sync_pairs.display_name(pair), mode, pair["type"],
            pair["local"],
@@ -1046,6 +1160,7 @@ def _finish_run(pair_id, timestamp, ok, message, extra_fields):
                 % pair_id)
         else:
             notify.send("Ferry: sync failed", "%s: %s" % (name, message))
+    _set_run_state(running="")
     _send("sync-status", {"pair": pair_id, "running": False,
                           "ok": ok, "message": message})
     return pair if pair else {"ok": ok, "message": message}
@@ -1079,13 +1194,30 @@ def run_all_now():
         with _exclusive_run():
             pairs = sync_pairs.list_pairs()
             log("global sync run: %d pair(s)" % len(pairs))
+            # Every pair that will run is marked as waiting up front, so the
+            # list shows the whole run - not only the one pair that happens
+            # to be running, which for small changes is over too quickly to
+            # be seen at all.
+            queued = [p["id"] for p in pairs if not p.get("paused")]
+            _set_run_state(queued=queued)
+            _send("sync-queued", {"pairs": queued})
             for pair in pairs:
                 if pair.get("paused"):
                     log("skipping paused pair %s" % pair["id"])
                     results.append(pair_result(pair, {"paused": True}))
                     continue
-                results.append(pair_result(
-                    pair, run_pair(pair["id"], check_network=False)))
+                try:
+                    outcome = run_pair(pair["id"], check_network=False)
+                except Exception as e:
+                    # One broken pair must not end the run for the others -
+                    # nor leave them marked as waiting in the UI, which only
+                    # clears its queue on sync-all-finished.
+                    log("pair %s failed unexpectedly: %s" % (pair["id"], e))
+                    outcome = {"ok": False, "message": str(e)}
+                results.append(pair_result(pair, outcome))
+                # A pair that never got to _run_pair_locked (skipped) is
+                # still in the queue.
+                _set_run_state(dequeue=pair["id"])
             sync_pairs.clear_last_skip()
             timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
             sync_pairs.set_last_global_run(timestamp)

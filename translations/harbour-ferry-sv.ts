@@ -4,57 +4,57 @@
 <context>
     <name>AccountPage</name>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="117"/>
+        <location filename="../qml/pages/AccountPage.qml" line="118"/>
         <source>Remove account</source>
         <translation>Ta bort konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="119"/>
+        <location filename="../qml/pages/AccountPage.qml" line="120"/>
         <source>Removing account and all sync pairs</source>
         <translation>Tar bort konto och alla synkroniseringspar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="131"/>
+        <location filename="../qml/pages/AccountPage.qml" line="132"/>
         <source>Save</source>
         <translation>Spara</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="132"/>
+        <location filename="../qml/pages/AccountPage.qml" line="133"/>
         <source>Account</source>
         <translation>Konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="137"/>
+        <location filename="../qml/pages/AccountPage.qml" line="138"/>
         <source>Backend</source>
         <translation>Servergränssnitt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="175"/>
+        <location filename="../qml/pages/AccountPage.qml" line="176"/>
         <source>With 2FA the server issued a login token; the password itself is not stored. Enter it again only to re-authenticate.</source>
         <translation>Med 2FA gav servern en inloggningskod; själva lösenordet sparas inte. Ange det igen bara för att autentisera dig på nytt.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="185"/>
+        <location filename="../qml/pages/AccountPage.qml" line="186"/>
         <source>The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="195"/>
+        <location filename="../qml/pages/AccountPage.qml" line="196"/>
         <source>Switching to another backend replaces the stored account and deletes all sync pairs - they point at the old server.</source>
         <translation>Om du byter till ett annat servrgränssnitt, ersätts det sparade kontot och alla synkroniseringspar raderas. – De pekar mot den gamla servern.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="205"/>
+        <location filename="../qml/pages/AccountPage.qml" line="206"/>
         <source>Changing the server or user means another account: all sync pairs and the stored sync state are deleted, because they describe the previous one.</source>
         <translation>Att byta server eller användare, innebär ett annat konto. Alla synkpar och det sparade synk-tillståndet raderas, eftersom de beskriver det föregående kontot.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="373"/>
+        <location filename="../qml/pages/AccountPage.qml" line="374"/>
         <source>Account removed, %1 sync pair(s) deleted</source>
         <translation>Konto borttaget, %1 synkpar raderat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="374"/>
+        <location filename="../qml/pages/AccountPage.qml" line="375"/>
         <source>Account removed</source>
         <translation>Konto borttaget</translation>
     </message>
@@ -62,122 +62,122 @@
 <context>
     <name>AccountTestPage</name>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="21"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="22"/>
         <source>Saving account...</source>
         <translation>Sparar konto...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="46"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="47"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="54"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="55"/>
         <source>Full URL</source>
         <translation>Fullständig UR</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="56"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="57"/>
         <source>User</source>
         <translation>Användare</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="57"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="58"/>
         <source>Backend</source>
         <translation>Servergränssnitt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="62"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="63"/>
         <source>Certificate check</source>
         <translation>Certifikatkontroll</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="63"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="64"/>
         <source>Off - any certificate is accepted</source>
         <translation>Av - Alla certifikat accepteras</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="65"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="66"/>
         <source>Two-factor auth</source>
         <translation>Tvåfaktors-autentisering</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="66"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="67"/>
         <source>On</source>
         <translation>På</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="66"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="67"/>
         <source>Off</source>
         <translation>Av</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="67"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="68"/>
         <source>Configuration</source>
         <translation>Konfiguration</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="68"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="69"/>
         <source>Encrypted</source>
         <translation>Krypterad</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="69"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="70"/>
         <source>Not encrypted</source>
         <translation>Ej krypterad</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="107"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="108"/>
         <source>Test again</source>
         <translation>Prova igen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="112"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="113"/>
         <source>Edit account</source>
         <translation>Redigera konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="123"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="124"/>
         <source>Connection test</source>
         <translation>Anslutningstest</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="124"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="125"/>
         <source>Running...</source>
         <translation>Kör...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="125"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="126"/>
         <source>Successful</source>
         <translation>Lyckad</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="125"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="126"/>
         <source>Failed</source>
         <translation>Misslyckades</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="166"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="167"/>
         <source>Account</source>
         <translation>Konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="195"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="196"/>
         <source>Test details</source>
         <translation>Testdetaljer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="239"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="240"/>
         <source>Error output</source>
         <translation>Felutdata</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="311"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="312"/>
         <source>Testing connection...</source>
         <translation>Testar anslutning...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="339"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="340"/>
         <source>Python error - see log</source>
         <translation>Python-fel - Se loggen</translation>
     </message>
@@ -287,22 +287,22 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>CoverPage</name>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="60"/>
+        <location filename="../qml/cover/CoverPage.qml" line="67"/>
         <source>Syncing...</source>
         <translation>Synkar...</translation>
     </message>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="61"/>
+        <location filename="../qml/cover/CoverPage.qml" line="68"/>
         <source>No sync pairs</source>
         <translation>Inga synkpar</translation>
     </message>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="62"/>
+        <location filename="../qml/cover/CoverPage.qml" line="69"/>
         <source>%1 failed</source>
         <translation>%1 misslyckades</translation>
     </message>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="63"/>
+        <location filename="../qml/cover/CoverPage.qml" line="70"/>
         <source>%1 pairs OK</source>
         <translation>%1 par OK</translation>
     </message>
@@ -310,42 +310,42 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>DiagnosticsPage</name>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="32"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="33"/>
         <source>Diagnostics</source>
         <translation>Diagnostik</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="33"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="34"/>
         <source>validation tests</source>
         <translation>Valideringstest</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="41"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="42"/>
         <source>Tests running...</source>
         <translation>Tester körs...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="51"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="52"/>
         <source>Report: </source>
         <translation>Rapport: </translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="60"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="61"/>
         <source>Run all tests</source>
         <translation>Kör alla tester</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="68"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="69"/>
         <source>No results yet</source>
         <translation>Inga resultat ännu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="69"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="70"/>
         <source>Pull down to run all tests</source>
         <translation>Dra neråt för att köra alla tester</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="182"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="183"/>
         <source>Python error - see log</source>
         <translation>Python-fel - Se loggen</translation>
     </message>
@@ -353,58 +353,58 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>FileBrowserPage</name>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="75"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="76"/>
         <source>Select files</source>
         <translation>Välj filer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="76"/>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="141"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="77"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="142"/>
         <source>System files</source>
         <translation>Systemfiler</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="78"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="79"/>
         <source>Choose a folder</source>
         <translation>Välj en mapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="79"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="80"/>
         <source>%1 selected</source>
         <translation>%1 markerad(e)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="80"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="81"/>
         <source>Local files</source>
         <translation>Lokala filer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="95"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="96"/>
         <source>Add selection (%1)</source>
         <translation>Lägg till markerat (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="105"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="106"/>
         <source>Select this folder</source>
         <translation>Välj den här mappen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="85"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="86"/>
         <source>Hide hidden files</source>
         <translation>Dölj dolda filer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="86"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="87"/>
         <source>Show hidden files</source>
         <translation>Visa dolda filer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="116"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="117"/>
         <source>Empty folder</source>
         <translation>Tom mapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="232"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="233"/>
         <source>Internal error - see log</source>
         <translation>Internt fel - Se logg</translation>
     </message>
@@ -425,128 +425,138 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>MainPage</name>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="79"/>
+        <location filename="../qml/pages/MainPage.qml" line="84"/>
         <source>Local syncs</source>
         <translation>Lokala synkningar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="79"/>
+        <location filename="../qml/pages/MainPage.qml" line="84"/>
         <source>Remote</source>
         <translation>Fjärr</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="141"/>
+        <location filename="../qml/pages/MainPage.qml" line="146"/>
         <source>Last sync skipped: %1</source>
         <translation>Senaste synk överhoppad: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="151"/>
+        <location filename="../qml/pages/MainPage.qml" line="156"/>
         <source>Sync paused: unusually many changes - long-press the pair and choose &apos;Force sync&apos; to confirm</source>
         <translation>Synk pausad: ovanligt många ändringar - håll nere paret och välj &quot;Tvinga synk&quot; för att bekräfta.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="160"/>
+        <location filename="../qml/pages/MainPage.qml" line="165"/>
         <source>Last full sync: %1</source>
         <translation>Senaste fulla synk: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="168"/>
-        <location filename="../qml/pages/MainPage.qml" line="368"/>
+        <location filename="../qml/pages/MainPage.qml" line="173"/>
+        <location filename="../qml/pages/MainPage.qml" line="393"/>
         <source>Settings</source>
         <translation>Inställningar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="172"/>
+        <location filename="../qml/pages/MainPage.qml" line="177"/>
         <source>New sync pair</source>
         <translation>Nytt synkpar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="176"/>
+        <location filename="../qml/pages/MainPage.qml" line="181"/>
         <source>Sync now</source>
         <translation>Synka nu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="184"/>
+        <location filename="../qml/pages/MainPage.qml" line="189"/>
         <source>No sync pairs yet</source>
         <translation>Inga synkpar ännu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="185"/>
+        <location filename="../qml/pages/MainPage.qml" line="190"/>
         <source>Pull down to create one</source>
         <translation>Dra neråt för att skapa ett</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="194"/>
+        <location filename="../qml/pages/MainPage.qml" line="199"/>
         <source>Deleting sync pair</source>
         <translation>Tar bort synkpar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="200"/>
+        <location filename="../qml/pages/MainPage.qml" line="205"/>
         <source>Resetting transfer list</source>
         <translation>Återställer överföringslistan</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="206"/>
+        <location filename="../qml/pages/MainPage.qml" line="211"/>
         <source>Deleting lock file</source>
         <translation>Tar bort låsfilen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="292"/>
+        <location filename="../qml/pages/MainPage.qml" line="301"/>
+        <source>Syncing...</source>
+        <translation type="unfinished">Synkar...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="302"/>
+        <source>Waiting to sync...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="317"/>
         <source>Sync this pair</source>
         <translation>Synka det här paret</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="298"/>
+        <location filename="../qml/pages/MainPage.qml" line="323"/>
         <source>Force sync (confirm big change)</source>
         <translation>Tvinga synk (bekräftar stora förändringar)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="304"/>
+        <location filename="../qml/pages/MainPage.qml" line="329"/>
         <source>Resume</source>
         <translation>Återuppta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="311"/>
+        <location filename="../qml/pages/MainPage.qml" line="336"/>
         <source>Pause sync</source>
         <translation>Pausa synkroniseringen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="318"/>
+        <location filename="../qml/pages/MainPage.qml" line="343"/>
         <source>Delete lock file</source>
         <translation>T bort låsfilen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="326"/>
+        <location filename="../qml/pages/MainPage.qml" line="351"/>
         <source>Transfer missing files again</source>
         <translation>Överför saknade filer igen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="331"/>
+        <location filename="../qml/pages/MainPage.qml" line="356"/>
         <source>Show log</source>
         <translation>Visa logg</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="336"/>
+        <location filename="../qml/pages/MainPage.qml" line="361"/>
         <source>Edit</source>
         <translation>Redigera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="341"/>
+        <location filename="../qml/pages/MainPage.qml" line="366"/>
         <source>Delete</source>
         <translation>Ta bort</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="381"/>
+        <location filename="../qml/pages/MainPage.qml" line="406"/>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="390"/>
+        <location filename="../qml/pages/MainPage.qml" line="415"/>
         <source>Check the account settings, then pull down to refresh</source>
         <translation>Kolla kontoinställningarna, dra sedan neråt för att uppdatera</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/MainPage.qml" line="392"/>
+        <location filename="../qml/pages/MainPage.qml" line="417"/>
         <source>The connection works: the remote root holds %n file(s), which are not listed here</source>
         <translation>
             <numerusform>Anslutningen fungerar: den fjärranslutna roten innehåller %n fil, som inte listas här</numerusform>
@@ -554,59 +564,59 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="445"/>
-        <location filename="../qml/pages/MainPage.qml" line="446"/>
+        <location filename="../qml/pages/MainPage.qml" line="471"/>
+        <location filename="../qml/pages/MainPage.qml" line="472"/>
         <source>Name</source>
         <translation>Namn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="510"/>
+        <location filename="../qml/pages/MainPage.qml" line="552"/>
         <source>Paused - long-press to resume</source>
         <translation>Pausad - Långtryck för att återuppta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="577"/>
+        <location filename="../qml/pages/MainPage.qml" line="634"/>
         <source>Synchronization started</source>
         <translation>Synkronisering startad</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="600"/>
-        <location filename="../qml/pages/MainPage.qml" line="611"/>
+        <location filename="../qml/pages/MainPage.qml" line="658"/>
+        <location filename="../qml/pages/MainPage.qml" line="669"/>
         <source>A sync is running - try again when it has finished</source>
         <translation>En synk körs redan - Försök igen när den är klar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="602"/>
+        <location filename="../qml/pages/MainPage.qml" line="660"/>
         <source>Lock file deleted</source>
         <translation>Låsfilen borttagen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="603"/>
+        <location filename="../qml/pages/MainPage.qml" line="661"/>
         <source>No lock file found</source>
         <translation>Ingen låsfil hittades</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="613"/>
+        <location filename="../qml/pages/MainPage.qml" line="671"/>
         <source>Missing files are transferred at the next sync</source>
         <translation>Saknade filer överförs vid nästa synkronisering</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="620"/>
+        <location filename="../qml/pages/MainPage.qml" line="678"/>
         <source>Sync pair deleted</source>
         <translation>Synkpar borttaget</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="637"/>
+        <location filename="../qml/pages/MainPage.qml" line="695"/>
         <source>Welcome! Please set up your account first.</source>
         <translation>Välkommen! Konfigurera ditt konto först.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="658"/>
+        <location filename="../qml/pages/MainPage.qml" line="723"/>
         <source>Sync skipped: %1</source>
         <translation>Synk skippad: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="660"/>
+        <location filename="../qml/pages/MainPage.qml" line="725"/>
         <source>Synchronization finished</source>
         <translation>Synkronisering slutförd</translation>
     </message>
@@ -614,147 +624,147 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>RemoteBrowserPage</name>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="96"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="97"/>
         <source>Unlock library</source>
         <translation>Lås upp biblioteket</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="77"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="78"/>
         <source>Remote storage</source>
         <translation>Fjärrlager</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="84"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="85"/>
         <source>Select this folder</source>
         <translation>Välj den här mappen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="104"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="332"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="105"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="335"/>
         <source>New folder</source>
         <translation>Ny mapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="117"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="118"/>
         <source>Upload here</source>
         <translation>Ladda upp här</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="132"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="133"/>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="142"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="143"/>
         <source>Empty folder</source>
         <translation>Tom mapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="144"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="145"/>
         <source>Check the account settings, then pull down to refresh</source>
         <translation>Kolla kontoinställningarna, dra sedan neråt för att uppdatera.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="146"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="147"/>
         <source>Pull down to create a folder</source>
         <translation>Dra neråt för att skapa en mapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="155"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="156"/>
         <source>Deleting %1</source>
         <translation>Tar bort %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="214"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="215"/>
         <source>View</source>
         <translation>Visa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="227"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="228"/>
         <source>Edit</source>
         <translation>Redigera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="232"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="233"/>
         <source>Download</source>
         <translation>Ladda ner</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="240"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="360"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="361"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="241"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="364"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="365"/>
         <source>Rename</source>
         <translation>Byt namn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="244"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="245"/>
         <source>Delete</source>
         <translation>Ta bort</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="300"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="302"/>
         <source>Unlock</source>
         <translation>Lås upp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="301"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="303"/>
         <source>Encrypted library</source>
         <translation>Krypterat bibliotek</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="309"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="311"/>
         <source>Enter the password for &apos;%1&apos;. It is stored securely for future access.</source>
         <translation>Ange lösenordet för &quot;%1&quot;. Det är säkert lagrat för framtida åtkomst.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="314"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="316"/>
         <source>Library password</source>
         <translation>Bibliotekslösenord</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="337"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="338"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="340"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="341"/>
         <source>Name</source>
         <translation>Namn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="366"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="367"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="370"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="371"/>
         <source>New name</source>
         <translation>Nytt namn</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="394"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="398"/>
         <source>Library is encrypted</source>
         <translation>Biblioteket är krypterat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="436"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="440"/>
         <source>Folder created</source>
         <translation>Mapp skapad</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="448"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="452"/>
         <source>Deleted</source>
         <translation>Borttaget</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="470"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="474"/>
         <source>Renamed</source>
         <translation>Namnbyte klart</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="485"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="489"/>
         <source>Uploading %1 file(s)</source>
         <translation>Laddar upp %1 fil(er)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="499"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="503"/>
         <source>Downloading %1</source>
         <translation>Laddar ner %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="580"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="584"/>
         <source>Internal error - see log</source>
         <translation>Internt fel - Se logg</translation>
     </message>
@@ -762,152 +772,152 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="45"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="46"/>
         <source>Save</source>
         <translation>Spara</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="46"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="47"/>
         <source>Settings</source>
         <translation>Inställningar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="49"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="50"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="68"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="69"/>
         <source>Account</source>
         <translation>Konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="88"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="89"/>
         <source>Not configured</source>
         <translation>Ej konfigurerad</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="93"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="94"/>
         <source>Synchronization</source>
         <translation>Synkronisering</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="97"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="98"/>
         <source>Background sync</source>
         <translation>Bakgrundssynkronisering</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="100"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="101"/>
         <source>Manual only</source>
         <translation>Endast manuellt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="101"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="102"/>
         <source>Every 5 minutes</source>
         <translation>Var 5:e minut</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="102"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="103"/>
         <source>Every 15 minutes</source>
         <translation>Var 15:e minut</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="103"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="104"/>
         <source>Every 30 minutes</source>
         <translation>Var 30:e minut</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="104"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="105"/>
         <source>Every hour</source>
         <translation>Varje timma</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="105"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="106"/>
         <source>Every 6 hours</source>
         <translation>Var 6:e timma</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="106"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="107"/>
         <source>Every 12 hours</source>
         <translation>Var 12:e timma</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="112"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="113"/>
         <source>Allowed network</source>
         <translation>Tillåtna nätverk</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="114"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="115"/>
         <source>Wi-Fi only</source>
         <translation>Endast WiFi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="115"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="116"/>
         <source>Wi-Fi and mobile data</source>
         <translation>WiFi och mobildata</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="129"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="130"/>
         <source>Safety limit: max. deletions per run</source>
         <translation>Säkerhetsgräns: Max antal borttagningar per körning</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="133"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="134"/>
         <source>Exclude patterns</source>
         <translation>Excluderingsmönster</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="141"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>One pattern per line; applies to all folder syncs. Changes trigger a full resync of each pair.</source>
         <translation>Ett mönster per rad. Tillämpas på alla mappsynkningar. Ändringar triggar en fullständ återsynkronisering för varje synkpar.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="149"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="150"/>
         <source>e.g. *.tmp</source>
         <translation>ex. *.tmp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="152"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="153"/>
         <source>Support</source>
         <translation>Support</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="162"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>Diagnostics</source>
         <translation>Diagnostik</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="169"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="170"/>
         <source>About</source>
         <translation>Om</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="181"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="182"/>
         <source>App Version</source>
         <translation>Appversion</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="208"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="209"/>
         <source>Report a bug or request a feature</source>
         <translation>Rapportera ett fel eller be om en funktion</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="236"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="237"/>
         <source>Add a translation</source>
         <translation>Lägg till en översättning</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="264"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="265"/>
         <source>Code Repository</source>
         <translation>Kodförråd</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="318"/>
         <source>Next run: %1</source>
         <translation>Nästa körning: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="318"/>
         <source>Active</source>
         <translation>Aktiv</translation>
     </message>
@@ -915,17 +925,17 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>SyncLogPage</name>
     <message>
-        <location filename="../qml/pages/SyncLogPage.qml" line="23"/>
+        <location filename="../qml/pages/SyncLogPage.qml" line="24"/>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncLogPage.qml" line="33"/>
+        <location filename="../qml/pages/SyncLogPage.qml" line="34"/>
         <source>Sync log</source>
         <translation>Synklogg</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncLogPage.qml" line="80"/>
+        <location filename="../qml/pages/SyncLogPage.qml" line="81"/>
         <source>Internal error - see log</source>
         <translation>Internt fel - Se logg</translation>
     </message>
@@ -933,124 +943,124 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>SyncPairEditorPage</name>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="50"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="51"/>
         <source>Save</source>
         <translation>Spara</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="62"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="63"/>
         <source>New sync pair</source>
         <translation>Nytt synkpar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="62"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="63"/>
         <source>Edit sync pair</source>
         <translation>Redigera synkpar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="68"/>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="72"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="69"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="73"/>
         <source>Name (optional)</source>
         <translation>Namn (frivilligt)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="79"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="80"/>
         <source>Mode</source>
         <translation>Läge</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="81"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="82"/>
         <source>Two-way sync</source>
         <translation>Tvåvägssynk</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="82"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="83"/>
         <source>Upload only (one-way)</source>
         <translation>Endast uppladdning (en väg)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="83"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="84"/>
         <source>Download only (one-way)</source>
         <translation>Endast nedladdning (en väg)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="96"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="97"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="99"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="100"/>
         <source>Synchronize a folder</source>
         <translation>Synkronisera en mapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="100"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="101"/>
         <source>Synchronize a single file</source>
         <translation>Synkronisera en singelfil</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="113"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="114"/>
         <source>Do not transfer files again</source>
         <translation>Överför inte filer igen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="115"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="116"/>
         <source>Files already uploaded are not uploaded again, even after they were deleted on the remote side. A file whose size changes on the device is uploaded again.</source>
         <translation>Filer som redan har laddats upp laddas inte upp igen, även efter att de har tagits bort på den fjärranslutna sidan. En fil vars storlek förändras på enheten laddas upp på nytt.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="116"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
         <source>Files already downloaded are not downloaded again, even after they were deleted on the device. A file whose size changes on the remote side is downloaded again.</source>
         <translation>Filer som redan har laddats ner laddas inte ner igen, även efter att de har tagits bort på enheten. En fil vars storlek ändras på fjärrsidan laddas däremot ner igen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="120"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="121"/>
         <source>Local file</source>
         <translation>Lokal fil</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="120"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="121"/>
         <source>Local folder</source>
         <translation>Lokal mapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="121"/>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="135"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="122"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="136"/>
         <source>Select</source>
         <translation>Välj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="134"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="135"/>
         <source>Remote folder</source>
         <translation>Fjärrmapp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="154"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="155"/>
         <source>The first synchronization runs a full resync between both sides. Note: changes that keep a file&apos;s size identical are not detected (size-only comparison).</source>
         <translation>Den första synkroniseringen kör en fullständig återställning mellan båda sidorna. Observera: ändringar som behåller en fils storlek oförändrad upptäcks inte (endast jämförelse av storlek).</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="156"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="157"/>
         <source>New and changed files are uploaded to the remote folder. Ferry never deletes anything on the remote side, and remote changes are never copied back.</source>
         <translation>Nya och ändrade filer laddas upp till den fjärranslutna mappen. Ferry raderar aldrig något på den fjärranslutna sidan, och fjärrändringar kopieras aldrig tillbaka.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="157"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="158"/>
         <source>New and changed files are downloaded from the remote folder. Ferry never deletes anything on the device, and local changes are never uploaded - a local file that differs from the remote one is overwritten with the remote version.</source>
         <translation>Nya och ändrade filer laddas ner från den fjärranslutna mappen. Ferry raderar aldrig någonting på enheten, och lokala ändringar laddas aldrig upp – En lokal fil som skiljer sig från den fjärranslutna skrivs över med den fjärranslutna versionen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="166"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="167"/>
         <source>Note: If you try to sync to an encrypted library (e.g. Seafile), the library must be unlocked first under remote tab.</source>
         <translation>OBS! Om du försöker synkronisera med ett krypterat bibliotek (t.ex. Seafile), måste biblioteket först låsas upp under fliken fjärranslutning.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="185"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="186"/>
         <source>Sync pair created</source>
         <translation>Synkpar skapat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="208"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="209"/>
         <source>Sync pair updated</source>
         <translation>Synkpar uppdaterat</translation>
     </message>
@@ -1151,27 +1161,27 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>TextEditorPage</name>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="28"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="29"/>
         <source>Save</source>
         <translation>Spara</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="40"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="41"/>
         <source>Edit</source>
         <translation>Redigera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="58"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="59"/>
         <source>File content</source>
         <translation>Filinnehåll</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="82"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="83"/>
         <source>Saved</source>
         <translation>Sparat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="111"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="112"/>
         <source>Internal error - see log</source>
         <translation>Internt fel - Se logg</translation>
     </message>
@@ -1179,12 +1189,12 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
 <context>
     <name>TextViewerPage</name>
     <message>
-        <location filename="../qml/pages/TextViewerPage.qml" line="32"/>
+        <location filename="../qml/pages/TextViewerPage.qml" line="33"/>
         <source>Edit</source>
         <translation>Redigera</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextViewerPage.qml" line="108"/>
+        <location filename="../qml/pages/TextViewerPage.qml" line="109"/>
         <source>Internal error - see log</source>
         <translation>Internt fel - Se logg</translation>
     </message>
