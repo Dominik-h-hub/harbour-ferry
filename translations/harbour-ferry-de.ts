@@ -425,207 +425,207 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
 <context>
     <name>MainPage</name>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="92"/>
+        <location filename="../qml/pages/MainPage.qml" line="96"/>
         <source>Local syncs</source>
         <translation>Lokale Syncs</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="92"/>
+        <location filename="../qml/pages/MainPage.qml" line="96"/>
         <source>Remote</source>
         <translation>Remote</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="154"/>
+        <location filename="../qml/pages/MainPage.qml" line="158"/>
         <source>Last sync skipped: %1</source>
         <translation>Letzter Sync übersprungen: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="164"/>
+        <location filename="../qml/pages/MainPage.qml" line="168"/>
         <source>Sync paused: unusually many changes - long-press the pair and choose &apos;Force sync&apos; to confirm</source>
         <translation>Sync angehalten: ungewöhnlich viele Änderungen - Paar lange drücken und &apos;Sync erzwingen&apos; wählen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="173"/>
+        <location filename="../qml/pages/MainPage.qml" line="177"/>
         <source>Last full sync: %1</source>
         <translation>Letzter vollständiger Sync: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="181"/>
-        <location filename="../qml/pages/MainPage.qml" line="401"/>
+        <location filename="../qml/pages/MainPage.qml" line="185"/>
+        <location filename="../qml/pages/MainPage.qml" line="405"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="185"/>
+        <location filename="../qml/pages/MainPage.qml" line="189"/>
         <source>New sync pair</source>
         <translation>Neues Sync-Paar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="189"/>
+        <location filename="../qml/pages/MainPage.qml" line="193"/>
         <source>Sync now</source>
         <translation>Jetzt synchronisieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="197"/>
+        <location filename="../qml/pages/MainPage.qml" line="201"/>
         <source>No sync pairs yet</source>
         <translation>Noch keine Sync-Paare</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="198"/>
+        <location filename="../qml/pages/MainPage.qml" line="202"/>
         <source>Pull down to create one</source>
         <translation>Zum Erstellen nach unten ziehen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="207"/>
+        <location filename="../qml/pages/MainPage.qml" line="211"/>
         <source>Deleting sync pair</source>
         <translation>Lösche Sync-Paar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="213"/>
+        <location filename="../qml/pages/MainPage.qml" line="217"/>
         <source>Resetting transfer list</source>
         <translation>Übertragungsliste wird zurückgesetzt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="325"/>
+        <location filename="../qml/pages/MainPage.qml" line="329"/>
         <source>Sync this pair</source>
         <translation>Dieses Paar synchronisieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="331"/>
+        <location filename="../qml/pages/MainPage.qml" line="335"/>
         <source>Force sync (confirm big change)</source>
         <translation>Sync erzwingen (große Änderung bestätigen)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="337"/>
+        <location filename="../qml/pages/MainPage.qml" line="341"/>
         <source>Resume</source>
         <translation>Fortsetzen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="344"/>
+        <location filename="../qml/pages/MainPage.qml" line="348"/>
         <source>Pause sync</source>
         <translation>Sync pausieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="351"/>
+        <location filename="../qml/pages/MainPage.qml" line="355"/>
         <source>Delete lock file</source>
         <translation>Lock-Datei löschen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="219"/>
+        <location filename="../qml/pages/MainPage.qml" line="223"/>
         <source>Deleting lock file</source>
         <translation>Lösche Lock-Datei</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="489"/>
+        <location filename="../qml/pages/MainPage.qml" line="493"/>
         <source>View</source>
         <translation type="unfinished">Anzeigen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="724"/>
+        <location filename="../qml/pages/MainPage.qml" line="729"/>
         <source>Lock file deleted</source>
         <translation>Lock-Datei gelöscht</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="725"/>
+        <location filename="../qml/pages/MainPage.qml" line="730"/>
         <source>No lock file found</source>
         <translation>Keine Lock-Datei gefunden</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="722"/>
-        <location filename="../qml/pages/MainPage.qml" line="733"/>
+        <location filename="../qml/pages/MainPage.qml" line="727"/>
+        <location filename="../qml/pages/MainPage.qml" line="738"/>
         <source>A sync is running - try again when it has finished</source>
         <translation>Ein Sync läuft gerade – bitte nach dessen Ende erneut versuchen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="309"/>
+        <location filename="../qml/pages/MainPage.qml" line="313"/>
         <source>Syncing ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="310"/>
+        <location filename="../qml/pages/MainPage.qml" line="314"/>
         <source>Waiting to sync ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="359"/>
+        <location filename="../qml/pages/MainPage.qml" line="363"/>
         <source>Transfer missing files again</source>
         <translation>Fehlende Dateien erneut übertragen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="364"/>
+        <location filename="../qml/pages/MainPage.qml" line="368"/>
         <source>Show log</source>
         <translation>Log anzeigen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="369"/>
-        <location filename="../qml/pages/MainPage.qml" line="497"/>
+        <location filename="../qml/pages/MainPage.qml" line="373"/>
+        <location filename="../qml/pages/MainPage.qml" line="501"/>
         <source>Edit</source>
         <translation>Bearbeiten</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="374"/>
+        <location filename="../qml/pages/MainPage.qml" line="378"/>
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="409"/>
-        <location filename="../qml/pages/MainPage.qml" line="502"/>
+        <location filename="../qml/pages/MainPage.qml" line="413"/>
+        <location filename="../qml/pages/MainPage.qml" line="506"/>
         <source>Open root folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="423"/>
+        <location filename="../qml/pages/MainPage.qml" line="427"/>
         <source>Refresh</source>
         <translation>Aktualisieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="432"/>
+        <location filename="../qml/pages/MainPage.qml" line="436"/>
         <source>Check the account settings, then pull down to refresh</source>
         <translation>Kontoeinstellungen prüfen, dann zum Aktualisieren nach unten ziehen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="532"/>
-        <location filename="../qml/pages/MainPage.qml" line="533"/>
+        <location filename="../qml/pages/MainPage.qml" line="536"/>
+        <location filename="../qml/pages/MainPage.qml" line="537"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="624"/>
+        <location filename="../qml/pages/MainPage.qml" line="629"/>
         <source>Paused - long-press to resume</source>
         <translation>Pausiert - zum Fortsetzen lange drücken</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="698"/>
+        <location filename="../qml/pages/MainPage.qml" line="703"/>
         <source>Synchronization started</source>
         <translation>Synchronisation gestartet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="735"/>
+        <location filename="../qml/pages/MainPage.qml" line="740"/>
         <source>Missing files are transferred at the next sync</source>
         <translation>Fehlende Dateien werden beim nächsten Sync übertragen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="742"/>
+        <location filename="../qml/pages/MainPage.qml" line="747"/>
         <source>Sync pair deleted</source>
         <translation>Sync-Paar gelöscht</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="769"/>
+        <location filename="../qml/pages/MainPage.qml" line="774"/>
         <source>Welcome! Please set up your account first.</source>
         <translation>Willkommen! Bitte richte zuerst dein Konto ein.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="797"/>
+        <location filename="../qml/pages/MainPage.qml" line="802"/>
         <source>Sync skipped: %1</source>
         <translation>Sync übersprungen: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="801"/>
+        <location filename="../qml/pages/MainPage.qml" line="806"/>
         <source>Sync stopped: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="803"/>
+        <location filename="../qml/pages/MainPage.qml" line="808"/>
         <source>Synchronization finished</source>
         <translation>Synchronisation abgeschlossen</translation>
     </message>
@@ -992,134 +992,164 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
 <context>
     <name>SyncPairEditorPage</name>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="51"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="83"/>
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="63"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="95"/>
         <source>New sync pair</source>
         <translation>Neues Sync-Paar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="63"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="95"/>
         <source>Edit sync pair</source>
         <translation>Sync-Paar bearbeiten</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="69"/>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="73"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="101"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="105"/>
         <source>Name (optional)</source>
         <translation>Name (optional)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="84"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="116"/>
         <source>Download only (one-way)</source>
         <translation>Nur Herunterladen (einseitig)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="97"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
+        <source>Upload and delete from device</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="130"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="100"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="133"/>
         <source>Synchronize a folder</source>
         <translation>Ordner synchronisieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="101"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="134"/>
         <source>Synchronize a single file</source>
         <translation>Einzelne Datei synchronisieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="114"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="147"/>
         <source>Do not transfer files again</source>
         <translation>Dateien nicht erneut übertragen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="116"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="149"/>
         <source>Files already uploaded are not uploaded again, even after they were deleted on the remote side. A file whose size changes on the device is uploaded again.</source>
         <translation>Bereits hochgeladene Dateien werden nicht erneut hochgeladen, auch wenn sie auf der Remote-Seite gelöscht wurden. Ändert sich die Größe einer Datei auf dem Smartphone, wird sie erneut hochgeladen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="150"/>
         <source>Files already downloaded are not downloaded again, even after they were deleted on the device. A file whose size changes on the remote side is downloaded again.</source>
         <translation>Bereits heruntergeladene Dateien werden nicht erneut heruntergeladen, auch wenn sie auf dem Smartphone gelöscht wurden. Ändert sich die Größe einer Datei auf der Remote-Seite, wird sie erneut heruntergeladen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="121"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="154"/>
         <source>Local file</source>
         <translation>Lokale Datei</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="121"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="154"/>
         <source>Local folder</source>
         <translation>Lokaler Ordner</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="122"/>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="138"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="155"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="171"/>
         <source>Select</source>
         <translation>Auswählen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="135"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="168"/>
         <source>Remote folder</source>
         <translation>Remote-Ordner</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="137"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="170"/>
         <source>Root folder (entire storage)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="159"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="192"/>
         <source>The root folder is your entire remote storage. Depending on its size, a very large number of files and folders is synchronized, and the first run can take a long time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="169"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="202"/>
         <source>The first synchronization runs a full resync between both sides. Note: changes that keep a file&apos;s size identical are not detected (size-only comparison).</source>
         <translation>Die erste Synchronisation führt einen vollständigen Resync beider Seiten aus. Hinweis: Änderungen, die die Dateigröße unverändert lassen, werden nicht erkannt (Größenvergleich).</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="172"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="206"/>
+        <source>Files are uploaded to the remote folder and then deleted on the device. A file is only deleted after its upload was verified (by size, and by checksum where the server supports it). Folders stay, excluded files stay, and files changed in the last minute wait for the next run. Ferry never deletes anything on the remote side.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="207"/>
         <source>New and changed files are downloaded from the remote folder. Ferry never deletes anything on the device, and local changes are never uploaded - a local file that differs from the remote one is overwritten with the remote version.</source>
         <translation>Neue und geänderte Dateien werden aus dem Remote-Ordner heruntergeladen. Ferry löscht niemals etwas auf dem Gerät und lokale Änderungen werden nie hochgeladen - eine lokale Datei, die von der Remote-Version abweicht, wird mit dieser überschrieben.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="200"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="217"/>
+        <source>The remote folder then holds the only copy of these files. Anything deleted there later is gone for good.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="243"/>
+        <source>Delete after upload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="252"/>
+        <source>Delete files from the device?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="260"/>
+        <source>Every run uploads the files of %1 and then deletes them on this device. Only the copy in the remote folder is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="278"/>
         <source>Sync pair created</source>
         <translation>Sync-Paar erstellt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="223"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="301"/>
         <source>Sync pair updated</source>
         <translation>Sync-Paar aktualisiert</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="181"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="226"/>
         <source>Note: If you try to sync to an encrypted library (e.g. Seafile), the library must be unlocked first under remote tab.</source>
         <translation>Hinweis: Bei einer Synchronisation mit einer verschlüsselten Bibliothek (z. B. Seafile) muss die Bibliothek zuerst unter dem Remote-Tab entsperrt werden.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="80"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="112"/>
         <source>Mode</source>
         <translation>Modus</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="82"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="114"/>
         <source>Two-way sync</source>
         <translation>Bidirektionaler Sync</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="83"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="115"/>
         <source>Upload only (one-way)</source>
         <translation>Nur Hochladen (einseitig)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="171"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="204"/>
         <source>New and changed files are uploaded to the remote folder. Ferry never deletes anything on the remote side, and remote changes are never copied back.</source>
         <translation>Neue und geänderte Dateien werden in den Remote-Ordner hochgeladen. Ferry löscht niemals etwas auf der Remote-Seite. Änderungen auf der Remote-Seite werden nicht zurückkopiert.</translation>
     </message>

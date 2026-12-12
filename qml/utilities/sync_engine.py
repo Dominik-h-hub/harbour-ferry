@@ -16,6 +16,8 @@
 #     that keep the file size - see _push_passes().
 #   "pull"   - one-way rclone copy remote -> local, never deleting locally.
 #     Without modtimes it can only compare sizes - see _pull_pass().
+#   "move"   - rclone move local -> remote: uploads, then deletes the
+#     uploaded files on the device (folders stay) - see _move_args().
 # Single-file pairs sync the parent folder with an include filter (bisync
 # only - push and pull always cover a whole folder).
 # Runs are strictly serial. Logs go to per-pair files.
@@ -476,6 +478,34 @@ def _push_passes(pair, args):
     log("backend without modtimes - re-uploading files changed in the last"
         " %ds, then comparing by size" % age)
     return [catchup + ["--max-age", "%ds" % age], size_pass]
+
+
+# A move pair leaves files younger than this for the next run: a photo or
+# video still being written, a download in progress. rclone also refuses to
+# delete a file that changed during its upload, but a file that is only
+# half there when the run starts would be uploaded - and deleted - as such.
+MOVE_MIN_AGE = "1m"
+
+
+def _move_args(local_dir, remote_target, filters_path):
+    """The rclone run of an "upload and delete from device" pair.
+
+    --ignore-times: every file is uploaded, never taken as "already there".
+    Without it rclone move deletes a local file without uploading it when
+    the remote side holds one it considers equal - and on a backend without
+    modtimes or hashes (Seafile) that is any file of the same size, so a
+    local edit of the same length would be lost. Uploading always costs
+    traffic only for files still on the device, which after a successful
+    run are none. rclone deletes a file only after its upload was verified
+    (size, plus a checksum where the remote has one).
+
+    No --delete-empty-src-dirs: folders such as DCIM/Camera must stay,
+    apps expect them.
+    """
+    return ["move", local_dir, remote_target,
+            "-v", "--stats", "0", "--stats-log-level", "NOTICE",
+            "--filter-from", filters_path,
+            "--ignore-times", "--min-age", MOVE_MIN_AGE]
 
 
 def _pull_pass(args):
@@ -1058,6 +1088,14 @@ def _run_pair_locked(pair, force):
                 "--filter-from", filters_path]
         passes = [_pull_pass(args)]
         once = (remote_target, local_dir)
+    elif mode == sync_pairs.MODE_MOVE:
+        # Never deletes on the remote side either (move only removes the
+        # source), so like the upload below it needs no bisync apparatus.
+        args = _move_args(local_dir, remote_target, filters_path)
+        passes = [args]
+        once = None
+        log("upload and delete from device - files are removed locally"
+            " after a verified upload")
     else:
         # One-way upload. copy (not sync) is deliberate: it never deletes on
         # the remote side, which is what a backup pair promises. That also
@@ -1073,7 +1111,7 @@ def _run_pair_locked(pair, force):
                 "--filter-from", filters_path]
         passes = _push_passes(pair, args)
         once = (local_dir, remote_target)
-    if two_way or not pair.get("skip_transferred"):
+    if mode not in sync_pairs.SKIP_MODES or not pair.get("skip_transferred"):
         once = None
     else:
         # _transfer_once() builds its own rclone runs; the passes above are

@@ -73,6 +73,10 @@ Page {
         if (mode === "pull") {
             return "←";
         }
+        if (mode === "move") {
+            // Upload and delete from device.
+            return "⇒";
+        }
         return twoWay;
     }
 
@@ -612,7 +616,8 @@ Page {
                         pair_type: pair.type,
                         // Unknown or missing modes are two-way, as in
                         // sync_pairs.pair_mode().
-                        pair_mode: (pair.mode === "push" || pair.mode === "pull")
+                        pair_mode: (pair.mode === "push" || pair.mode === "pull"
+                                    || pair.mode === "move")
                                    ? pair.mode : "bisync",
                         pair_name: (pair.name || "").trim(),
                         local_name: baseName(pair.local),

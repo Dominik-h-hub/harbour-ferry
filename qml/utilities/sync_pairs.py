@@ -4,7 +4,7 @@
 # Ferry - sync pair storage.
 # Pairs are kept in a JSON file in the app data directory. Each pair:
 #   id, name (optional display name; empty = derived from the local path),
-#   type ("folder"|"file"), mode ("bisync"|"push"|"pull"), local (absolute
+#   type ("folder"|"file"), mode ("bisync"|"push"|"pull"|"move"), local (absolute
 #   path; for "file" the file itself), remote (remote directory path),
 #   paused, needs_resync, filters_hash, last_run (ISO), last_ok
 #   (bool|None), last_message, last_verified (unix time of the last
@@ -33,17 +33,26 @@ log = common.make_logger("pairs")
 # Sync direction. "bisync" is rclone bisync as before, "push" a one-way
 # rclone copy from local to remote that never deletes on the remote side,
 # "pull" the same the other way round: remote to local, never deleting
-# locally. Pairs written before the mode existed carry no field at all, so
+# locally. "move" uploads like "push" and then deletes the uploaded files on
+# the device - the only mode that deletes on its source side, which is why
+# it is a mode of its own and not a switch on "push" (folder pairs only).
+# Pairs written before the mode existed carry no field at all, so
 # readers must go through pair_mode() instead of reading pair["mode"]
 # directly - a missing default would silently turn an old two-way pair into
 # an upload.
 MODE_BISYNC = "bisync"
 MODE_PUSH = "push"
 MODE_PULL = "pull"
-MODES = (MODE_BISYNC, MODE_PUSH, MODE_PULL)
+MODE_MOVE = "move"
+MODES = (MODE_BISYNC, MODE_PUSH, MODE_PULL, MODE_MOVE)
+
+# Modes that can skip files already transferred (transfer_list). A move
+# pair has nothing left on the device to transfer again.
+SKIP_MODES = (MODE_PUSH, MODE_PULL)
 
 # Direction marker for log lines, local side on the left.
-_ARROWS = {MODE_BISYNC: "<->", MODE_PUSH: "->", MODE_PULL: "<-"}
+_ARROWS = {MODE_BISYNC: "<->", MODE_PUSH: "->", MODE_PULL: "<-",
+           MODE_MOVE: "=>"}
 
 
 def mode_arrow(mode):
@@ -239,8 +248,9 @@ def add_pair(pair_type, local_path, remote_path, mode=MODE_BISYNC, name="",
         "last_run": "",
         "last_ok": None,
         "last_message": "",
-        # Two-way pairs have nothing to skip - bisync keeps its own listing.
-        "skip_transferred": bool(skip_transferred) and mode != MODE_BISYNC,
+        # Two-way pairs have nothing to skip - bisync keeps its own listing,
+        # and a move pair leaves nothing behind to skip.
+        "skip_transferred": bool(skip_transferred) and mode in SKIP_MODES,
     }
     with _transaction():
         data = _load()
