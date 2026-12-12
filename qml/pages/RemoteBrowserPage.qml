@@ -5,6 +5,9 @@
  * into it via the page stack.
  * Downloads go to ~/Downloads; deletion is guarded by a remorse timer.
  * Files and folders can be renamed in place (not libraries at the root).
+ * The root itself is an ordinary folder on every backend except Seafile,
+ * whose root is the list of libraries: there it can be uploaded to and
+ * picked as the remote side of a sync pair ("/").
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -48,6 +51,12 @@ Page {
         source: page.remoteTerms
     }
 
+    // Whether the root lists libraries (Seafile) rather than being a folder.
+    // Until the wording has arrived the root counts as a library level, so
+    // nothing is offered at a Seafile root for a moment by mistake.
+    readonly property bool rootIsFolder: remoteTerms.key !== undefined
+                                         && terms.key !== "library"
+
     function isTextFile(name) {
         return /\.(txt|md)$/i.test(name);
     }
@@ -90,6 +99,17 @@ Page {
                 }
             }
             MenuItem {
+                // The whole storage as the remote side - stored as "/", since
+                // an empty path means "nothing selected" in the editor.
+                visible: page.pickerMode && page.remotePath === "" && page.rootIsFolder
+                text: qsTr("Select root folder")
+                onClicked: {
+                    if (page.onPicked) {
+                        page.onPicked("/");
+                    }
+                }
+            }
+            MenuItem {
                 // Listing and mkdir work in a locked library, so a user can
                 // get here without anything having failed yet - the entry
                 // must not wait for the app to notice the encryption.
@@ -112,9 +132,9 @@ Page {
                 }
             }
             MenuItem {
-                // Files live inside a library/folder, not at the root level,
-                // so there is nothing to upload here.
-                visible: !page.pickerMode && page.remotePath !== ""
+                // A Seafile root holds libraries only - files go inside one.
+                visible: !page.pickerMode
+                         && (page.remotePath !== "" || page.rootIsFolder)
                 text: qsTr("Upload here")
                 enabled: !page.loading && page.activeTransferId < 0
                 onClicked: {

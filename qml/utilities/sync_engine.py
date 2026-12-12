@@ -368,6 +368,17 @@ def _modtime_supported():
         return False
 
 
+def _root_is_library_level():
+    """Whether the remote root lists libraries (Seafile) - not syncable."""
+    try:
+        summary = config_manager.get_account_summary() or {}
+        terms = backend_manager.get_terms(summary.get("backend_id") or "")
+        return terms.get("key") == "library"
+    except Exception as e:
+        log("backend wording unknown (%s) - root treated as a folder" % e)
+        return False
+
+
 # rclone reads filter rules as globs, so every metacharacter in a file name
 # has to be escaped: "notes*.txt" would otherwise match every notes file,
 # "report[1].txt" would be read as a character class, and a lone brace
@@ -897,6 +908,21 @@ def _run_pair_locked(pair, force):
         % (pair_id, sync_pairs.display_name(pair), mode, pair["type"],
            pair["local"],
            sync_pairs.mode_arrow(mode), pair["remote"], force))
+
+    # The remote root ("/") can be synced on backends whose root holds plain
+    # folders (Nextcloud, WebDAV, SFTP, ...). On Seafile the root is the list
+    # of libraries - not a folder rclone can sync into - so the editor does
+    # not offer it there; this catches a pair that got there anyway (an
+    # account switched to Seafile after the pair was made).
+    if not (pair["remote"] or "").strip("/") and _root_is_library_level():
+        log("pair %s targets the remote root of a library backend - not"
+            " running" % pair_id)
+        return _finish_run(pair_id,
+                           datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+                           False,
+                           "The root of this account holds libraries and"
+                           " cannot be synced - choose a library as the"
+                           " remote folder", {})
 
     # An encrypted library without its key cannot be synced: bisync would
     # spend its retries on errors and leave half a listing behind.

@@ -133,7 +133,9 @@ Page {
 
             ValueButton {
                 label: qsTr("Remote folder")
-                value: page.remotePath !== "" ? page.remotePath : qsTr("Select")
+                // "/" is the whole remote storage (see RemoteBrowserPage).
+                value: page.remotePath === "/" ? qsTr("Root folder (entire storage)")
+                     : (page.remotePath !== "" ? page.remotePath : qsTr("Select"))
                 onClicked: {
                     pageStack.push(Qt.resolvedUrl("RemoteBrowserPage.qml"), {
                         pickerMode: true,
@@ -143,6 +145,18 @@ Page {
                         }
                     });
                 }
+            }
+
+            Label {
+                // Syncing the root was left out on purpose at first - it is
+                // the whole account. Allowed now, but not without saying so.
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: page.remotePath === "/"
+                wrapMode: Text.WordWrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: "#ff9955"
+                text: qsTr("The root folder is your entire remote storage. Depending on its size, a very large number of files and folders is synchronized, and the first run can take a long time.")
             }
 
             Label {

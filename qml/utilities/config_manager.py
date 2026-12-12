@@ -531,9 +531,7 @@ def test_connection(backend_info=None):
             details = ("the account works, but there are no %s in the remote"
                        " root" % words["many"].lower())
             if files:
-                details += (" - it holds %d file(s), and files in the root"
-                            " are not shown in the %s list"
-                            % (files, words["one"].lower()))
+                details += " - it holds %d file(s)" % files
         log("connection test OK: %d %s, %d file(s) (%s)"
             % (len(names), words["many"].lower(), files, details))
         return True, message, details, names

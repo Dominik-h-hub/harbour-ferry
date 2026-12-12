@@ -9,6 +9,8 @@
 # - Summary of changes
 
 * Fri Dec 11 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-1
+- ADDED: sync the remote root folder (all backends except Seafile, whose root holds the libraries) - with a hint that this may sync a large number of files
+- FIX: files in the remote root are shown in the remote tab (Nextcloud, WebDAV, ...); uploads into the root are possible
 - ADDED: sync status per pair - waiting pairs are marked, the running pair shows a spinner
 - FIX: a pair still transferring (e.g. a large file) no longer shows the green check mark of its previous run
 - FIX: runs of the background timer are now shown in the app
