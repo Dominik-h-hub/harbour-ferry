@@ -78,6 +78,15 @@ MAX_LOCK = "15m"
 # connection is not in a state to carry a resync either.
 PROBE_TIMEOUT = 60
 
+# While rclone runs, the network is looked at every NET_POLL seconds. A
+# connection that is gone (flight mode, Wi-Fi lost) or no longer allowed
+# (mobile data under the Wi-Fi only rule) on NET_LOST_CHECKS checks in a
+# row stops the run - two, so a short gap while the phone roams between
+# access points does not end a transfer that would have gone on. Only while
+# a sync runs: one ConnMan query over D-Bus, nothing that wakes the device.
+NET_POLL = 5
+NET_LOST_CHECKS = 2
+
 # runs are strictly serial. Two independent runners exist - the app
 # process (manual "Sync now") and helper/sync_helper.py, started by the systemd
 # timer - so a thread lock alone is not enough: both could drive rclone bisync
@@ -188,6 +197,11 @@ _run_state = {"running": "", "queued": []}
 # A state file is refreshed at least at the start of every pair, and one pair
 # never runs longer than its passes allow - anything older is a leftover.
 _RUN_STATE_MAX_AGE = 2 * RUN_TIMEOUT + STOP_GRACE
+
+# Set by run_all_now() for the length of a full run: pairs that lose the
+# server collect here instead of notifying one by one, and the run sends a
+# single notification at its end. None outside a full run.
+_batch_outage = None
 
 
 def _run_state_path():
@@ -667,31 +681,68 @@ def _record_report(report, source, done):
     return added
 
 
+class _ConnectionLost(Exception):
+    """rclone was stopped because the network went away mid-run."""
+
+
+def _stop_rclone(proc):
+    """Ask rclone to stop (SIGINT, see STOP_GRACE), kill it if it does not."""
+    proc.send_signal(signal.SIGINT)
+    try:
+        proc.wait(timeout=STOP_GRACE)
+    except subprocess.TimeoutExpired:
+        log("rclone pid %d did not stop - killing it" % proc.pid)
+        proc.kill()
+        proc.wait()
+
+
 def _run_rclone(cmd, log_file, env, timeout):
     """Run one rclone pass and return its exit code.
 
     Like subprocess.run(timeout=...), but a run that overstays is first asked
     to stop (SIGINT, see STOP_GRACE) and only killed when it does not.
     Raises subprocess.TimeoutExpired either way.
+
+    Watches the network meanwhile (NET_POLL): without it a run that loses
+    the connection - flight mode in the middle of a big file - waits out
+    rclone's own retries and timeouts, which takes minutes. Raises
+    _ConnectionLost after stopping rclone the same graceful way.
     """
+    rule = settings_manager.get("network_rule")
+    deadline = time.time() + timeout
+    lost_checks = 0
     proc = subprocess.Popen(cmd, stdout=log_file, stderr=subprocess.STDOUT,
                             env=env)
     try:
-        return proc.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        log("rclone pid %d over time - asking it to stop" % proc.pid)
-        proc.send_signal(signal.SIGINT)
-        try:
-            proc.wait(timeout=STOP_GRACE)
-        except subprocess.TimeoutExpired:
-            log("rclone pid %d did not stop - killing it" % proc.pid)
-            proc.kill()
-            proc.wait()
+        while True:
+            left = deadline - time.time()
+            if left <= 0:
+                log("rclone pid %d over time - asking it to stop" % proc.pid)
+                _stop_rclone(proc)
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            try:
+                return proc.wait(timeout=min(NET_POLL, left))
+            except subprocess.TimeoutExpired:
+                pass
+            try:
+                allowed, reason = network.allowed_by_rule(rule)
+            except Exception as e:
+                # Unknown is not lost: rclone reports real errors itself.
+                allowed, reason = True, str(e)
+            lost_checks = 0 if allowed else lost_checks + 1
+            if lost_checks >= NET_LOST_CHECKS:
+                log("rclone pid %d: %s - stopping the run" % (proc.pid, reason))
+                log_file.write("\n# ferry: run stopped - %s\n" % reason)
+                log_file.flush()
+                _stop_rclone(proc)
+                raise _ConnectionLost(reason)
+    except (subprocess.TimeoutExpired, _ConnectionLost):
         raise
     except BaseException:
         # The caller is going away: do not leave an orphaned rclone behind.
-        proc.kill()
-        proc.wait()
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
         raise
 
 
@@ -1089,6 +1140,16 @@ def _run_pair_locked(pair, force):
                     break
     except subprocess.TimeoutExpired:
         return _finish_run(pair_id, now, False, "Sync timed out", {})
+    except _ConnectionLost as e:
+        # bisync stopped gracefully (--resilient/--recover), nothing to
+        # repair. "unreachable" makes a full run skip the remaining pairs
+        # and keeps the notification to one per outage.
+        log("pair %s: connection lost - %s" % (pair_id, e))
+        return _finish_run(pair_id, now, False,
+                           "Connection lost (%s) - Ferry will continue at"
+                           " the next sync" % e,
+                           {"filters_hash": filters_hash,
+                            "unreachable": True})
     except _UnlistableNames as e:
         # Everything else was copied; only the named file(s) are missing.
         log("pair %s: %s" % (pair_id, e))
@@ -1178,6 +1239,10 @@ def _finish_run(pair_id, timestamp, ok, message, extra_fields):
             if previous.get("unreachable"):
                 log("pair %s still unreachable - already notified"
                     % pair_id)
+            elif _batch_outage is not None:
+                # Announced once at the end of the full run, together
+                # with the pairs it did not get to.
+                _batch_outage.append(name)
             else:
                 notify.send("Ferry: sync failed",
                             "%s: %s" % (name, message))
@@ -1201,6 +1266,7 @@ def run_pair_async(pair_id, force=False):
 
 def run_all_now():
     """Synchronous full run, honoring the network rule. Used by the timer helper and the async UI wrapper."""
+    global _batch_outage
     allowed, reason = network.allowed_by_rule(settings_manager.get("network_rule"))
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     if not allowed:
@@ -1227,26 +1293,31 @@ def run_all_now():
             queued = [p["id"] for p in pairs if not p.get("paused")]
             _set_run_state(queued=queued)
             _send("sync-queued", {"pairs": queued})
-            for pair in pairs:
-                if pair.get("paused"):
-                    log("skipping paused pair %s" % pair["id"])
-                    results.append(pair_result(pair, {"paused": True}))
-                    continue
-                try:
-                    outcome = run_pair(pair["id"], check_network=False)
-                except Exception as e:
-                    # One broken pair must not end the run for the others -
-                    # nor leave them marked as waiting in the UI, which only
-                    # clears its queue on sync-all-finished.
-                    log("pair %s failed unexpectedly: %s" % (pair["id"], e))
-                    outcome = {"ok": False, "message": str(e)}
-                results.append(pair_result(pair, outcome))
-                # A pair that never got to _run_pair_locked (skipped) is
-                # still in the queue.
-                _set_run_state(dequeue=pair["id"])
-            sync_pairs.clear_last_skip()
+            _batch_outage = []
+            try:
+                stop_reason, not_synced = _run_pairs(pairs, results)
+            finally:
+                outage, _batch_outage = _batch_outage, None
             timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
             sync_pairs.set_last_global_run(timestamp)
+            if stop_reason and not_synced:
+                # Banner in the app: "Last sync skipped: ..."
+                sync_pairs.set_last_skip("%s - %d pair(s) not synced (%s)"
+                                         % (stop_reason, not_synced,
+                                            timestamp))
+                log("global sync run stopped: %s - %d pair(s) not synced"
+                    % (stop_reason, not_synced))
+            else:
+                sync_pairs.clear_last_skip()
+            if outage:
+                # Only pairs that were reachable before count here (see
+                # _finish_run), so an outage that lasts over several timer
+                # runs is announced once.
+                text = "%s: %s" % (", ".join(outage), stop_reason
+                                   or "Server not reachable")
+                if not_synced:
+                    text += " - %d more pair(s) not synced" % not_synced
+                notify.send("Ferry: sync stopped", text)
     except _RunLockBusy:
         # Same as the network skip: no error, no notification, try again at
         # the next timer tick.
@@ -1254,9 +1325,66 @@ def run_all_now():
                                     "skipped": True, "reason": BUSY_REASON})
         log("global sync run skipped: %s" % BUSY_REASON)
         return {"skipped": True, "reason": BUSY_REASON}
-    _send("sync-all-finished", {"timestamp": timestamp})
+    finished = {"timestamp": timestamp}
+    if stop_reason:
+        finished.update({"stopped": True, "reason": stop_reason})
+    _send("sync-all-finished", finished)
     log("global sync run finished")
     return {"skipped": False, "results": results}
+
+
+def _run_pairs(pairs, results):
+    """Run the pairs of a full run one after another.
+
+    The network is checked again before every pair after the first (the
+    first was checked by run_all_now): a connection that drops mid-run -
+    flight mode, Wi-Fi gone with the Wi-Fi only rule - ends the run instead
+    of letting every remaining pair wait for its own timeouts. The same
+    happens after a pair that could not reach the server: all pairs share
+    the one account, so the next ones would fail the same way.
+
+    Appends one result per pair to results; returns (stop_reason, number
+    of pairs not run because of it). stop_reason is "" for a full run.
+    """
+    rule = settings_manager.get("network_rule")
+    stop_reason = ""
+    not_synced = 0
+    first = True
+    for pair in pairs:
+        if pair.get("paused"):
+            log("skipping paused pair %s" % pair["id"])
+            results.append(pair_result(pair, {"paused": True}))
+            continue
+        if not stop_reason and not first:
+            allowed, reason = network.allowed_by_rule(rule)
+            if not allowed:
+                stop_reason = reason
+        first = False
+        if stop_reason:
+            not_synced += 1
+            results.append(pair_result(pair, {
+                "skipped": True, "message": "Not synced: %s" % stop_reason}))
+            _set_run_state(dequeue=pair["id"])
+            continue
+        try:
+            outcome = run_pair(pair["id"], check_network=False)
+        except Exception as e:
+            # One broken pair must not end the run for the others -
+            # nor leave them marked as waiting in the UI, which only
+            # clears its queue on sync-all-finished.
+            log("pair %s failed unexpectedly: %s" % (pair["id"], e))
+            outcome = {"ok": False, "message": str(e)}
+        results.append(pair_result(pair, outcome))
+        # A pair that never got to _run_pair_locked (skipped) is
+        # still in the queue.
+        _set_run_state(dequeue=pair["id"])
+        if isinstance(outcome, dict) and outcome.get("unreachable") \
+                and "last_ok" in outcome and not outcome.get("last_ok"):
+            # Tell a dropped connection from a server that is down - the
+            # banner then names what the user can do something about.
+            allowed, reason = network.allowed_by_rule(rule)
+            stop_reason = reason if not allowed else "server not reachable"
+    return stop_reason, not_synced
 
 
 def pair_result(pair, outcome):

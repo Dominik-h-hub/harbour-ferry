@@ -795,6 +795,10 @@ Page {
             setHandler('sync-all-finished', function(info) {
                 if (info.skipped) {
                     Notices.show(qsTr("Sync skipped: %1").arg(info.reason));
+                } else if (info.stopped) {
+                    // Connection lost or server down during the run - the
+                    // remaining pairs were not started.
+                    Notices.show(qsTr("Sync stopped: %1").arg(info.reason));
                 } else {
                     Notices.show(qsTr("Synchronization finished"));
                 }

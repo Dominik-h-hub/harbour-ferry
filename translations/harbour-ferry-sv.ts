@@ -620,7 +620,12 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
         <translation>Synk skippad: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="799"/>
+        <location filename="../qml/pages/MainPage.qml" line="801"/>
+        <source>Sync stopped: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="803"/>
         <source>Synchronization finished</source>
         <translation>Synkronisering slutförd</translation>
     </message>

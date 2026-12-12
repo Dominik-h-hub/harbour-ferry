@@ -20,6 +20,37 @@ from version import APP_VERSION, APP_RELEASE, APP_VERSION_FULL
 APP_NAME = "harbour-ferry"
 
 
+# Hang diagnosis: "kill -USR1 <pid>" (find it with "pgrep -af harbour-ferry")
+# writes the Python stack of every thread to logs/stack-dump.log. faulthandler
+# works from the signal handler itself, so it answers even when the
+# interpreter is stuck - which is when it is needed. Costs nothing until the
+# signal arrives; registering it also keeps SIGUSR1 from killing the app.
+_stack_dump_file = None
+
+
+def _register_stack_dump():
+    global _stack_dump_file
+    try:
+        import faulthandler
+        import signal
+        if not hasattr(faulthandler, "register") \
+                or not hasattr(signal, "SIGUSR1"):
+            return
+        base = os.environ.get("XDG_DATA_HOME",
+                              os.path.join(os.path.expanduser("~"),
+                                           ".local", "share"))
+        logs = os.path.join(base, APP_NAME, APP_NAME, "logs")
+        os.makedirs(logs, exist_ok=True)
+        _stack_dump_file = open(os.path.join(logs, "stack-dump.log"), "a")
+        faulthandler.register(signal.SIGUSR1, file=_stack_dump_file,
+                              all_threads=True)
+    except Exception:
+        pass
+
+
+_register_stack_dump()
+
+
 # An encrypted library is addressed through a connection string that carries
 # its key: "remote,library=X,library_key=Y:path". rclone's "obscure" is
 # reversible with "rclone reveal", so such a key in a log file is the library

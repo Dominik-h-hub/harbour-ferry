@@ -620,7 +620,12 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
         <translation>Sünkroonimine on jäetud vahele: %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="799"/>
+        <location filename="../qml/pages/MainPage.qml" line="801"/>
+        <source>Sync stopped: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="803"/>
         <source>Synchronization finished</source>
         <translation>Sünkroonimine lõppes</translation>
     </message>

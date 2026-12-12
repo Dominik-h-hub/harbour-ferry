@@ -153,6 +153,32 @@ use the id then. The helper prints one result line per pair and exits with:
 | 3 | `--pair` matched no pair, or more than one |
 | 64 | invalid arguments |
 
+### Diagnosing a frozen app
+
+If Ferry stops responding, it can write out where its Python code is
+stuck - in every thread, even when the interpreter itself is blocked. Run
+these as the device user (`defaultuser`) in a terminal on the device while
+the app is frozen:
+
+```sh
+pgrep -af harbour-ferry     # find the app process: ".../sailfish-qml harbour-ferry"
+kill -USR1 <pid>            # the app keeps running, nothing is changed
+cat ~/.local/share/harbour-ferry/harbour-ferry/logs/stack-dump.log
+```
+
+Every signal adds one dump to the file, so a second one a few seconds
+later shows whether the app is really stuck or just busy. Attach the file
+to the bug report.
+
+Only send the signal to the app process (or to the background helper,
+`.../sync_helper.py`): another process - the launcher, for example - is
+terminated by `SIGUSR1`, so do not use `pkill -f harbour-ferry`.
+
+Note for developers: under the Qt Creator debugger, flight mode (or any
+loss of the Wi-Fi connection to the PC) cuts the connection the app writes
+its output to. The app then freezes or exits - that is the debug session,
+not Ferry; started normally, the app is not affected.
+
 ## Technical Information
 
 - Qt 5.6.3 (Sailfish OS Silica UI) + Python 3 backend via PyOtherSide — no C++,
