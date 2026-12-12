@@ -100,11 +100,13 @@ Dialog {
                 menu: ContextMenu {
                     MenuItem { text: qsTr("Manual only") }
                     MenuItem { text: qsTr("Every 5 minutes") }
+                    MenuItem { text: qsTr("Every 10 minutes") }
                     MenuItem { text: qsTr("Every 15 minutes") }
                     MenuItem { text: qsTr("Every 30 minutes") }
                     MenuItem { text: qsTr("Every hour") }
                     MenuItem { text: qsTr("Every 6 hours") }
                     MenuItem { text: qsTr("Every 12 hours") }
+                    MenuItem { text: qsTr("Every 24 hours (at 00:00)") }
                 }
             }
 
@@ -290,7 +292,7 @@ Dialog {
     Python {
         id: python
 
-        property var intervalKeys: ["manual", "5min", "15min", "30min", "1h", "6h", "12h"]
+        property var intervalKeys: ["manual", "5min", "10min", "15min", "30min", "1h", "6h", "12h", "24h"]
 
         function refreshSummary() {
             if (!page.modulesReady) {

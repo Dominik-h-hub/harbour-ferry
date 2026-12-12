@@ -9,6 +9,7 @@
 # - Summary of changes
 
 * Fri Dec 11 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-1
+- ADDED: background sync every 10 minutes and every 24 hours at midnight
 - ADDED: sync the remote root folder (all backends except Seafile, whose root holds the libraries) - with a hint that this may sync a large number of files
 - FIX: files in the remote root are shown in the remote tab (Nextcloud, WebDAV, ...); uploads into the root are possible
 - ADDED: sync status per pair - waiting pairs are marked, the running pair shows a spinner

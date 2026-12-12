@@ -23,10 +23,10 @@ log = common.make_logger("settings")
 _LOCK = threading.Lock()
 
 DEFAULTS = {
-    "interval": "manual",        # FR-18: manual/15min/30min/1h/6h/12h
-    "network_rule": "wifi",      # FR-19: "wifi" or "any"
+    "interval": "manual",        #manual/5min/10min/15min/30min/1h/6h/12h/24h
+    "network_rule": "wifi",      #"wifi" or "any"
     "excludes": [".thumbnails/**", "*.tmp", "*~", ".~lock*", ".cache/**"],
-    "max_delete": 50,            # FR-14: percent
+    "max_delete": 50,            # percentage
     # Turns rclone's TLS certificate check off for the account (the
     # "Accept self-signed certificates" switch in the account form).
     # Lives here rather than in the rclone remote because it has to
