@@ -750,6 +750,16 @@ Page {
             });
         }
 
+        function applyStartTab() {
+            // Start page from the settings (default: local syncs). Only at
+            // app start - later changes apply the next time the app opens.
+            call('settings_manager.get', ['start_tab'], function(tab) {
+                if (tab === "remote") {
+                    page.currentTab = 1;
+                }
+            });
+        }
+
         function checkFirstRun() {
             // First-start wizard: open the account dialog
             // directly when no account is configured yet.
@@ -810,9 +820,12 @@ Page {
                 importModule('sync_engine', function() {
                     importModule('remote_browser', function() {
                         importModule('config_manager', function() {
-                            ready = true;
-                            refresh();
-                            checkFirstRun();
+                            importModule('settings_manager', function() {
+                                ready = true;
+                                applyStartTab();
+                                refresh();
+                                checkFirstRun();
+                            });
                         });
                     });
                 });

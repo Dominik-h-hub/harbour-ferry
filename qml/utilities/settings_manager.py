@@ -32,6 +32,8 @@ DEFAULTS = {
     # Lives here rather than in the rclone remote because it has to
     # reach every rclone process, the background sync helper included.
     "insecure_tls": False,
+    # Tab the main page opens on: "local" (local syncs) or "remote".
+    "start_tab": "local",
 }
 
 
@@ -87,6 +89,8 @@ def apply_all_background(new_settings):
         import timer_manager
         if "network_rule" in new_settings:
             set_setting("network_rule", new_settings["network_rule"])
+        if new_settings.get("start_tab") in ("local", "remote"):
+            set_setting("start_tab", new_settings["start_tab"])
         if "max_delete" in new_settings:
             set_setting("max_delete", new_settings["max_delete"])
         if "excludes_text" in new_settings:

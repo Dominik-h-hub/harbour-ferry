@@ -152,6 +152,18 @@ Dialog {
                 placeholderText: qsTr("e.g. *.tmp")
             }
 
+            SectionHeader { text: qsTr("Display") }
+
+            ComboBox {
+                id: startTabCombo
+                label: qsTr("Start page")
+                description: qsTr("Tab shown when the app starts")
+                menu: ContextMenu {
+                    MenuItem { text: qsTr("Local syncs") }
+                    MenuItem { text: qsTr("Remote") }
+                }
+            }
+
             SectionHeader { text: qsTr("Support") }
 
             BackgroundItem {
@@ -327,6 +339,7 @@ Dialog {
                 intervalCombo.currentIndex =
                     Math.max(0, intervalKeys.indexOf(settings.interval));
                 networkCombo.currentIndex = settings.network_rule === "any" ? 1 : 0;
+                startTabCombo.currentIndex = settings.start_tab === "remote" ? 1 : 0;
                 maxDeleteSlider.value = settings.max_delete;
                 excludesArea.text = settings.excludes.join("\n");
                 page.settingsLoaded = true;
@@ -339,6 +352,7 @@ Dialog {
             call('settings_manager.apply_all_background', [{
                 interval: intervalKeys[intervalCombo.currentIndex],
                 network_rule: networkCombo.currentIndex === 1 ? "any" : "wifi",
+                start_tab: startTabCombo.currentIndex === 1 ? "remote" : "local",
                 max_delete: Math.round(maxDeleteSlider.value),
                 excludes_text: excludesArea.text
             }], function() {});

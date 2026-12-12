@@ -610,17 +610,17 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
         <translation>Appairage supprimé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="759"/>
+        <location filename="../qml/pages/MainPage.qml" line="769"/>
         <source>Welcome! Please set up your account first.</source>
         <translation>Bienvenue ! Merci de paramétrer votre compte pour commencer.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="787"/>
+        <location filename="../qml/pages/MainPage.qml" line="797"/>
         <source>Sync skipped: %1</source>
         <translation>Synchronisation ignorée : %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="789"/>
+        <location filename="../qml/pages/MainPage.qml" line="799"/>
         <source>Synchronization finished</source>
         <translation>Synchronisation terminée</translation>
     </message>
@@ -897,46 +897,71 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="155"/>
+        <source>Display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="159"/>
+        <source>Start page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="160"/>
+        <source>Tab shown when the app starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="162"/>
+        <source>Local syncs</source>
+        <translation type="unfinished">Synchros locales</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="163"/>
+        <source>Remote</source>
+        <translation type="unfinished">Distant</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="167"/>
         <source>Support</source>
         <translation>Support</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="165"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="177"/>
         <source>Diagnostics</source>
         <translation>Diagnostiques</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="172"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="184"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="184"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="196"/>
         <source>App Version</source>
         <translation>Version de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="211"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="223"/>
         <source>Report a bug or request a feature</source>
         <translation>Rapport de bug ou demande de fonctionnalité</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="239"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="251"/>
         <source>Add a translation</source>
         <translation>Ajouter une traduction</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="267"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="279"/>
         <source>Code Repository</source>
         <translation>Dépôt de code</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="320"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="332"/>
         <source>Next run: %1</source>
         <translation>Prochaine exécution : %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="320"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="332"/>
         <source>Active</source>
         <translation>Actif</translation>
     </message>
