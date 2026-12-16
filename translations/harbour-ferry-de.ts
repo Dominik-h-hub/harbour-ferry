@@ -36,7 +36,7 @@
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="186"/>
         <source>The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das gespeicherte Konto kann nicht gelesen werden. Gib das Konto erneut ein, um es neu einzurichten – die alte Konfiguration bleibt als Sicherungsdatei erhalten. Die Sync-Paare bleiben bestehen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="375"/>
@@ -220,13 +220,13 @@
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="51"/>
         <source>Filen email address</source>
-        <translation type="unfinished"></translation>
+        <translation>Filen-E-Mail-Adresse</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="54"/>
         <source>API key</source>
         <extracomment>Account form, Filen. The key that authenticates Ferry with the Filen service.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>API-Schlüssel</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="56"/>
@@ -275,7 +275,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
         <location filename="../qml/pages/BackendFields.qml" line="87"/>
         <source>Required. Create it with the Filen CLI: log in there and run &quot;filen export-api-key&quot;. With the key Ferry does not log in itself, so it works with two-factor authentication as well. After changing the Filen password, export a new key.</source>
         <extracomment>Account form, Filen. &quot;filen export-api-key&quot; is a command and has to stay exactly as it is.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Erforderlich. Erstelle ihn mit der Filen-CLI: Melde dich dort an und führe &quot;filen export-api-key&quot; aus. Mit dem Schlüssel meldet sich Ferry nicht selbst an, daher funktioniert es auch mit Zwei-Faktor-Authentifizierung. Nach einer Änderung des Filen-Passworts musst du einen neuen Schlüssel exportieren.</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="90"/>
@@ -289,7 +289,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="67"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synchronisiere ...</translation>
     </message>
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="68"/>
@@ -518,7 +518,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/MainPage.qml" line="493"/>
         <source>View</source>
-        <translation type="unfinished">Anzeigen</translation>
+        <translation>Anzeigen</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="729"/>
@@ -539,12 +539,12 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/MainPage.qml" line="313"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synchronisiere ...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="314"/>
         <source>Waiting to sync ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Wartet auf Sync ...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="363"/>
@@ -571,7 +571,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
         <location filename="../qml/pages/MainPage.qml" line="413"/>
         <location filename="../qml/pages/MainPage.qml" line="506"/>
         <source>Open root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Hauptverzeichnis öffnen</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="427"/>
@@ -622,7 +622,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/MainPage.qml" line="806"/>
         <source>Sync stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sync abgebrochen: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="808"/>
@@ -650,7 +650,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="105"/>
         <source>Select root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Hauptverzeichnis auswählen</translation>
     </message>
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="125"/>
@@ -833,7 +833,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="103"/>
         <source>Every 10 minutes</source>
-        <translation type="unfinished">Alle 30 Minuten {10 ?}</translation>
+        <translation>Alle 10 Minuten</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="104"/>
@@ -863,7 +863,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="109"/>
         <source>Every 24 hours (at 00:00)</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle 24 Stunden (um 00:00 Uhr)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="115"/>
@@ -903,27 +903,27 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="155"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzeige</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="159"/>
         <source>Start page</source>
-        <translation type="unfinished"></translation>
+        <translation>Startseite</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="160"/>
         <source>Tab shown when the app starts</source>
-        <translation type="unfinished"></translation>
+        <translation>Tab, der beim Start der App angezeigt wird</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="162"/>
         <source>Local syncs</source>
-        <translation type="unfinished">Lokale Syncs</translation>
+        <translation>Lokale Syncs</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>Remote</source>
-        <translation type="unfinished">Remote</translation>
+        <translation>Remote</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -1020,7 +1020,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
         <source>Upload and delete from device</source>
-        <translation type="unfinished"></translation>
+        <translation>Hochladen und vom Gerät löschen</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="130"/>
@@ -1076,12 +1076,12 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="170"/>
         <source>Root folder (entire storage)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hauptverzeichnis (gesamter Speicher)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="192"/>
         <source>The root folder is your entire remote storage. Depending on its size, a very large number of files and folders is synchronized, and the first run can take a long time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Hauptverzeichnis ist dein gesamter Remote-Speicher. Je nach Größe wird eine sehr große Anzahl an Dateien und Ordnern synchronisiert, und der erste Lauf kann lange dauern.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="202"/>
@@ -1091,7 +1091,7 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="206"/>
         <source>Files are uploaded to the remote folder and then deleted on the device. A file is only deleted after its upload was verified (by size, and by checksum where the server supports it). Folders stay, excluded files stay, and files changed in the last minute wait for the next run. Ferry never deletes anything on the remote side.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dateien werden in den Remote-Ordner hochgeladen und danach auf dem Gerät gelöscht. Eine Datei wird erst gelöscht, wenn ihr Upload geprüft wurde (über die Größe und, wo der Server es unterstützt, über eine Prüfsumme). Ordner bleiben, ausgeschlossene Dateien bleiben, und Dateien, die in der letzten Minute geändert wurden, warten auf den nächsten Lauf. Ferry löscht auf der Remote-Seite nie etwas.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="207"/>
@@ -1101,22 +1101,22 @@ Ohne Schema verwendet Ferry https - stelle der Adresse http:// voran, wenn der S
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="217"/>
         <source>The remote folder then holds the only copy of these files. Anything deleted there later is gone for good.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Remote-Ordner enthält dann die einzige Kopie dieser Dateien. Was dort später gelöscht wird, ist endgültig weg.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="243"/>
         <source>Delete after upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach Upload löschen</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="252"/>
         <source>Delete files from the device?</source>
-        <translation type="unfinished"></translation>
+        <translation>Dateien vom Gerät löschen?</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="260"/>
         <source>Every run uploads the files of %1 and then deletes them on this device. Only the copy in the remote folder is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeder Lauf lädt die Dateien aus %1 hoch und löscht sie danach auf diesem Gerät. Nur die Kopie im Remote-Ordner bleibt erhalten.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="278"/>
