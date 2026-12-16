@@ -9,6 +9,7 @@
 # - Summary of changes
 
 * Fri Dec 11 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-1
+- FIX: the cover notices a background sync that starts while it is visible
 - FIX: an unreadable account configuration is only replaced when Sailfish Secrets answers
 - ADDED: new sync mode "Upload and delete from device"
 - ADDED: hang diagnosis - "kill -USR1 <pid>" writes the stack of every Python thread to logs/stack-dump.log (see README)

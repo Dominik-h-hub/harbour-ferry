@@ -109,10 +109,13 @@ CoverBackground {
         }
     }
 
+    // Polls while the cover is visible: quickly during a run of another
+    // process, slowly otherwise - a timer helper run that starts while the
+    // cover is already active sends no event, only a poll can notice it.
     Timer {
-        interval: 5000
+        interval: cover.externalRun ? 5000 : 30000
         repeat: true
-        running: cover.externalRun && cover.status === Cover.Active
+        running: cover.status === Cover.Active
         onTriggered: python.refresh()
     }
 
