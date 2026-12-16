@@ -197,30 +197,44 @@ def get_config_password(create=True):
 def config_password_state():
     """Where the config password stands, without creating one.
 
-    "present"     - a store holds one (it may still not fit rclone.conf).
-    "missing"     - every store was asked and none holds one: it is gone.
+    "present"     - a password is stored that will survive a restart (it
+                    may still not fit rclone.conf).
+    "missing"     - Sailfish Secrets answered, and neither it nor the file
+                    fallback holds one: it is gone.
     "unavailable" - Sailfish Secrets did not answer (not running, or the
                     collection belongs to another application identity),
                     so a password may well be stored there.
 
-    The difference between the last two decides whether an unreadable
-    rclone.conf may be replaced (config_manager.setup_and_test). A password
-    generated while Secrets is merely unreachable lands in the file
-    fallback - and once Secrets answers again, its old value wins over that
-    file and the file is deleted (get_config_password), so the new
-    configuration would be locked with a password that no longer exists.
+    This decides whether an unreadable rclone.conf may be replaced
+    (config_manager.setup_and_test), so only an answer from Secrets counts.
+    Whenever Secrets answers again, its value wins over the file fallback
+    and the file is deleted (get_config_password). A password taken from
+    the file or from the process cache while Secrets is unreachable - or a
+    new one generated into the file - would therefore lock the replacement
+    configuration with a password that is gone after the next start.
+
+    When Secrets answers, the cache is aligned with the password that stays
+    (Secrets' value, else the file that the next start migrates into
+    Secrets), so the rclone calls that follow - the check of the old file
+    and the encryption of the new one - use exactly that password.
     """
+    global _cached_password
+    if not secrets_client.is_available():
+        log("Sailfish Secrets not reachable - config password state unknown")
+        return "unavailable"
+    try:
+        durable = secrets_client.get_secret(SECRET_NAME) or None
+    except secrets_client.SecretsError as e:
+        _log_secrets_failure(e)
+        return "unavailable"
+    if durable is None:
+        durable = _read_file() or None
     with _CACHE_LOCK:
-        if _cached_password:
-            return "present"
-    if secrets_client.is_available():
-        try:
-            if secrets_client.get_secret(SECRET_NAME):
-                return "present"
-        except secrets_client.SecretsError as e:
-            _log_secrets_failure(e)
-            return "present" if os.path.exists(_pass_path()) else "unavailable"
-    return "present" if os.path.exists(_pass_path()) else "missing"
+        if _cached_password and _cached_password != durable:
+            log("cached config password is not the stored one - "
+                "switching to the stored password")
+        _cached_password = durable
+    return "present" if durable else "missing"
 
 
 def has_config_password():
