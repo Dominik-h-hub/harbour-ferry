@@ -9,6 +9,7 @@
 # - Summary of changes
 
 * Fri Dec 11 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-1
+- FIX: two-way pairs kept after replacing an unreadable configuration resync on their next run instead of failing once
 - FIX: logs/stack-dump.log is kept when an account is removed or switched
 - FIX: the cover notices a background sync that starts while it is visible
 - FIX: an unreadable account configuration is only replaced when Sailfish Secrets answers

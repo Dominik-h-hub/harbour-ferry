@@ -349,7 +349,8 @@ def reset_state():
 
     Called when the account is removed or switched: the stored listings
     describe the remote side of the old account, and bisync would act on that
-    stale picture if a new pair ever reused the same paths.
+    stale picture if a new pair ever reused the same paths. Two-way pairs
+    that are kept (unreadable configuration replaced) are marked for resync.
     """
     removed = []
     for path in (_workdir(), _filters_dir()):
@@ -362,6 +363,12 @@ def reset_state():
     if os.path.isdir(transfer_list.list_dir()):
         transfer_list.delete_all()
         removed.append(os.path.basename(transfer_list.list_dir()))
+    # The listings are gone, so a kept two-way pair has to start over with
+    # --resync; without the mark its next run fails for lack of them.
+    try:
+        sync_pairs.mark_two_way_for_resync()
+    except Exception as e:
+        log("could not mark the sync pairs for resync: %s" % e)
     log("sync state reset (removed: %s)" % (removed or "nothing"))
     return removed
 

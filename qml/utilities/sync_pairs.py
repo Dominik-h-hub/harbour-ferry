@@ -297,6 +297,27 @@ def delete_pair(pair_id):
     return True
 
 
+def mark_two_way_for_resync():
+    """Set needs_resync on every two-way pair.
+
+    For sync_engine.reset_state: bisync cannot run without the listings of
+    its previous run, so a pair whose listings were deleted has to start
+    with --resync - otherwise its next run fails instead of recovering.
+    One-way modes keep no listings. Returns the number of marked pairs.
+    """
+    with _transaction():
+        data = _load()
+        marked = 0
+        for pair in data["pairs"]:
+            if pair_mode(pair) == MODE_BISYNC and not pair.get("needs_resync"):
+                pair["needs_resync"] = True
+                marked += 1
+        if marked:
+            _save(data)
+    log("%d two-way pair(s) marked for resync" % marked)
+    return marked
+
+
 def delete_all_pairs():
     """Remove every sync pair and the global run metadata.
 
