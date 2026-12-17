@@ -26,6 +26,10 @@ APP_NAME = "harbour-ferry"
 # interpreter is stuck - which is when it is needed. Costs nothing until the
 # signal arrives; registering it also keeps SIGUSR1 from killing the app.
 _stack_dump_file = None
+# Kept when the logs directory is cleared (sync_engine.reset_state): every
+# process holds its own descriptor on it, and a dump into an unlinked file
+# could not be read until the app restarts.
+STACK_DUMP_FILENAME = "stack-dump.log"
 
 
 def _register_stack_dump():
@@ -41,7 +45,7 @@ def _register_stack_dump():
                                            ".local", "share"))
         logs = os.path.join(base, APP_NAME, APP_NAME, "logs")
         os.makedirs(logs, exist_ok=True)
-        _stack_dump_file = open(os.path.join(logs, "stack-dump.log"), "a")
+        _stack_dump_file = open(os.path.join(logs, STACK_DUMP_FILENAME), "a")
         faulthandler.register(signal.SIGUSR1, file=_stack_dump_file,
                               all_threads=True)
     except Exception:

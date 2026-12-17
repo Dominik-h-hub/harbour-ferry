@@ -316,18 +316,48 @@ def log_path(pair_id):
     return os.path.join(_logs_dir(), "%s.log" % pair_id)
 
 
+def _clear_logs_dir():
+    """Delete the run logs, but keep the stack dump file.
+
+    Every Ferry process (app, timer helper, command line) registered its
+    SIGUSR1 handler on an open descriptor of that file (common.py). Deleting
+    it would send later dumps into an unlinked file that nobody can read.
+    Returns whether anything was removed.
+    """
+    path = _logs_dir()
+    if not os.path.isdir(path):
+        return False
+    removed = False
+    for name in os.listdir(path):
+        if name == common.STACK_DUMP_FILENAME:
+            continue
+        entry = os.path.join(path, name)
+        try:
+            if os.path.isdir(entry) and not os.path.islink(entry):
+                shutil.rmtree(entry, ignore_errors=True)
+            else:
+                os.remove(entry)
+            removed = True
+        except OSError as e:
+            log("could not remove %s: %s" % (entry, e))
+    return removed
+
+
 def reset_state():
-    """Drop the bisync working state, the filter files and the run logs.
+    """Drop the bisync working state, the filter files and the run logs
+    (the stack dump file stays, see _clear_logs_dir).
 
     Called when the account is removed or switched: the stored listings
     describe the remote side of the old account, and bisync would act on that
     stale picture if a new pair ever reused the same paths.
     """
     removed = []
-    for path in (_workdir(), _filters_dir(), _logs_dir()):
+    for path in (_workdir(), _filters_dir()):
         if os.path.isdir(path):
             shutil.rmtree(path, ignore_errors=True)
             removed.append(os.path.basename(path))
+    if _clear_logs_dir():
+        removed.append(os.path.basename(_logs_dir()))
     # The transfer lists describe the old account's destination as well.
     if os.path.isdir(transfer_list.list_dir()):
         transfer_list.delete_all()
