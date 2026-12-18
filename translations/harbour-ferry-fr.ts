@@ -36,7 +36,7 @@
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="186"/>
         <source>The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le compte enregistré ne peut pas être lu. Saisissez à nouveau les informations du compte pour le reconfigurer. L&apos;ancienne configuration est conservée dans un fichier de sauvegarde. Les appairages sont conservés.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="196"/>
