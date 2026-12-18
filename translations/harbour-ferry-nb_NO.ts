@@ -226,7 +226,7 @@
         <location filename="../qml/pages/BackendFields.qml" line="54"/>
         <source>API key</source>
         <extracomment>Account form, Filen. The key that authenticates Ferry with the Filen service.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>API-nøkkel</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="56"/>
@@ -289,7 +289,7 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="67"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synkroniserer...</translation>
     </message>
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="68"/>
@@ -493,17 +493,17 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/MainPage.qml" line="313"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synkroniserer...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="314"/>
         <source>Waiting to sync ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Venter på synkronisering...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="493"/>
         <source>View</source>
-        <translation type="unfinished">Vis</translation>
+        <translation>Vis</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="329"/>
@@ -622,7 +622,7 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/MainPage.qml" line="806"/>
         <source>Sync stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synkroniseringen stoppet: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="808"/>
@@ -833,7 +833,7 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="103"/>
         <source>Every 10 minutes</source>
-        <translation type="unfinished">Hvert 30. minutt {10 ?}</translation>
+        <translation>Hvert 10. minutt</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="104"/>
@@ -863,7 +863,7 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="109"/>
         <source>Every 24 hours (at 00:00)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hver 24 time (kl. 00:00)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="115"/>
@@ -908,7 +908,7 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="159"/>
         <source>Start page</source>
-        <translation type="unfinished"></translation>
+        <translation>Startside</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="160"/>
@@ -918,12 +918,12 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="162"/>
         <source>Local syncs</source>
-        <translation type="unfinished">Lokale synkroniseringer</translation>
+        <translation>Lokale synkroniseringer</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>Remote</source>
-        <translation type="unfinished">Ekstern</translation>
+        <translation>Ekstern</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -1035,7 +1035,7 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
         <source>Upload and delete from device</source>
-        <translation type="unfinished"></translation>
+        <translation>Last opportunity og slett fra enhet</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="130"/>
@@ -1131,12 +1131,12 @@ Uten protokoll bruker Ferry https – sett http:// foran adressen for en server 
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="243"/>
         <source>Delete after upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Slett etter opplasting</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="252"/>
         <source>Delete files from the device?</source>
-        <translation type="unfinished"></translation>
+        <translation>Slett filer fra enheten?</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="260"/>
