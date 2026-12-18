@@ -31,7 +31,7 @@
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="176"/>
         <source>With 2FA the server issued a login token; the password itself is not stored. Enter it again only to re-authenticate.</source>
-        <translation>Avec A2F le serveur émet un jeton de connexion ; le mot de passe lui-même n&apos;est pas stocké. Ré-entrer le uniquement pour une ré-authentification.</translation>
+        <translation>Avec A2F le serveur émet un jeton de connexion&#x202f;; le mot de passe lui-même n&apos;est pas stocké. Ré-entrer le uniquement pour une ré-authentification.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="186"/>
@@ -46,7 +46,7 @@
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="206"/>
         <source>Changing the server or user means another account: all sync pairs and the stored sync state are deleted, because they describe the previous one.</source>
-        <translation>Changer de serveur ou d&apos;utilisateur signifie changer de compte : tous les appairages et les statuts de synchronisation enregistrés sont supprimés, car leurs descriptions deviennent invalides.</translation>
+        <translation>Changer de serveur ou d&apos;utilisateur signifie changer de compte&#xa0;: tous les appairages et les statuts de synchronisation enregistrés sont supprimés, car leurs descriptions deviennent invalides.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="374"/>
@@ -205,7 +205,7 @@
         <location filename="../qml/pages/BackendFields.qml" line="45"/>
         <source>Server (US region: %1)</source>
         <extracomment>Account form, pCloud. %1 is the server address of pCloud&apos;s American (US) region; the field&apos;s own default is the European one.</extracomment>
-        <translation>Serveur (région US : %1)</translation>
+        <translation>Serveur (région US&#xa0;: %1)</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="47"/>
@@ -220,13 +220,13 @@
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="51"/>
         <source>Filen email address</source>
-        <translation type="unfinished"></translation>
+        <translation>Adresse e-mail Filen</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="54"/>
         <source>API key</source>
         <extracomment>Account form, Filen. The key that authenticates Ferry with the Filen service.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Clé API</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="56"/>
@@ -260,8 +260,8 @@
         <source>The server address, or the full WebDAV URL if you know it - Ferry completes a plain server address with the WebDAV path of your account.
 Example: https://cloud.example.com/remote.php/dav/files/USERID</source>
         <extracomment>Account form, Nextcloud. The example URL is a technical address - only USERID stands for something the user fills in.</extracomment>
-        <translation>L&apos;adresse du serveur, ou l&apos;URL WebDAV complète si vous la connaissez ; Ferry complète une simple adresse de serveur avec le chemin WebDAV de votre compte.
-Exemple : https://cloud.example.com/remote.php/dav/files/USERID</translation>
+        <translation>L&apos;adresse du serveur, ou l&apos;URL WebDAV complète si vous la connaissez&#x202f;; Ferry complète une simple adresse de serveur avec le chemin WebDAV de votre compte.
+Exemple&#xa0;: https://cloud.example.com/remote.php/dav/files/USERID</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="84"/>
@@ -269,7 +269,7 @@ Exemple : https://cloud.example.com/remote.php/dav/files/USERID</translation>
 Without a scheme Ferry uses https - put http:// in front of the address for a server without TLS, which sends the password in the clear.</source>
         <extracomment>Account form, plain WebDAV. The two example addresses and the scheme names https/http are technical and stay as they are.</extracomment>
         <translation>L&apos;adresse complète du partage WebDAV, incluant le chemin d&apos;accès. N&apos;indiquez le port que s&apos;il diffère de celui par défaut pour le protocole utilisé (https://dav.example.com:8443/dav).
-En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:// devant l&apos;adresse pour un serveur sans TLS, ce qui entraîne l&apos;envoi du mot de passe en clair.</translation>
+En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez http:// devant l&apos;adresse pour un serveur sans TLS, ce qui entraîne l&apos;envoi du mot de passe en clair.</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="87"/>
@@ -289,7 +289,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="67"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synchronisation...</translation>
     </message>
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="68"/>
@@ -327,7 +327,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/DiagnosticsPage.qml" line="52"/>
         <source>Report: </source>
-        <translation>Rapport : </translation>
+        <translation>Rapport&#xa0;: </translation>
     </message>
     <message>
         <location filename="../qml/pages/DiagnosticsPage.qml" line="61"/>
@@ -437,17 +437,17 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/MainPage.qml" line="158"/>
         <source>Last sync skipped: %1</source>
-        <translation>Dernière(s) synchronisation ignorée(s) : %1</translation>
+        <translation>Dernière(s) synchronisation ignorée(s)&#xa0;: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="168"/>
         <source>Sync paused: unusually many changes - long-press the pair and choose &apos;Force sync&apos; to confirm</source>
-        <translation>Synchronisation suspendue : nombre inhabituel de modifications - Appui long sur l&apos;appairage et choisir &apos;Forcer synchronisation&apos; pour confirmer</translation>
+        <translation>Synchronisation suspendue&#xa0;: nombre inhabituel de modifications - Appui long sur l&apos;appairage et choisir &apos;Forcer synchronisation&apos; pour confirmer</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="177"/>
         <source>Last full sync: %1</source>
-        <translation>Dernière(s) synchronisation(s) complète(s) : %1</translation>
+        <translation>Dernière(s) synchronisation(s) complète(s)&#xa0;: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="185"/>
@@ -493,12 +493,12 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/MainPage.qml" line="313"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synchronisation...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="314"/>
         <source>Waiting to sync ...</source>
-        <translation type="unfinished"></translation>
+        <translation>En attente de synchronisation...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="493"/>
@@ -555,7 +555,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
         <location filename="../qml/pages/MainPage.qml" line="413"/>
         <location filename="../qml/pages/MainPage.qml" line="506"/>
         <source>Open root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ouvrir le dossier racine</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="427"/>
@@ -587,7 +587,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
         <location filename="../qml/pages/MainPage.qml" line="727"/>
         <location filename="../qml/pages/MainPage.qml" line="738"/>
         <source>A sync is running - try again when it has finished</source>
-        <translation>Une synchronisation est en cours ; réessayez une fois qu’elle sera terminée</translation>
+        <translation>Une synchronisation est en cours&#x202f;; réessayez une fois qu’elle sera terminée</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="729"/>
@@ -612,17 +612,17 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/MainPage.qml" line="774"/>
         <source>Welcome! Please set up your account first.</source>
-        <translation>Bienvenue ! Merci de paramétrer votre compte pour commencer.</translation>
+        <translation>Bienvenue&#x202f;! Merci de paramétrer votre compte pour commencer.</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="802"/>
         <source>Sync skipped: %1</source>
-        <translation>Synchronisation ignorée : %1</translation>
+        <translation>Synchronisation ignorée&#xa0;: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="806"/>
         <source>Sync stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synchronisation interrompue&#xa0;: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="808"/>
@@ -650,7 +650,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="105"/>
         <source>Select root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner le dossier racine</translation>
     </message>
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="125"/>
@@ -833,7 +833,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="103"/>
         <source>Every 10 minutes</source>
-        <translation type="unfinished">Toutes les 30 minutes {10 ?}</translation>
+        <translation>Toutes les 10 minutes</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="104"/>
@@ -863,7 +863,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="109"/>
         <source>Every 24 hours (at 00:00)</source>
-        <translation type="unfinished"></translation>
+        <translation>Toutes les 24 heures (à 00h00)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="115"/>
@@ -883,7 +883,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="132"/>
         <source>Safety limit: max. deletions per run</source>
-        <translation>Limite de sécurité : max. suppressions par exécution</translation>
+        <translation>Limite de sécurité&#xa0;: max. suppressions par exécution</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="136"/>
@@ -893,7 +893,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="144"/>
         <source>One pattern per line; applies to all folder syncs. Changes trigger a full resync of each pair.</source>
-        <translation>Un critère par ligne ; s&apos;applique à tous les dossier synchronisés. Les modifications déclenchent une resynchronisation complète de chaque appairage.</translation>
+        <translation>Un critère par ligne&#x202f;; s&apos;applique à tous les dossier synchronisés. Les modifications déclenchent une resynchronisation complète de chaque appairage.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="152"/>
@@ -908,12 +908,12 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="159"/>
         <source>Start page</source>
-        <translation type="unfinished"></translation>
+        <translation>Page de démarrage</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="160"/>
         <source>Tab shown when the app starts</source>
-        <translation type="unfinished"></translation>
+        <translation>Onglet affiché au démarrage de l&apos;application</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="162"/>
@@ -963,7 +963,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="332"/>
         <source>Next run: %1</source>
-        <translation>Prochaine exécution : %1</translation>
+        <translation>Prochaine exécution&#xa0;: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="332"/>
@@ -1035,7 +1035,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
         <source>Upload and delete from device</source>
-        <translation type="unfinished"></translation>
+        <translation>Envoyer et supprimer de l&apos;appareil</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="130"/>
@@ -1101,7 +1101,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="202"/>
         <source>The first synchronization runs a full resync between both sides. Note: changes that keep a file&apos;s size identical are not detected (size-only comparison).</source>
-        <translation>La première synchronisation déclenche une resynchronisation complète dans les deux sens. Note : les fichiers dont la taille est identique ne seront pas détectés (comparaison par taille uniquement).</translation>
+        <translation>La première synchronisation déclenche une resynchronisation complète dans les deux sens. Note&#xa0;: les fichiers dont la taille est identique ne seront pas détectés (comparaison par taille uniquement).</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="204"/>
@@ -1116,7 +1116,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="207"/>
         <source>New and changed files are downloaded from the remote folder. Ferry never deletes anything on the device, and local changes are never uploaded - a local file that differs from the remote one is overwritten with the remote version.</source>
-        <translation>Les fichiers nouveaux ou modifiés sont téléchargés depuis le dossier distant. Ferry ne supprime jamais rien sur l&apos;appareil, et les modifications locales ne sont jamais envoyées ; si un fichier local diffère de la version distante, il est écrasé par cette dernière.</translation>
+        <translation>Les fichiers nouveaux ou modifiés sont téléchargés depuis le dossier distant. Ferry ne supprime jamais rien sur l&apos;appareil, et les modifications locales ne sont jamais envoyées&#x202f;; si un fichier local diffère de la version distante, il est écrasé par cette dernière.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="217"/>
@@ -1126,17 +1126,17 @@ En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="226"/>
         <source>Note: If you try to sync to an encrypted library (e.g. Seafile), the library must be unlocked first under remote tab.</source>
-        <translation>Note : Si vous tentez de synchroniser vers une bibliothèque chiffrée (par ex. Seafile), la bibliothèque doit être déverrouillée au préalable via l&apos;onglet Distant.</translation>
+        <translation>Note&#xa0;: Si vous tentez de synchroniser vers une bibliothèque chiffrée (par ex. Seafile), la bibliothèque doit être déverrouillée au préalable via l&apos;onglet Distant.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="243"/>
         <source>Delete after upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Supprimer après l&apos;envoi</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="252"/>
         <source>Delete files from the device?</source>
-        <translation type="unfinished"></translation>
+        <translation>Supprimer les fichiers de l’appareil&#x202f;?</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="260"/>
