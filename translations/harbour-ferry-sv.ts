@@ -36,7 +36,7 @@
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="186"/>
         <source>The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det lagrade kontot kan inte läsas. Ange kontot igen för att ställa in det på nytt. - Den gamla konfigurationen bevaras som en säkerhetskopia. Synkroniseringsparen stannar kvar.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AccountPage.qml" line="196"/>
@@ -220,13 +220,13 @@
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="51"/>
         <source>Filen email address</source>
-        <translation type="unfinished"></translation>
+        <translation>Filen e-postadress</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="54"/>
         <source>API key</source>
         <extracomment>Account form, Filen. The key that authenticates Ferry with the Filen service.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>API-nyckel</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="56"/>
@@ -275,7 +275,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
         <location filename="../qml/pages/BackendFields.qml" line="87"/>
         <source>Required. Create it with the Filen CLI: log in there and run &quot;filen export-api-key&quot;. With the key Ferry does not log in itself, so it works with two-factor authentication as well. After changing the Filen password, export a new key.</source>
         <extracomment>Account form, Filen. &quot;filen export-api-key&quot; is a command and has to stay exactly as it is.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Krävs. Skapa den med Filen CLI. Logga in där och kör &quot;filen export-api-key&quot;. Med nyckeln loggar Ferry inte in sig själv, så det fungerar med tvåfaktorsautentisering också. Exportera en ny nyckel efter att ha ändrat Filens lösenord.</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="90"/>
@@ -289,7 +289,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="67"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synkar...</translation>
     </message>
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="68"/>
@@ -493,17 +493,17 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/MainPage.qml" line="313"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Synkar...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="314"/>
         <source>Waiting to sync ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Väntar på att synka ...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="493"/>
         <source>View</source>
-        <translation type="unfinished">Visa</translation>
+        <translation>Visa</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="329"/>
@@ -555,7 +555,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
         <location filename="../qml/pages/MainPage.qml" line="413"/>
         <location filename="../qml/pages/MainPage.qml" line="506"/>
         <source>Open root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Öppna root-mappen</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="427"/>
@@ -622,7 +622,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/MainPage.qml" line="806"/>
         <source>Sync stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Synkronisering stoppade: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="808"/>
@@ -650,7 +650,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="105"/>
         <source>Select root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Välj root-mapp</translation>
     </message>
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="125"/>
@@ -833,7 +833,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="103"/>
         <source>Every 10 minutes</source>
-        <translation type="unfinished">Var 30:e minut {10 ?}</translation>
+        <translation>Var 10:e minut</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="104"/>
@@ -863,7 +863,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="109"/>
         <source>Every 24 hours (at 00:00)</source>
-        <translation type="unfinished"></translation>
+        <translation>Var 24:e timma (vid 00:00)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="115"/>
@@ -903,27 +903,27 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="155"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Visning</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="159"/>
         <source>Start page</source>
-        <translation type="unfinished"></translation>
+        <translation>Startsida</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="160"/>
         <source>Tab shown when the app starts</source>
-        <translation type="unfinished"></translation>
+        <translation>Fliken som visas när appen startas</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="162"/>
         <source>Local syncs</source>
-        <translation type="unfinished">Lokala synkningar</translation>
+        <translation>Lokala synkningar</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>Remote</source>
-        <translation type="unfinished">Fjärr</translation>
+        <translation>Fjärr</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -1035,7 +1035,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
         <source>Upload and delete from device</source>
-        <translation type="unfinished"></translation>
+        <translation>Ladda upp och ta bort från enheten</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="130"/>
@@ -1091,12 +1091,12 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="170"/>
         <source>Root folder (entire storage)</source>
-        <translation type="unfinished"></translation>
+        <translation>Root-mapp (hela lagringsutrymmet)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="192"/>
         <source>The root folder is your entire remote storage. Depending on its size, a very large number of files and folders is synchronized, and the first run can take a long time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Root-mappen är hela din fjärrlagring. Beroende på dess storlek synkroniseras ett mycket stort antal filer och mappar, och den första körningen kan ta lång tid.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="202"/>
@@ -1111,7 +1111,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="206"/>
         <source>Files are uploaded to the remote folder and then deleted on the device. A file is only deleted after its upload was verified (by size, and by checksum where the server supports it). Folders stay, excluded files stay, and files changed in the last minute wait for the next run. Ferry never deletes anything on the remote side.</source>
-        <translation type="unfinished"></translation>
+        <translation>Filer laddas upp till fjärrmappen och raderas sedan på enheten. En fil raderas endast efter att uppladdningen verifierats (via storlek, och genom kontrollsumma där servern stödjer det). Mappar bevaras, exkluderade filer bevaras, och filer som ändrats i sista minuten väntar på nästa körning. Ferry tar aldrig bort något på den fjärrsidan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="207"/>
@@ -1121,7 +1121,7 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="217"/>
         <source>The remote folder then holds the only copy of these files. Anything deleted there later is gone for good.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjärrmappen håller sedan den enda kopian av dessa filer. Allt som tas bort där senare är borta för gott.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="226"/>
@@ -1131,17 +1131,17 @@ Utan protokoll använder Ferry https - sätt http:// framför adressen för en s
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="243"/>
         <source>Delete after upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Ta bort efter uppladdning</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="252"/>
         <source>Delete files from the device?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vill du ta bort filer från enheten?</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="260"/>
         <source>Every run uploads the files of %1 and then deletes them on this device. Only the copy in the remote folder is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>Varje körning laddar upp filerna på %1 och tar sedan bort dem på den här enheten. Endast kopian i fjärrmappen hålls.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="278"/>
