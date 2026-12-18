@@ -226,7 +226,7 @@
         <location filename="../qml/pages/BackendFields.qml" line="54"/>
         <source>API key</source>
         <extracomment>Account form, Filen. The key that authenticates Ferry with the Filen service.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>APi-võti</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="56"/>
@@ -289,7 +289,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="67"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sünkroonin…</translation>
     </message>
     <message>
         <location filename="../qml/cover/CoverPage.qml" line="68"/>
@@ -493,17 +493,17 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/MainPage.qml" line="313"/>
         <source>Syncing ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sünkroonin…</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="314"/>
         <source>Waiting to sync ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ootan sünkroonimist…</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="493"/>
         <source>View</source>
-        <translation type="unfinished">Vaata</translation>
+        <translation>Vaata</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="329"/>
@@ -555,7 +555,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
         <location filename="../qml/pages/MainPage.qml" line="413"/>
         <location filename="../qml/pages/MainPage.qml" line="506"/>
         <source>Open root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Ava juurkaust</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="427"/>
@@ -622,7 +622,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/MainPage.qml" line="806"/>
         <source>Sync stopped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sünkroonimine on lõpetatud: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="808"/>
@@ -650,7 +650,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="105"/>
         <source>Select root folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Vali juurkaust</translation>
     </message>
     <message>
         <location filename="../qml/pages/RemoteBrowserPage.qml" line="125"/>
@@ -833,7 +833,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="103"/>
         <source>Every 10 minutes</source>
-        <translation type="unfinished">Iga 30 minuti järel {10 ?}</translation>
+        <translation>Iga 10 minuti järel</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="104"/>
@@ -863,7 +863,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="109"/>
         <source>Every 24 hours (at 00:00)</source>
-        <translation type="unfinished"></translation>
+        <translation>Iga 24 tunni järel (kell 00:00)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="115"/>
@@ -903,27 +903,27 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="155"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekraan</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="159"/>
         <source>Start page</source>
-        <translation type="unfinished"></translation>
+        <translation>Avaleht</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="160"/>
         <source>Tab shown when the app starts</source>
-        <translation type="unfinished"></translation>
+        <translation>Rakenduse käivitamisel kuvatav vahekaart</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="162"/>
         <source>Local syncs</source>
-        <translation type="unfinished">Kohalikud sünkroonimised</translation>
+        <translation>Kohalikud sünkroonimised</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="163"/>
         <source>Remote</source>
-        <translation type="unfinished">Kaugseade</translation>
+        <translation>Sünkroonimine kaugseadmesse</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="167"/>
@@ -1035,7 +1035,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
         <source>Upload and delete from device</source>
-        <translation type="unfinished"></translation>
+        <translation>Laadi üles ja kustuta seadmest</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="130"/>
@@ -1091,7 +1091,7 @@ Kui skeemi ei ole märgitud, kasutab Ferry https-protokolli. Küll aga TLS-ita s
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="170"/>
         <source>Root folder (entire storage)</source>
-        <translation type="unfinished"></translation>
+        <translation>Juurkaust (terve andmeruum)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="192"/>
