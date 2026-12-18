@@ -275,7 +275,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
         <location filename="../qml/pages/BackendFields.qml" line="87"/>
         <source>Required. Create it with the Filen CLI: log in there and run &quot;filen export-api-key&quot;. With the key Ferry does not log in itself, so it works with two-factor authentication as well. After changing the Filen password, export a new key.</source>
         <extracomment>Account form, Filen. &quot;filen export-api-key&quot; is a command and has to stay exactly as it is.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Obligatoire. Générez-la à l&apos;aide de l&apos;interface en ligne de commande de Filen&#xa0;: connectez-vous à celle-ci, puis exécutez la commande &quot;filen export-api-key&quot;. Avec cette clé, Ferry n&apos;a pas besoin de se connecter lui-même, cela fonctionne donc également avec l&apos;authentification à deux facteurs. Après avoir modifié votre mot de passe Filen, exportez une nouvelle clé.</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="90"/>
@@ -903,7 +903,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="155"/>
         <source>Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Affichage</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="159"/>
@@ -1091,12 +1091,12 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="170"/>
         <source>Root folder (entire storage)</source>
-        <translation type="unfinished"></translation>
+        <translation>Dossier racine (espace de stockage complet)</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="192"/>
         <source>The root folder is your entire remote storage. Depending on its size, a very large number of files and folders is synchronized, and the first run can take a long time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le dossier racine correspond à l&apos;intégralité de votre espace de stockage distant. Selon sa taille, un très grand nombre de fichiers et de dossiers seront synchronisés, et la première synchronisation peut prendre beaucoup de temps.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="202"/>
@@ -1111,7 +1111,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="206"/>
         <source>Files are uploaded to the remote folder and then deleted on the device. A file is only deleted after its upload was verified (by size, and by checksum where the server supports it). Folders stay, excluded files stay, and files changed in the last minute wait for the next run. Ferry never deletes anything on the remote side.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les fichiers sont envoyés vers le dossier distant, puis supprimés de l&apos;appareil. Un fichier n&apos;est supprimé qu&apos;une fois son transfert vérifié (par sa taille et, lorsque le serveur le permet, par sa somme de contrôle). Les dossiers sont conservés, tout comme les fichiers exclus. Les fichiers modifiés au cours de la dernière minute attendent la prochaine exécution. Ferry ne supprime jamais rien du côté distant.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="207"/>
@@ -1121,7 +1121,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="217"/>
         <source>The remote folder then holds the only copy of these files. Anything deleted there later is gone for good.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le dossier distant contient alors l&apos;unique copie de ces fichiers. Tout fichier qui y serait supprimé par la suite serait définitivement perdu.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="226"/>
@@ -1141,7 +1141,7 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="260"/>
         <source>Every run uploads the files of %1 and then deletes them on this device. Only the copy in the remote folder is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chaque exécution envoie les fichiers de %1 vers le dossier distant, puis les supprime de cet appareil. Seule la copie présente dans le dossier distant est conservée.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SyncPairEditorPage.qml" line="278"/>
