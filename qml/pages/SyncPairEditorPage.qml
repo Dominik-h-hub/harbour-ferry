@@ -1,9 +1,10 @@
 /*
  * Ferry - sync pair editor.
- * Optional display name, mode selection two-way/upload only/download only,
- * type selection folder/single file (two-way only), "do not transfer again"
- * switch (one-way only); local picker uses the own file browser, remote picker
- * uses the remote browser in picker mode.
+ * Optional display name, mode selection two-way/upload only/download only/
+ * upload and delete from device, type selection folder/single file (two-way
+ * only), "do not transfer again" switch (upload/download only); local picker
+ * uses the own file browser, remote picker uses the remote browser in picker
+ * mode. Choosing "upload and delete" has to be confirmed when saving.
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -14,6 +15,7 @@ import io.thp.pyotherside 1.5
 
 Page {
     id: page
+    allowedOrientations: Orientation.All
 
     property string pairId: ""      // empty = create new pair
     property string localPath: ""
@@ -25,10 +27,41 @@ Page {
 
     // Mode combo entries in order; unknown modes load as two-way, as in
     // sync_pairs.pair_mode().
-    readonly property var modes: ["bisync", "push", "pull"]
+    readonly property var modes: ["bisync", "push", "pull", "move"]
 
     function pairMode() {
         return page.modes[modeCombo.currentIndex] || "bisync";
+    }
+
+    // Only upload and download remember what they transferred
+    // (sync_pairs.SKIP_MODES) - a move pair keeps nothing on the device.
+    function canSkip() {
+        return page.pairMode() === "push" || page.pairMode() === "pull";
+    }
+
+    // A mode that deletes on the device is never switched on silently:
+    // a new move pair, or an existing pair changed to it, asks first.
+    function save() {
+        var wasMove = page.loadedPair && page.loadedPair.mode === "move";
+        if (page.pairMode() === "move" && !wasMove) {
+            var dialog = pageStack.push(moveConfirmDialog);
+            dialog.accepted.connect(function() {
+                // Saved once the dialog is gone (onStatusChanged): save()
+                // pops this page, which fails while the dialog still animates.
+                page.saveWhenActive = true;
+            });
+        } else {
+            python.save();
+        }
+    }
+
+    property bool saveWhenActive: false
+
+    onStatusChanged: {
+        if (status === PageStatus.Active && page.saveWhenActive) {
+            page.saveWhenActive = false;
+            python.save();
+        }
     }
 
     function pairType() {
@@ -49,7 +82,7 @@ Page {
             MenuItem {
                 text: qsTr("Save")
                 enabled: !page.busy && page.localPath !== "" && page.remotePath !== ""
-                onClicked: python.save()
+                onClicked: page.save()
             }
         }
 
@@ -81,6 +114,7 @@ Page {
                     MenuItem { text: qsTr("Two-way sync") }
                     MenuItem { text: qsTr("Upload only (one-way)") }
                     MenuItem { text: qsTr("Download only (one-way)") }
+                    MenuItem { text: qsTr("Upload and delete from device") }
                 }
                 onCurrentIndexChanged: {
                     if (page.pairMode() !== "bisync" && typeCombo.currentIndex === 1) {
@@ -109,7 +143,7 @@ Page {
                 id: skipSwitch
                 // bisync keeps its own listing; only one-way pairs have
                 // something to remember.
-                visible: page.pairMode() !== "bisync"
+                visible: page.canSkip()
                 text: qsTr("Do not transfer files again")
                 description: page.pairMode() === "push"
                     ? qsTr("Files already uploaded are not uploaded again, even after they were deleted on the remote side. A file whose size changes on the device is uploaded again.")
@@ -132,7 +166,9 @@ Page {
 
             ValueButton {
                 label: qsTr("Remote folder")
-                value: page.remotePath !== "" ? page.remotePath : qsTr("Select")
+                // "/" is the whole remote storage (see RemoteBrowserPage).
+                value: page.remotePath === "/" ? qsTr("Root folder (entire storage)")
+                     : (page.remotePath !== "" ? page.remotePath : qsTr("Select"))
                 onClicked: {
                     pageStack.push(Qt.resolvedUrl("RemoteBrowserPage.qml"), {
                         pickerMode: true,
@@ -145,6 +181,18 @@ Page {
             }
 
             Label {
+                // Syncing the root was left out on purpose at first - it is
+                // the whole account. Allowed now, but not without saying so.
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: page.remotePath === "/"
+                wrapMode: Text.WordWrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: "#ff9955"
+                text: qsTr("The root folder is your entire remote storage. Depending on its size, a very large number of files and folders is synchronized, and the first run can take a long time.")
+            }
+
+            Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 wrapMode: Text.WordWrap
@@ -154,7 +202,19 @@ Page {
                     ? qsTr("The first synchronization runs a full resync between both sides. Note: changes that keep a file's size identical are not detected (size-only comparison).")
                     : page.pairMode() === "push"
                     ? qsTr("New and changed files are uploaded to the remote folder. Ferry never deletes anything on the remote side, and remote changes are never copied back.")
+                    : page.pairMode() === "move"
+                    ? qsTr("Files are uploaded to the remote folder and then deleted on the device. A file is only deleted after its upload was verified (by size, and by checksum where the server supports it). Folders stay, excluded files stay, and files changed in the last minute wait for the next run. Ferry never deletes anything on the remote side.")
                     : qsTr("New and changed files are downloaded from the remote folder. Ferry never deletes anything on the device, and local changes are never uploaded - a local file that differs from the remote one is overwritten with the remote version.")
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: page.pairMode() === "move"
+                wrapMode: Text.WordWrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: "#ff9955"
+                text: qsTr("The remote folder then holds the only copy of these files. Anything deleted there later is gone for good.")
             }
 
             Label {
@@ -170,6 +230,39 @@ Page {
         VerticalScrollDecorator { }
     }
 
+    Component {
+        id: moveConfirmDialog
+        Dialog {
+            allowedOrientations: Orientation.All
+
+            Column {
+                width: parent.width
+                spacing: Theme.paddingLarge
+
+                DialogHeader {
+                    acceptText: qsTr("Delete after upload")
+                }
+
+                Label {
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2 * Theme.horizontalPageMargin
+                    wrapMode: Text.WordWrap
+                    color: Theme.highlightColor
+                    font.pixelSize: Theme.fontSizeLarge
+                    text: qsTr("Delete files from the device?")
+                }
+
+                Label {
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2 * Theme.horizontalPageMargin
+                    wrapMode: Text.WordWrap
+                    color: Theme.secondaryHighlightColor
+                    text: qsTr("Every run uploads the files of %1 and then deletes them on this device. Only the copy in the remote folder is kept.").arg(page.localPath)
+                }
+            }
+        }
+    }
+
     Python {
         id: python
 
@@ -179,7 +272,7 @@ Page {
                 call('sync_pairs.add_pair',
                      [page.pairType(), page.localPath, page.remotePath,
                       page.pairMode(), nameField.text.trim(),
-                      page.pairMode() !== "bisync" && skipSwitch.checked],
+                      page.canSkip() && skipSwitch.checked],
                      function() {
                     page.busy = false;
                     Notices.show(qsTr("Sync pair created"));
@@ -191,7 +284,7 @@ Page {
                                mode: page.pairMode(),
                                local: page.localPath,
                                remote: page.remotePath,
-                               skip_transferred: page.pairMode() !== "bisync"
+                               skip_transferred: page.canSkip()
                                                  && skipSwitch.checked };
                 var loaded = page.loadedPair;
                 if (!loaded || loaded.type !== fields.type

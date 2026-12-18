@@ -15,15 +15,28 @@ import io.thp.pyotherside 1.5
 
 Page {
     id: page
+    allowedOrientations: Orientation.All
 
     property int currentTab: 0
     property bool loading: false
     property string lastGlobalRun: ""
     property string skipBanner: ""
     property bool anySafetyAbort: false
+    // Set while the timer helper (or the command line) is running a sync in
+    // its own process: no events arrive from there, so the list asks for the
+    // run state more often (see the refresh timer).
+    property bool externalRun: false
+
+    // Same file types as the remote browser opens (RemoteBrowserPage).
+    function isTextFile(name) {
+        return /\.(txt|md)$/i.test(name);
+    }
+
+    function isImageFile(name) {
+        return /\.(jpe?g|png|gif|bmp|webp)$/i.test(name);
+    }
     property bool remoteLoaded: false
     property string remoteError: ""
-    property int remoteFileCount: 0
     // Separate from "loading": that one is shared with the sync pair
     // refresh, which runs right before the remote listing when the page
     // becomes active again.
@@ -59,6 +72,10 @@ Page {
         }
         if (mode === "pull") {
             return "←";
+        }
+        if (mode === "move") {
+            // Upload and delete from device.
+            return "⇒";
         }
         return twoWay;
     }
@@ -216,17 +233,31 @@ Page {
                                                : "image://theme/icon-m-file-other"
             }
 
+            // Status at the right edge: a spinner while the pair runs, an
+            // ellipsis while it waits for its turn in a "Sync all" run, and
+            // the result of the last run otherwise. The spinner sits on top
+            // of the glyph, which keeps the space it takes in the layout.
+            BusyIndicator {
+                anchors.centerIn: statusGlyph
+                size: BusyIndicatorSize.Small
+                running: model.running
+                visible: model.running
+            }
+
             Label {
                 id: statusGlyph
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
                 font.pixelSize: Theme.fontSizeLarge
+                opacity: running ? 0.0 : 1.0
                 text: running ? "⇄"
+                    : queued ? "…"
                     : (paused ? "⏸"
                     : (last_ok === "ok" ? "✓"
                     : (last_ok === "fail" ? "✗" : "•")))
                 color: running ? Theme.highlightColor
+                     : queued ? Theme.secondaryHighlightColor
                      : (paused ? "#ff9955"
                      : (last_ok === "ok" ? "#66cc66"
                      : (last_ok === "fail" ? "#ff6666" : Theme.secondaryColor)))
@@ -276,12 +307,18 @@ Page {
                 }
 
                 Label {
+                    // While the pair runs or waits, that is what it says -
+                    // not the message of its previous run.
+                    readonly property string current:
+                        running ? qsTr("Syncing ...")
+                                : (queued ? qsTr("Waiting to sync ...") : "")
                     width: parent.width
                     font.pixelSize: Theme.fontSizeExtraSmall
-                    color: last_ok === "fail" ? "#ff6666" : "#ff9955"
+                    color: current.length > 0 ? Theme.secondaryHighlightColor
+                         : (last_ok === "fail" ? "#ff6666" : "#ff9955")
                     wrapMode: Text.WordWrap
-                    visible: message.length > 0
-                    text: message
+                    visible: text.length > 0
+                    text: current.length > 0 ? current : message
                 }
             }
 
@@ -290,7 +327,7 @@ Page {
                 ContextMenu {
                     MenuItem {
                         text: qsTr("Sync this pair")
-                        enabled: !running
+                        enabled: !running && !queued
                         onClicked: python.syncPair(pair_id, false)
                     }
                     MenuItem {
@@ -369,6 +406,15 @@ Page {
                 onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"))
             }
             MenuItem {
+                // The root as a folder of its own: upload, download, rename
+                // and delete for the files in it live on the browser page.
+                // Not on Seafile, whose root is the list of libraries.
+                visible: terms.key !== "library"
+                text: qsTr("Open root folder")
+                onClicked: pageStack.push(Qt.resolvedUrl("RemoteBrowserPage.qml"),
+                                          { remotePath: "" })
+            }
+            MenuItem {
                 text: terms.createTitle
                 onClicked: {
                     var dialog = pageStack.push(newLibraryDialog);
@@ -388,36 +434,80 @@ Page {
             text: page.remoteError.length > 0 ? page.remoteError : terms.none
             hintText: page.remoteError.length > 0
                       ? qsTr("Check the account settings, then pull down to refresh")
-                      : (page.remoteFileCount > 0
-                         ? qsTr("The connection works: the remote root holds %n file(s), which are not listed here",
-                                "", page.remoteFileCount)
-                         : terms.createHint)
+                      : terms.createHint
         }
 
-        delegate: BackgroundItem {
+        delegate: ListItem {
             id: libItem
             width: remoteView.width
-            height: Theme.itemSizeMedium
-            onClicked: pageStack.push(Qt.resolvedUrl("RemoteBrowserPage.qml"),
-                                      { remotePath: path })
+            contentHeight: Theme.itemSizeMedium
+            menu: is_dir ? null : rootFileMenu
+            onClicked: {
+                if (is_dir) {
+                    pageStack.push(Qt.resolvedUrl("RemoteBrowserPage.qml"),
+                                   { remotePath: path });
+                } else {
+                    openMenu();
+                }
+            }
 
             Image {
                 id: libIcon
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
-                source: encrypted ? "image://theme/icon-m-device-lock"
-                                  : "image://theme/icon-m-folder"
+                source: !is_dir ? "image://theme/icon-m-file-other"
+                      : (encrypted ? "image://theme/icon-m-device-lock"
+                                   : "image://theme/icon-m-folder")
             }
 
             Label {
+                id: libName
                 anchors.left: libIcon.right
                 anchors.leftMargin: Theme.paddingLarge
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: is_dir ? 0 : -Theme.paddingMedium
                 text: name
                 truncationMode: TruncationMode.Fade
                 color: libItem.highlighted ? Theme.highlightColor : Theme.primaryColor
+            }
+
+            Label {
+                visible: !is_dir
+                anchors.left: libName.left
+                anchors.top: libName.bottom
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.secondaryColor
+                text: (size >= 0 ? Format.formatFileSize(size) + "  " : "") + mtime
+            }
+
+            // A file in the root: viewing and editing open their own pages;
+            // everything that transfers or changes it lives on the browser
+            // page, which has the transfer panel and the confirmations.
+            Component {
+                id: rootFileMenu
+                ContextMenu {
+                    MenuItem {
+                        visible: page.isTextFile(name) || page.isImageFile(name)
+                        text: qsTr("View")
+                        onClicked: pageStack.push(
+                            Qt.resolvedUrl(page.isTextFile(name) ? "TextViewerPage.qml"
+                                                                 : "ImageViewerPage.qml"),
+                            { remotePath: path, fileName: name })
+                    }
+                    MenuItem {
+                        visible: page.isTextFile(name)
+                        text: qsTr("Edit")
+                        onClicked: pageStack.push(Qt.resolvedUrl("TextEditorPage.qml"),
+                                                  { remotePath: path, fileName: name })
+                    }
+                    MenuItem {
+                        text: qsTr("Open root folder")
+                        onClicked: pageStack.push(Qt.resolvedUrl("RemoteBrowserPage.qml"),
+                                                  { remotePath: "" })
+                    }
+                }
             }
         }
 
@@ -434,6 +524,7 @@ Page {
     Component {
         id: newLibraryDialog
         Dialog {
+            allowedOrientations: Orientation.All
             property string libraryName: nameField.text
 
             Column {
@@ -453,8 +544,9 @@ Page {
     }
 
     // Pick up results of background (timer) runs while the page is visible.
+    // While another process syncs, the list follows it every few seconds.
     Timer {
-        interval: 30000
+        interval: page.externalRun ? 3000 : 30000
         repeat: true
         running: page.status === PageStatus.Active
         onTriggered: python.refresh()
@@ -468,8 +560,33 @@ Page {
             return parts.length > 0 ? parts[parts.length - 1] : path;
         }
 
+        // Set once every module is imported. The page turns active (and its
+        // refresh timer starts) before that, and a call into a module that
+        // is not imported yet fails - the import chain below refreshes
+        // itself when it is done.
+        property bool ready: false
+
         function refresh() {
+            if (!ready) {
+                return;
+            }
             page.loading = true;
+            // The run state first: the list is rebuilt from the store, and
+            // without it every pair would read as "not running" - a pair
+            // still transferring a large file showed the tick of its
+            // previous run.
+            call('sync_engine.run_state', [], function(state) {
+                state = state || {running: "", queued: [], external: false};
+                page.externalRun = !!state.external;
+                buildList(state);
+            });
+        }
+
+        function buildList(state) {
+            var queued = {};
+            for (var q = 0; q < state.queued.length; q++) {
+                queued[state.queued[q]] = true;
+            }
             call('sync_pairs.get_store', [], function(store) {
                 page.loading = false;
                 page.lastGlobalRun = store.last_global_run || "";
@@ -499,11 +616,13 @@ Page {
                         pair_type: pair.type,
                         // Unknown or missing modes are two-way, as in
                         // sync_pairs.pair_mode().
-                        pair_mode: (pair.mode === "push" || pair.mode === "pull")
+                        pair_mode: (pair.mode === "push" || pair.mode === "pull"
+                                    || pair.mode === "move")
                                    ? pair.mode : "bisync",
                         pair_name: (pair.name || "").trim(),
                         local_name: baseName(pair.local),
-                        remote_name: baseName(pair.remote),
+                        // A pair on the remote root stores "/".
+                        remote_name: baseName(pair.remote) || "/",
                         last_run: pair.last_run || "",
                         message: (pair.last_message && pair.last_message !== "OK")
                                  ? pair.last_message
@@ -513,7 +632,8 @@ Page {
                         lock_blocked: !!pair.lock_blocked,
                         skip_transferred: !!pair.skip_transferred
                                           && (pair.mode === "push" || pair.mode === "pull"),
-                        running: false,
+                        running: pair.id === state.running,
+                        queued: !!queued[pair.id] && pair.id !== state.running,
                         last_ok: pair.last_ok === true ? "ok"
                                : (pair.last_ok === false ? "fail" : "never")
                     });
@@ -531,26 +651,18 @@ Page {
             page.remoteLoading = true;
             page.loading = true;
             page.remoteError = "";
-            page.remoteFileCount = 0;
             call('remote_browser.list_dir', [""], function(result) {
                 page.remoteLoading = false;
                 page.loading = false;
                 page.remoteLoaded = true;
                 libsModel.clear();
                 if (result.ok) {
-                    var files = 0;
+                    // Files in the root are listed as well - on every
+                    // backend but Seafile the root is an ordinary folder, and
+                    // a Seafile root holds nothing but libraries anyway.
                     for (var i = 0; i < result.entries.length; i++) {
-                        if (result.entries[i].is_dir) {
-                            libsModel.append(result.entries[i]);
-                        } else {
-                            files++;
-                        }
+                        libsModel.append(result.entries[i]);
                     }
-                    // Files in the root are not listed here. Counting them
-                    // lets the placeholder tell "the account works, the root
-                    // just has no folders" apart from "nothing came back",
-                    // which look identical on an empty screen.
-                    page.remoteFileCount = files;
                 } else {
                     page.remoteError = result.message;
                 }
@@ -573,8 +685,23 @@ Page {
             return -1;
         }
 
+        // Marks every pair as waiting right away - the run reports its own
+        // queue a moment later (sync-queued), and a run that is skipped
+        // clears it again with sync-all-finished.
+        function markQueued(ids) {
+            for (var i = 0; i < pairsModel.count; i++) {
+                var item = pairsModel.get(i);
+                var waiting = ids === null ? !item.paused
+                                           : ids.indexOf(item.pair_id) >= 0;
+                if (waiting && !item.running) {
+                    pairsModel.setProperty(i, "queued", true);
+                }
+            }
+        }
+
         function syncAll() {
             Notices.show(qsTr("Synchronization started"));
+            markQueued(null);
             call('sync_engine.run_all_async', [], function() {});
         }
 
@@ -628,6 +755,16 @@ Page {
             });
         }
 
+        function applyStartTab() {
+            // Start page from the settings (default: local syncs). Only at
+            // app start - later changes apply the next time the app opens.
+            call('settings_manager.get', ['start_tab'], function(tab) {
+                if (tab === "remote") {
+                    page.currentTab = 1;
+                }
+            });
+        }
+
         function checkFirstRun() {
             // First-start wizard: open the account dialog
             // directly when no account is configured yet.
@@ -643,11 +780,18 @@ Page {
         Component.onCompleted: {
             addImportPath(Qt.resolvedUrl('../utilities'));
 
+            setHandler('sync-queued', function(info) {
+                markQueued(info.pairs || []);
+            });
+
             setHandler('sync-status', function(info) {
                 var index = findIndex(info.pair);
                 if (index >= 0) {
                     pairsModel.setProperty(index, "running", !!info.running);
+                    pairsModel.setProperty(index, "queued", false);
                     if (!info.running) {
+                        // Picks up the result, and keeps the pairs that
+                        // are still waiting marked (refresh asks the run).
                         refresh();
                     }
                 }
@@ -656,6 +800,10 @@ Page {
             setHandler('sync-all-finished', function(info) {
                 if (info.skipped) {
                     Notices.show(qsTr("Sync skipped: %1").arg(info.reason));
+                } else if (info.stopped) {
+                    // Connection lost or server down during the run - the
+                    // remaining pairs were not started.
+                    Notices.show(qsTr("Sync stopped: %1").arg(info.reason));
                 } else {
                     Notices.show(qsTr("Synchronization finished"));
                 }
@@ -681,8 +829,12 @@ Page {
                 importModule('sync_engine', function() {
                     importModule('remote_browser', function() {
                         importModule('config_manager', function() {
-                            refresh();
-                            checkFirstRun();
+                            importModule('settings_manager', function() {
+                                ready = true;
+                                applyStartTab();
+                                refresh();
+                                checkFirstRun();
+                            });
                         });
                     });
                 });

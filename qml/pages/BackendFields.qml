@@ -47,6 +47,11 @@ QtObject {
             return qsTr("Username");
         case "pcloud_email":
             return qsTr("pCloud email address");
+        case "filen_email":
+            return qsTr("Filen email address");
+        case "filen_api_key":
+            //: Account form, Filen. The key that authenticates Ferry with the Filen service.
+            return qsTr("API key");
         case "password":
             return qsTr("Password");
         case "password_app":
@@ -77,6 +82,9 @@ QtObject {
         case "server_url_webdav":
             //: Account form, plain WebDAV. The two example addresses and the scheme names https/http are technical and stay as they are.
             return qsTr("The full address of the WebDAV share, including the path it is served under. A port only where it is not the default of the scheme (https://dav.example.com:8443/dav).\nWithout a scheme Ferry uses https - put http:// in front of the address for a server without TLS, which sends the password in the clear.");
+        case "filen_api_key":
+            //: Account form, Filen. "filen export-api-key" is a command and has to stay exactly as it is.
+            return qsTr("Required. Create it with the Filen CLI: log in there and run \"filen export-api-key\". With the key Ferry does not log in itself, so it works with two-factor authentication as well. After changing the Filen password, export a new key.");
         case "insecure_tls":
             //: Account form, warning below the certificate switch. Shown for every backend that speaks TLS.
             return qsTr("Only for a server whose certificate no public authority signed. Ferry then accepts any certificate. Use it only on a server you know.");

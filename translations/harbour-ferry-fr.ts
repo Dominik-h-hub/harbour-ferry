@@ -4,52 +4,57 @@
 <context>
     <name>AccountPage</name>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="85"/>
+        <location filename="../qml/pages/AccountPage.qml" line="118"/>
         <source>Remove account</source>
         <translation>Supprimer le compte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="87"/>
+        <location filename="../qml/pages/AccountPage.qml" line="120"/>
         <source>Removing account and all sync pairs</source>
         <translation>Supprimer le compte et tous les appairages de synchronisation</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="99"/>
+        <location filename="../qml/pages/AccountPage.qml" line="132"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="100"/>
+        <location filename="../qml/pages/AccountPage.qml" line="133"/>
         <source>Account</source>
         <translation>Compte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="105"/>
+        <location filename="../qml/pages/AccountPage.qml" line="138"/>
         <source>Backend</source>
         <translation>Backend</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="143"/>
+        <location filename="../qml/pages/AccountPage.qml" line="176"/>
         <source>With 2FA the server issued a login token; the password itself is not stored. Enter it again only to re-authenticate.</source>
-        <translation>Avec A2F le serveur émet un jeton de connexion&#x202f;; le mot de passe lui-même n&apos;est pas stocké. Ré-entrer le uniquement pour une ré-authentification.</translation>
+        <translation>Avec A2F le serveur émet un jeton de connexion ; le mot de passe lui-même n&apos;est pas stocké. Ré-entrer le uniquement pour une ré-authentification.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="153"/>
+        <location filename="../qml/pages/AccountPage.qml" line="186"/>
+        <source>The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="196"/>
         <source>Switching to another backend replaces the stored account and deletes all sync pairs - they point at the old server.</source>
         <translation>Basculer sur un autre backend écrase le compte enregistré et supprime les appairages car les adresses deviennent invalides.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="163"/>
+        <location filename="../qml/pages/AccountPage.qml" line="206"/>
         <source>Changing the server or user means another account: all sync pairs and the stored sync state are deleted, because they describe the previous one.</source>
-        <translation>Changer de serveur ou d&apos;utilisateur signifie changer de compte&#xa0;: tous les appairages et les statuts de synchronisation enregistrés sont supprimés, car leurs descriptions deviennent invalides.</translation>
+        <translation>Changer de serveur ou d&apos;utilisateur signifie changer de compte : tous les appairages et les statuts de synchronisation enregistrés sont supprimés, car leurs descriptions deviennent invalides.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="314"/>
+        <location filename="../qml/pages/AccountPage.qml" line="374"/>
         <source>Account removed, %1 sync pair(s) deleted</source>
         <translation>Compte supprimé, %1 appairage(s) supprimé(s)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountPage.qml" line="315"/>
+        <location filename="../qml/pages/AccountPage.qml" line="375"/>
         <source>Account removed</source>
         <translation>Compte supprimé</translation>
     </message>
@@ -57,122 +62,122 @@
 <context>
     <name>AccountTestPage</name>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="21"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="22"/>
         <source>Saving account...</source>
         <translation>Enregistrement du compte...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="46"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="47"/>
         <source>Server</source>
         <translation>Serveur</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="54"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="55"/>
         <source>Full URL</source>
         <translation>URL complète</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="56"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="57"/>
         <source>User</source>
         <translation>Utilisateur</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="57"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="58"/>
         <source>Backend</source>
         <translation>Backend</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="62"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="63"/>
         <source>Certificate check</source>
         <translation>Vérification du certificat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="63"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="64"/>
         <source>Off - any certificate is accepted</source>
         <translation>Off – tout certificat est accepté</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="65"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="66"/>
         <source>Two-factor auth</source>
         <translation>A2F</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="66"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="67"/>
         <source>On</source>
         <translation>On</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="66"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="67"/>
         <source>Off</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="67"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="68"/>
         <source>Configuration</source>
         <translation>Configuration</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="68"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="69"/>
         <source>Encrypted</source>
         <translation>Chiffré</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="69"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="70"/>
         <source>Not encrypted</source>
         <translation>Non chiffré</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="107"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="108"/>
         <source>Test again</source>
         <translation>Tester à nouveau</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="112"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="113"/>
         <source>Edit account</source>
         <translation>Éditer le compte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="123"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="124"/>
         <source>Connection test</source>
         <translation>Test de connexion</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="124"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="125"/>
         <source>Running...</source>
         <translation>Exécution...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="125"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="126"/>
         <source>Successful</source>
         <translation>Succès</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="125"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="126"/>
         <source>Failed</source>
         <translation>Échec</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="166"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="167"/>
         <source>Account</source>
         <translation>Compte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="195"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="196"/>
         <source>Test details</source>
         <translation>Détails du test</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="239"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="240"/>
         <source>Error output</source>
         <translation>Sortie d&apos;erreur</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="311"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="312"/>
         <source>Testing connection...</source>
         <translation>Test de la connexion...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AccountTestPage.qml" line="339"/>
+        <location filename="../qml/pages/AccountTestPage.qml" line="340"/>
         <source>Python error - see log</source>
         <translation>Erreur Python - voir les journaux</translation>
     </message>
@@ -200,7 +205,7 @@
         <location filename="../qml/pages/BackendFields.qml" line="45"/>
         <source>Server (US region: %1)</source>
         <extracomment>Account form, pCloud. %1 is the server address of pCloud&apos;s American (US) region; the field&apos;s own default is the European one.</extracomment>
-        <translation>Serveur (région US&#xa0;: %1)</translation>
+        <translation>Serveur (région US : %1)</translation>
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="47"/>
@@ -214,49 +219,66 @@
     </message>
     <message>
         <location filename="../qml/pages/BackendFields.qml" line="51"/>
+        <source>Filen email address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BackendFields.qml" line="54"/>
+        <source>API key</source>
+        <extracomment>Account form, Filen. The key that authenticates Ferry with the Filen service.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BackendFields.qml" line="56"/>
         <source>Password</source>
         <translation>Mot de passe</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="54"/>
+        <location filename="../qml/pages/BackendFields.qml" line="59"/>
         <source>Password or app password (with 2FA)</source>
         <extracomment>Account form, Nextcloud. An &quot;app password&quot; is Nextcloud&apos;s own term for the separate password a server with two-factor authentication issues per application.</extracomment>
         <translation>Mot de passe ou mot de passe d&apos;application (avec A2F)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="56"/>
+        <location filename="../qml/pages/BackendFields.qml" line="61"/>
         <source>Two-factor authentication (2FA)</source>
         <translation>Authentification à deux facteurs (A2F)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="59"/>
+        <location filename="../qml/pages/BackendFields.qml" line="64"/>
         <source>One-time code (OTP)</source>
         <extracomment>Account form, Seafile. OTP: the one-time code from an authenticator app.</extracomment>
         <translation>Mot de passe à usage unique (OTP)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="61"/>
+        <location filename="../qml/pages/BackendFields.qml" line="66"/>
         <source>Accept self-signed certificates</source>
         <translation>Accepter les certificats autosignés</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="76"/>
+        <location filename="../qml/pages/BackendFields.qml" line="81"/>
         <source>The server address, or the full WebDAV URL if you know it - Ferry completes a plain server address with the WebDAV path of your account.
 Example: https://cloud.example.com/remote.php/dav/files/USERID</source>
         <extracomment>Account form, Nextcloud. The example URL is a technical address - only USERID stands for something the user fills in.</extracomment>
-        <translation>L&apos;adresse du serveur, ou l&apos;URL WebDAV complète si vous la connaissez&#x202f;; Ferry complète une simple adresse de serveur avec le chemin WebDAV de votre compte.
-Exemple&#xa0;: https://cloud.example.com/remote.php/dav/files/USERID</translation>
+        <translation>L&apos;adresse du serveur, ou l&apos;URL WebDAV complète si vous la connaissez ; Ferry complète une simple adresse de serveur avec le chemin WebDAV de votre compte.
+Exemple : https://cloud.example.com/remote.php/dav/files/USERID</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="79"/>
+        <location filename="../qml/pages/BackendFields.qml" line="84"/>
         <source>The full address of the WebDAV share, including the path it is served under. A port only where it is not the default of the scheme (https://dav.example.com:8443/dav).
 Without a scheme Ferry uses https - put http:// in front of the address for a server without TLS, which sends the password in the clear.</source>
         <extracomment>Account form, plain WebDAV. The two example addresses and the scheme names https/http are technical and stay as they are.</extracomment>
         <translation>L&apos;adresse complète du partage WebDAV, incluant le chemin d&apos;accès. N&apos;indiquez le port que s&apos;il diffère de celui par défaut pour le protocole utilisé (https://dav.example.com:8443/dav).
-En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez http:// devant l&apos;adresse pour un serveur sans TLS, ce qui entraîne l&apos;envoi du mot de passe en clair.</translation>
+En l&apos;absence de protocole spécifié, Ferry utilise https ; ajoutez http:// devant l&apos;adresse pour un serveur sans TLS, ce qui entraîne l&apos;envoi du mot de passe en clair.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/BackendFields.qml" line="82"/>
+        <location filename="../qml/pages/BackendFields.qml" line="87"/>
+        <source>Required. Create it with the Filen CLI: log in there and run &quot;filen export-api-key&quot;. With the key Ferry does not log in itself, so it works with two-factor authentication as well. After changing the Filen password, export a new key.</source>
+        <extracomment>Account form, Filen. &quot;filen export-api-key&quot; is a command and has to stay exactly as it is.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BackendFields.qml" line="90"/>
         <source>Only for a server whose certificate no public authority signed. Ferry then accepts any certificate. Use it only on a server you know.</source>
         <extracomment>Account form, warning below the certificate switch. Shown for every backend that speaks TLS.</extracomment>
         <translation>Uniquement pour un serveur dont aucune autorité publique n&apos;a signé le certificat. Ferry accepte alors n&apos;importe quel certificat. Utilisez-le uniquement sur un serveur que vous connaissez.</translation>
@@ -265,22 +287,22 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>CoverPage</name>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="60"/>
-        <source>Syncing...</source>
-        <translation>Synchronisation...</translation>
+        <location filename="../qml/cover/CoverPage.qml" line="67"/>
+        <source>Syncing ...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="61"/>
+        <location filename="../qml/cover/CoverPage.qml" line="68"/>
         <source>No sync pairs</source>
         <translation>Pas d’appairages</translation>
     </message>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="62"/>
+        <location filename="../qml/cover/CoverPage.qml" line="69"/>
         <source>%1 failed</source>
         <translation>Échec %1</translation>
     </message>
     <message>
-        <location filename="../qml/cover/CoverPage.qml" line="63"/>
+        <location filename="../qml/cover/CoverPage.qml" line="70"/>
         <source>%1 pairs OK</source>
         <translation>Appairages OK %1</translation>
     </message>
@@ -288,42 +310,42 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>DiagnosticsPage</name>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="32"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="33"/>
         <source>Diagnostics</source>
         <translation>Diagnostiques</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="33"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="34"/>
         <source>validation tests</source>
         <translation>Tests de validation</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="41"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="42"/>
         <source>Tests running...</source>
         <translation>Tests en cours...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="51"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="52"/>
         <source>Report: </source>
-        <translation>Rapport&#xa0;: </translation>
+        <translation>Rapport : </translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="60"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="61"/>
         <source>Run all tests</source>
         <translation>Exécuter tous les tests</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="68"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="69"/>
         <source>No results yet</source>
         <translation>Aucun résultat pour l&apos;instant</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="69"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="70"/>
         <source>Pull down to run all tests</source>
         <translation>Dérouler pour exécuter tous les tests</translation>
     </message>
     <message>
-        <location filename="../qml/pages/DiagnosticsPage.qml" line="182"/>
+        <location filename="../qml/pages/DiagnosticsPage.qml" line="183"/>
         <source>Python error - see log</source>
         <translation>Erreur Python - voir les journaux</translation>
     </message>
@@ -331,58 +353,58 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>FileBrowserPage</name>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="75"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="76"/>
         <source>Select files</source>
         <translation>Sélectionner des fichiers</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="76"/>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="141"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="77"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="142"/>
         <source>System files</source>
         <translation>Fichiers système</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="78"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="79"/>
         <source>Choose a folder</source>
         <translation>Choisir un dossier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="79"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="80"/>
         <source>%1 selected</source>
         <translation>%1 sélectionné(s)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="80"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="81"/>
         <source>Local files</source>
         <translation>Fichiers locaux</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="95"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="96"/>
         <source>Add selection (%1)</source>
         <translation>Ajouter la sélection (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="105"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="106"/>
         <source>Select this folder</source>
         <translation>Sélectionner ce dossier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="85"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="86"/>
         <source>Hide hidden files</source>
         <translation>Masquer fichiers cachés</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="86"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="87"/>
         <source>Show hidden files</source>
         <translation>Afficher fichiers cachés</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="116"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="117"/>
         <source>Empty folder</source>
         <translation>Dossier vide</translation>
     </message>
     <message>
-        <location filename="../qml/pages/FileBrowserPage.qml" line="232"/>
+        <location filename="../qml/pages/FileBrowserPage.qml" line="233"/>
         <source>Internal error - see log</source>
         <translation>Erreur interne - voir les journaux</translation>
     </message>
@@ -403,188 +425,207 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>MainPage</name>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="79"/>
+        <location filename="../qml/pages/MainPage.qml" line="96"/>
         <source>Local syncs</source>
         <translation>Synchros locales</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="79"/>
+        <location filename="../qml/pages/MainPage.qml" line="96"/>
         <source>Remote</source>
         <translation>Distant</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="141"/>
+        <location filename="../qml/pages/MainPage.qml" line="158"/>
         <source>Last sync skipped: %1</source>
-        <translation>Dernière(s) synchronisation ignorée(s)&#xa0;: %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/MainPage.qml" line="151"/>
-        <source>Sync paused: unusually many changes - long-press the pair and choose &apos;Force sync&apos; to confirm</source>
-        <translation>Synchronisation suspendue&#xa0;: nombre inhabituel de modifications - Appui long sur l&apos;appairage et choisir &apos;Forcer synchronisation&apos; pour confirmer</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/MainPage.qml" line="160"/>
-        <source>Last full sync: %1</source>
-        <translation>Dernière(s) synchronisation(s) complète(s)&#xa0;: %1</translation>
+        <translation>Dernière(s) synchronisation ignorée(s) : %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainPage.qml" line="168"/>
-        <location filename="../qml/pages/MainPage.qml" line="368"/>
+        <source>Sync paused: unusually many changes - long-press the pair and choose &apos;Force sync&apos; to confirm</source>
+        <translation>Synchronisation suspendue : nombre inhabituel de modifications - Appui long sur l&apos;appairage et choisir &apos;Forcer synchronisation&apos; pour confirmer</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="177"/>
+        <source>Last full sync: %1</source>
+        <translation>Dernière(s) synchronisation(s) complète(s) : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="185"/>
+        <location filename="../qml/pages/MainPage.qml" line="405"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="172"/>
+        <location filename="../qml/pages/MainPage.qml" line="189"/>
         <source>New sync pair</source>
         <translation>Nouvel appairage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="176"/>
+        <location filename="../qml/pages/MainPage.qml" line="193"/>
         <source>Sync now</source>
         <translation>Synchroniser maintenant</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="184"/>
+        <location filename="../qml/pages/MainPage.qml" line="201"/>
         <source>No sync pairs yet</source>
         <translation>Pas encore d&apos;appairages</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="185"/>
+        <location filename="../qml/pages/MainPage.qml" line="202"/>
         <source>Pull down to create one</source>
         <translation>Dérouler pour en créer un</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="194"/>
+        <location filename="../qml/pages/MainPage.qml" line="211"/>
         <source>Deleting sync pair</source>
         <translation>Supprimer appairage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="200"/>
+        <location filename="../qml/pages/MainPage.qml" line="217"/>
         <source>Resetting transfer list</source>
         <translation>Réinitialisation de la liste des transferts</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="206"/>
+        <location filename="../qml/pages/MainPage.qml" line="223"/>
         <source>Deleting lock file</source>
         <translation>Suppression du fichier de verrouillage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="292"/>
+        <location filename="../qml/pages/MainPage.qml" line="313"/>
+        <source>Syncing ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="314"/>
+        <source>Waiting to sync ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="493"/>
+        <source>View</source>
+        <translation type="unfinished">Voir</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="329"/>
         <source>Sync this pair</source>
         <translation>Synchroniser cet appairage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="298"/>
+        <location filename="../qml/pages/MainPage.qml" line="335"/>
         <source>Force sync (confirm big change)</source>
         <translation>Forcer synchronisation (confirmer changement important)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="304"/>
+        <location filename="../qml/pages/MainPage.qml" line="341"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="311"/>
+        <location filename="../qml/pages/MainPage.qml" line="348"/>
         <source>Pause sync</source>
         <translation>Suspendre la synchronisation</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="318"/>
+        <location filename="../qml/pages/MainPage.qml" line="355"/>
         <source>Delete lock file</source>
         <translation>Supprimer le fichier de verrouillage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="326"/>
+        <location filename="../qml/pages/MainPage.qml" line="363"/>
         <source>Transfer missing files again</source>
         <translation>Transférer à nouveau les fichiers manquants</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="331"/>
+        <location filename="../qml/pages/MainPage.qml" line="368"/>
         <source>Show log</source>
         <translation>Voir les journaux</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="336"/>
+        <location filename="../qml/pages/MainPage.qml" line="373"/>
+        <location filename="../qml/pages/MainPage.qml" line="501"/>
         <source>Edit</source>
         <translation>Éditer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="341"/>
+        <location filename="../qml/pages/MainPage.qml" line="378"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="381"/>
+        <location filename="../qml/pages/MainPage.qml" line="413"/>
+        <location filename="../qml/pages/MainPage.qml" line="506"/>
+        <source>Open root folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="427"/>
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="390"/>
+        <location filename="../qml/pages/MainPage.qml" line="436"/>
         <source>Check the account settings, then pull down to refresh</source>
         <translation>Vérifier les paramètres du compte et dérouler pour actualiser</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/pages/MainPage.qml" line="392"/>
-        <source>The connection works: the remote root holds %n file(s), which are not listed here</source>
-        <translation>
-            <numerusform>La connexion fonctionne&#xa0;: la racine distante contient %n fichier, qui n&apos;est pas listé ici</numerusform>
-            <numerusform>La connexion fonctionne&#xa0;: la racine distante contient %n fichiers, qui ne sont pas listés ici</numerusform>
-        </translation>
-    </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="445"/>
-        <location filename="../qml/pages/MainPage.qml" line="446"/>
+        <location filename="../qml/pages/MainPage.qml" line="536"/>
+        <location filename="../qml/pages/MainPage.qml" line="537"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="510"/>
+        <location filename="../qml/pages/MainPage.qml" line="629"/>
         <source>Paused - long-press to resume</source>
         <translation>En pause - Appui long pour reprendre</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="577"/>
+        <location filename="../qml/pages/MainPage.qml" line="703"/>
         <source>Synchronization started</source>
         <translation>Synchronisation démarrée</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="600"/>
-        <location filename="../qml/pages/MainPage.qml" line="611"/>
+        <location filename="../qml/pages/MainPage.qml" line="727"/>
+        <location filename="../qml/pages/MainPage.qml" line="738"/>
         <source>A sync is running - try again when it has finished</source>
-        <translation>Une synchronisation est en cours&#x202f;; réessayez une fois qu’elle sera terminée</translation>
+        <translation>Une synchronisation est en cours ; réessayez une fois qu’elle sera terminée</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="602"/>
+        <location filename="../qml/pages/MainPage.qml" line="729"/>
         <source>Lock file deleted</source>
         <translation>Fichier de verrouillage supprimé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="603"/>
+        <location filename="../qml/pages/MainPage.qml" line="730"/>
         <source>No lock file found</source>
         <translation>Aucun fichier de verrouillage trouvé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="613"/>
+        <location filename="../qml/pages/MainPage.qml" line="740"/>
         <source>Missing files are transferred at the next sync</source>
         <translation>Les fichiers manquants seront transférés lors de la prochaine synchronisation</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="620"/>
+        <location filename="../qml/pages/MainPage.qml" line="747"/>
         <source>Sync pair deleted</source>
         <translation>Appairage supprimé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="637"/>
+        <location filename="../qml/pages/MainPage.qml" line="774"/>
         <source>Welcome! Please set up your account first.</source>
-        <translation>Bienvenue&#x202f;! Merci de paramétrer votre compte pour commencer.</translation>
+        <translation>Bienvenue ! Merci de paramétrer votre compte pour commencer.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="658"/>
+        <location filename="../qml/pages/MainPage.qml" line="802"/>
         <source>Sync skipped: %1</source>
-        <translation>Synchronisation ignorée&#xa0;: %1</translation>
+        <translation>Synchronisation ignorée : %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="660"/>
+        <location filename="../qml/pages/MainPage.qml" line="806"/>
+        <source>Sync stopped: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="808"/>
         <source>Synchronization finished</source>
         <translation>Synchronisation terminée</translation>
     </message>
@@ -592,147 +633,152 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>RemoteBrowserPage</name>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="96"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="117"/>
         <source>Unlock library</source>
         <translation>Déverrouiller la bibliothèque</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="77"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="87"/>
         <source>Remote storage</source>
         <translation>Stockage distant</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="84"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="94"/>
         <source>Select this folder</source>
         <translation>Sélectionner ce dossier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="104"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="332"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="105"/>
+        <source>Select root folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="125"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="355"/>
         <source>New folder</source>
         <translation>Nouveau dossier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="117"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="138"/>
         <source>Upload here</source>
         <translation>Télécharger ici</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="132"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="153"/>
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="142"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="163"/>
         <source>Empty folder</source>
         <translation>Dossier vide</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="144"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="165"/>
         <source>Check the account settings, then pull down to refresh</source>
         <translation>Vérifier les paramètres du compte, puis dérouler pour actualiser</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="146"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="167"/>
         <source>Pull down to create a folder</source>
         <translation>Dérouler pour créer un dossier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="155"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="176"/>
         <source>Deleting %1</source>
         <translation>Suppression de %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="214"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="235"/>
         <source>View</source>
         <translation>Voir</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="227"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="248"/>
         <source>Edit</source>
         <translation>Éditer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="232"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="253"/>
         <source>Download</source>
         <translation>Télécharger</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="240"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="360"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="361"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="261"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="384"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="385"/>
         <source>Rename</source>
         <translation>Renommer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="244"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="265"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="300"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="322"/>
         <source>Unlock</source>
         <translation>Déverrouiller</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="301"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="323"/>
         <source>Encrypted library</source>
         <translation>Bibliothèque chiffrée</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="309"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="331"/>
         <source>Enter the password for &apos;%1&apos;. It is stored securely for future access.</source>
         <translation>Saisissez le mot de passe pour &apos;%1&apos;. Il sera enregistré de manière sécurisée pour les prochaines connexions.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="314"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="336"/>
         <source>Library password</source>
         <translation>Mot de passe de la bibliothèque</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="337"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="338"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="360"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="361"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="366"/>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="367"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="390"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="391"/>
         <source>New name</source>
         <translation>Nouveau nom</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="394"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="418"/>
         <source>Library is encrypted</source>
         <translation>La bibliothèque est chiffrée</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="436"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="460"/>
         <source>Folder created</source>
         <translation>Dossier créé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="448"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="472"/>
         <source>Deleted</source>
         <translation>Supprimé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="470"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="494"/>
         <source>Renamed</source>
         <translation>Renommé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="485"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="509"/>
         <source>Uploading %1 file(s)</source>
         <translation>Téléchargement de %1 fichier(s)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="499"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="523"/>
         <source>Downloading %1</source>
         <translation>Téléchargement de %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/RemoteBrowserPage.qml" line="580"/>
+        <location filename="../qml/pages/RemoteBrowserPage.qml" line="604"/>
         <source>Internal error - see log</source>
         <translation>Erreur interne - voir les journaux</translation>
     </message>
@@ -740,152 +786,187 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="45"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="46"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="46"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="47"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="49"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="50"/>
         <source>Server</source>
         <translation>Serveur</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="68"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="69"/>
         <source>Account</source>
         <translation>Compte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="88"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="89"/>
         <source>Not configured</source>
         <translation>Non configuré</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="93"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="94"/>
         <source>Synchronization</source>
         <translation>Synchronisation</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="97"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="98"/>
         <source>Background sync</source>
         <translation>Synchronisation en arrière-plan</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="100"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="101"/>
         <source>Manual only</source>
         <translation>Manuel uniquement</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="101"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="102"/>
         <source>Every 5 minutes</source>
         <translation>Toutes les 5 minutes</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="102"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="103"/>
+        <source>Every 10 minutes</source>
+        <translation type="unfinished">Toutes les 30 minutes {10 ?}</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="104"/>
         <source>Every 15 minutes</source>
         <translation>Toutes les 15 minutes</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="103"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="105"/>
         <source>Every 30 minutes</source>
         <translation>Toutes les 30 minutes</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="104"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="106"/>
         <source>Every hour</source>
         <translation>Toutes les heures</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="105"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="107"/>
         <source>Every 6 hours</source>
         <translation>Toutes les 6 heures</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="106"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="108"/>
         <source>Every 12 hours</source>
         <translation>Toutes les 12 heures</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="112"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="109"/>
+        <source>Every 24 hours (at 00:00)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="115"/>
         <source>Allowed network</source>
         <translation>Réseau autorisé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="114"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="117"/>
         <source>Wi-Fi only</source>
         <translation>Wi-Fi uniquement</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="115"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="118"/>
         <source>Wi-Fi and mobile data</source>
         <translation>Wi-Fi et données mobiles</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="129"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="132"/>
         <source>Safety limit: max. deletions per run</source>
-        <translation>Limite de sécurité&#xa0;: max. suppressions par exécution</translation>
+        <translation>Limite de sécurité : max. suppressions par exécution</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="133"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="136"/>
         <source>Exclude patterns</source>
         <translation>Critères d&apos;exclusion</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="141"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="144"/>
         <source>One pattern per line; applies to all folder syncs. Changes trigger a full resync of each pair.</source>
-        <translation>Un critère par ligne&#x202f;; s&apos;applique à tous les dossier synchronisés. Les modifications déclenchent une resynchronisation complète de chaque appairage.</translation>
+        <translation>Un critère par ligne ; s&apos;applique à tous les dossier synchronisés. Les modifications déclenchent une resynchronisation complète de chaque appairage.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="149"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="152"/>
         <source>e.g. *.tmp</source>
         <translation>par ex. *.tmp</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="152"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="155"/>
+        <source>Display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="159"/>
+        <source>Start page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="160"/>
+        <source>Tab shown when the app starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="162"/>
+        <source>Local syncs</source>
+        <translation type="unfinished">Synchros locales</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="163"/>
+        <source>Remote</source>
+        <translation type="unfinished">Distant</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="167"/>
         <source>Support</source>
         <translation>Support</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="162"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="177"/>
         <source>Diagnostics</source>
         <translation>Diagnostiques</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="169"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="184"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="181"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="196"/>
         <source>App Version</source>
         <translation>Version de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="208"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="223"/>
         <source>Report a bug or request a feature</source>
         <translation>Rapport de bug ou demande de fonctionnalité</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="236"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="251"/>
         <source>Add a translation</source>
         <translation>Ajouter une traduction</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="264"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="279"/>
         <source>Code Repository</source>
         <translation>Dépôt de code</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="332"/>
         <source>Next run: %1</source>
-        <translation>Prochaine exécution&#xa0;: %1</translation>
+        <translation>Prochaine exécution : %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="317"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="332"/>
         <source>Active</source>
         <translation>Actif</translation>
     </message>
@@ -893,17 +974,17 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>SyncLogPage</name>
     <message>
-        <location filename="../qml/pages/SyncLogPage.qml" line="23"/>
+        <location filename="../qml/pages/SyncLogPage.qml" line="24"/>
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncLogPage.qml" line="33"/>
+        <location filename="../qml/pages/SyncLogPage.qml" line="34"/>
         <source>Sync log</source>
         <translation>Journaux de synchronisation</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncLogPage.qml" line="80"/>
+        <location filename="../qml/pages/SyncLogPage.qml" line="81"/>
         <source>Internal error - see log</source>
         <translation>Erreur interne - voir les journaux</translation>
     </message>
@@ -911,124 +992,164 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>SyncPairEditorPage</name>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="50"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="83"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="62"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="95"/>
         <source>New sync pair</source>
         <translation>Nouvel appairage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="62"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="95"/>
         <source>Edit sync pair</source>
         <translation>Éditer appairage</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="68"/>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="72"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="101"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="105"/>
         <source>Name (optional)</source>
         <translation>Nom (facultatif)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="79"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="112"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="81"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="114"/>
         <source>Two-way sync</source>
         <translation>Synchro 2 sens</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="82"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="115"/>
         <source>Upload only (one-way)</source>
         <translation>Envoi uniquement (sens unique)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="83"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="116"/>
         <source>Download only (one-way)</source>
         <translation>Téléchargement uniquement (sens unique)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="96"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="117"/>
+        <source>Upload and delete from device</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="130"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="99"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="133"/>
         <source>Synchronize a folder</source>
         <translation>Synchroniser un dossier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="100"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="134"/>
         <source>Synchronize a single file</source>
         <translation>Synchroniser un seul fichier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="113"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="147"/>
         <source>Do not transfer files again</source>
         <translation>Ne pas transférer à nouveau les fichiers</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="115"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="149"/>
         <source>Files already uploaded are not uploaded again, even after they were deleted on the remote side. A file whose size changes on the device is uploaded again.</source>
         <translation>Les fichiers déjà envoyés ne sont pas envoyés à nouveau, même s&apos;ils ont été supprimés de l&apos;emplacement distant. Un fichier dont la taille change sur l&apos;appareil est envoyé à nouveau.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="116"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="150"/>
         <source>Files already downloaded are not downloaded again, even after they were deleted on the device. A file whose size changes on the remote side is downloaded again.</source>
         <translation>Les fichiers déjà téléchargés ne sont pas téléchargés à nouveau, même s&apos;ils ont été supprimés de l&apos;appareil. Un fichier dont la taille change sur l&apos;emplacement distant est téléchargé à nouveau.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="120"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="154"/>
         <source>Local file</source>
         <translation>Fichier local</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="120"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="154"/>
         <source>Local folder</source>
         <translation>Dossier local</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="121"/>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="135"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="155"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="171"/>
         <source>Select</source>
         <translation>Sélectionner</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="134"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="168"/>
         <source>Remote folder</source>
         <translation>Dossier distant</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="154"/>
-        <source>The first synchronization runs a full resync between both sides. Note: changes that keep a file&apos;s size identical are not detected (size-only comparison).</source>
-        <translation>La première synchronisation déclenche une resynchronisation complète dans les deux sens. Note&#xa0;: les fichiers dont la taille est identique ne seront pas détectés (comparaison par taille uniquement).</translation>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="170"/>
+        <source>Root folder (entire storage)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="156"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="192"/>
+        <source>The root folder is your entire remote storage. Depending on its size, a very large number of files and folders is synchronized, and the first run can take a long time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="202"/>
+        <source>The first synchronization runs a full resync between both sides. Note: changes that keep a file&apos;s size identical are not detected (size-only comparison).</source>
+        <translation>La première synchronisation déclenche une resynchronisation complète dans les deux sens. Note : les fichiers dont la taille est identique ne seront pas détectés (comparaison par taille uniquement).</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="204"/>
         <source>New and changed files are uploaded to the remote folder. Ferry never deletes anything on the remote side, and remote changes are never copied back.</source>
         <translation>Les fichiers nouveaux et modifiés sont téléchargés sur le dossier distant. Ferry ne supprime jamais rien dans le dossier distant et les changements dans le dossier distant ne sont jamais copiés en retour.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="157"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="206"/>
+        <source>Files are uploaded to the remote folder and then deleted on the device. A file is only deleted after its upload was verified (by size, and by checksum where the server supports it). Folders stay, excluded files stay, and files changed in the last minute wait for the next run. Ferry never deletes anything on the remote side.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="207"/>
         <source>New and changed files are downloaded from the remote folder. Ferry never deletes anything on the device, and local changes are never uploaded - a local file that differs from the remote one is overwritten with the remote version.</source>
-        <translation>Les fichiers nouveaux ou modifiés sont téléchargés depuis le dossier distant. Ferry ne supprime jamais rien sur l&apos;appareil, et les modifications locales ne sont jamais envoyées&#x202f;; si un fichier local diffère de la version distante, il est écrasé par cette dernière.</translation>
+        <translation>Les fichiers nouveaux ou modifiés sont téléchargés depuis le dossier distant. Ferry ne supprime jamais rien sur l&apos;appareil, et les modifications locales ne sont jamais envoyées ; si un fichier local diffère de la version distante, il est écrasé par cette dernière.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="166"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="217"/>
+        <source>The remote folder then holds the only copy of these files. Anything deleted there later is gone for good.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="226"/>
         <source>Note: If you try to sync to an encrypted library (e.g. Seafile), the library must be unlocked first under remote tab.</source>
-        <translation>Note&#xa0;: Si vous tentez de synchroniser vers une bibliothèque chiffrée (par ex. Seafile), la bibliothèque doit être déverrouillée au préalable via l&apos;onglet Distant.</translation>
+        <translation>Note : Si vous tentez de synchroniser vers une bibliothèque chiffrée (par ex. Seafile), la bibliothèque doit être déverrouillée au préalable via l&apos;onglet Distant.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="185"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="243"/>
+        <source>Delete after upload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="252"/>
+        <source>Delete files from the device?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="260"/>
+        <source>Every run uploads the files of %1 and then deletes them on this device. Only the copy in the remote folder is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="278"/>
         <source>Sync pair created</source>
         <translation>Appairage créé</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SyncPairEditorPage.qml" line="208"/>
+        <location filename="../qml/pages/SyncPairEditorPage.qml" line="301"/>
         <source>Sync pair updated</source>
         <translation>Appairage mis à jour</translation>
     </message>
@@ -1129,27 +1250,27 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>TextEditorPage</name>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="28"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="29"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="40"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="41"/>
         <source>Edit</source>
         <translation>Éditer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="58"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="59"/>
         <source>File content</source>
         <translation>Contenu du fichier</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="82"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="83"/>
         <source>Saved</source>
         <translation>Enregistré</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextEditorPage.qml" line="111"/>
+        <location filename="../qml/pages/TextEditorPage.qml" line="112"/>
         <source>Internal error - see log</source>
         <translation>Erreur interne - voir les journaux</translation>
     </message>
@@ -1157,12 +1278,12 @@ En l&apos;absence de protocole spécifié, Ferry utilise https&#x202f;; ajoutez 
 <context>
     <name>TextViewerPage</name>
     <message>
-        <location filename="../qml/pages/TextViewerPage.qml" line="32"/>
+        <location filename="../qml/pages/TextViewerPage.qml" line="33"/>
         <source>Edit</source>
         <translation>Éditer</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TextViewerPage.qml" line="108"/>
+        <location filename="../qml/pages/TextViewerPage.qml" line="109"/>
         <source>Internal error - see log</source>
         <translation>Erreur interne - voir les journaux</translation>
     </message>

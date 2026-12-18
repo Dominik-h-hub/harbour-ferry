@@ -16,6 +16,8 @@
 #     that keep the file size - see _push_passes().
 #   "pull"   - one-way rclone copy remote -> local, never deleting locally.
 #     Without modtimes it can only compare sizes - see _pull_pass().
+#   "move"   - rclone move local -> remote: uploads, then deletes the
+#     uploaded files on the device (folders stay) - see _move_args().
 # Single-file pairs sync the parent folder with an include filter (bisync
 # only - push and pull always cover a whole folder).
 # Runs are strictly serial. Logs go to per-pair files.
@@ -77,6 +79,15 @@ MAX_LOCK = "15m"
 # A flat listing of one folder answers in seconds; anything slower means the
 # connection is not in a state to carry a resync either.
 PROBE_TIMEOUT = 60
+
+# While rclone runs, the network is looked at every NET_POLL seconds. A
+# connection that is gone (flight mode, Wi-Fi lost) or no longer allowed
+# (mobile data under the Wi-Fi only rule) on NET_LOST_CHECKS checks in a
+# row stops the run - two, so a short gap while the phone roams between
+# access points does not end a transfer that would have gone on. Only while
+# a sync runs: one ConnMan query over D-Bus, nothing that wakes the device.
+NET_POLL = 5
+NET_LOST_CHECKS = 2
 
 # runs are strictly serial. Two independent runners exist - the app
 # process (manual "Sync now") and helper/sync_helper.py, started by the systemd
@@ -165,7 +176,115 @@ def _exclusive_run():
         finally:
             _lock_depth -= 1
             if _lock_depth == 0:
+                # Whatever ended the run - normally, by an error or by the
+                # caller going away - nothing is running any more.
+                _clear_run_state()
                 _release_file_lock()
+
+
+# What the current run is doing: the pair being synced and the pairs still
+# waiting for their turn. The UI used to know only what the sync-status
+# events told it, and rebuilding its list (every 30 s, and after each pair)
+# reset every pair to "not running" - a pair still uploading a large file
+# showed the green tick of its previous run. With this the UI can ask.
+#
+# The state is also written to a file, because the timer helper runs in a
+# process of its own and its runs were invisible to the app. The file names
+# the process that wrote it; run_state() only believes it while that process
+# is alive, so a killed run leaves nothing behind that looks like a sync.
+_state_lock = threading.Lock()
+_run_state = {"running": "", "queued": []}
+
+
+# A state file is refreshed at least at the start of every pair, and one pair
+# never runs longer than its passes allow - anything older is a leftover.
+_RUN_STATE_MAX_AGE = 2 * RUN_TIMEOUT + STOP_GRACE
+
+# Set by run_all_now() for the length of a full run: pairs that lose the
+# server collect here instead of notifying one by one, and the run sends a
+# single notification at its end. None outside a full run.
+_batch_outage = None
+
+
+def _run_state_path():
+    return os.path.join(common.data_dir(), "run-state.json")
+
+
+def _publish_run_state():
+    """Write the in-process state to the file (caller holds _state_lock)."""
+    path = _run_state_path()
+    try:
+        if not _run_state["running"] and not _run_state["queued"]:
+            if os.path.exists(path):
+                os.remove(path)
+            return
+        os.makedirs(common.data_dir(), exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"pid": os.getpid(), "updated": time.time(),
+                       "running": _run_state["running"],
+                       "queued": list(_run_state["queued"])}, f)
+        os.replace(tmp, path)
+    except OSError as e:
+        log("could not write the run state: %s" % e)
+
+
+def _set_run_state(running=None, queued=None, dequeue=None):
+    with _state_lock:
+        if running is not None:
+            _run_state["running"] = running
+        if queued is not None:
+            _run_state["queued"] = list(queued)
+        if dequeue and dequeue in _run_state["queued"]:
+            _run_state["queued"].remove(dequeue)
+        _publish_run_state()
+
+
+def _clear_run_state():
+    _set_run_state(running="", queued=[])
+
+
+def _pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+    return True
+
+
+def run_state():
+    """{"running": pair id or "", "queued": [pair ids], "external": bool}.
+
+    "external" marks a run of another process (the timer helper or the
+    command line) - the app gets no events from those, so the UI polls
+    this more often while it is set.
+    """
+    with _state_lock:
+        if _run_state["running"] or _run_state["queued"]:
+            return {"running": _run_state["running"],
+                    "queued": list(_run_state["queued"]), "external": False}
+    try:
+        with open(_run_state_path(), encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {"running": "", "queued": [], "external": False}
+    pid = data.get("pid")
+    try:
+        age = time.time() - float(data.get("updated") or 0)
+    except (TypeError, ValueError):
+        age = _RUN_STATE_MAX_AGE + 1
+    if pid == os.getpid() or not isinstance(pid, int) or not _pid_alive(pid) \
+            or age > _RUN_STATE_MAX_AGE:
+        # Our own leftover, or the writer is gone (killed mid-run). The age
+        # covers a pid that was reused by another process since.
+        return {"running": "", "queued": [], "external": False}
+    return {"running": str(data.get("running") or ""),
+            "queued": [str(q) for q in (data.get("queued") or [])],
+            "external": True}
 
 
 # Without pyotherside the UI events are logged instead - useful on a dev
@@ -197,22 +316,59 @@ def log_path(pair_id):
     return os.path.join(_logs_dir(), "%s.log" % pair_id)
 
 
+def _clear_logs_dir():
+    """Delete the run logs, but keep the stack dump file.
+
+    Every Ferry process (app, timer helper, command line) registered its
+    SIGUSR1 handler on an open descriptor of that file (common.py). Deleting
+    it would send later dumps into an unlinked file that nobody can read.
+    Returns whether anything was removed.
+    """
+    path = _logs_dir()
+    if not os.path.isdir(path):
+        return False
+    removed = False
+    for name in os.listdir(path):
+        if name == common.STACK_DUMP_FILENAME:
+            continue
+        entry = os.path.join(path, name)
+        try:
+            if os.path.isdir(entry) and not os.path.islink(entry):
+                shutil.rmtree(entry, ignore_errors=True)
+            else:
+                os.remove(entry)
+            removed = True
+        except OSError as e:
+            log("could not remove %s: %s" % (entry, e))
+    return removed
+
+
 def reset_state():
-    """Drop the bisync working state, the filter files and the run logs.
+    """Drop the bisync working state, the filter files and the run logs
+    (the stack dump file stays, see _clear_logs_dir).
 
     Called when the account is removed or switched: the stored listings
     describe the remote side of the old account, and bisync would act on that
-    stale picture if a new pair ever reused the same paths.
+    stale picture if a new pair ever reused the same paths. Two-way pairs
+    that are kept (unreadable configuration replaced) are marked for resync.
     """
     removed = []
-    for path in (_workdir(), _filters_dir(), _logs_dir()):
+    for path in (_workdir(), _filters_dir()):
         if os.path.isdir(path):
             shutil.rmtree(path, ignore_errors=True)
             removed.append(os.path.basename(path))
+    if _clear_logs_dir():
+        removed.append(os.path.basename(_logs_dir()))
     # The transfer lists describe the old account's destination as well.
     if os.path.isdir(transfer_list.list_dir()):
         transfer_list.delete_all()
         removed.append(os.path.basename(transfer_list.list_dir()))
+    # The listings are gone, so a kept two-way pair has to start over with
+    # --resync; without the mark its next run fails for lack of them.
+    try:
+        sync_pairs.mark_two_way_for_resync()
+    except Exception as e:
+        log("could not mark the sync pairs for resync: %s" % e)
     log("sync state reset (removed: %s)" % (removed or "nothing"))
     return removed
 
@@ -262,6 +418,17 @@ def _modtime_supported():
         return backend_manager.supports_modtime(summary.get("backend_id"))
     except Exception as e:
         log("modtime capability unknown (%s) - assuming none" % e)
+        return False
+
+
+def _root_is_library_level():
+    """Whether the remote root lists libraries (Seafile) - not syncable."""
+    try:
+        summary = config_manager.get_account_summary() or {}
+        terms = backend_manager.get_terms(summary.get("backend_id") or "")
+        return terms.get("key") == "library"
+    except Exception as e:
+        log("backend wording unknown (%s) - root treated as a folder" % e)
         return False
 
 
@@ -348,6 +515,34 @@ def _push_passes(pair, args):
     log("backend without modtimes - re-uploading files changed in the last"
         " %ds, then comparing by size" % age)
     return [catchup + ["--max-age", "%ds" % age], size_pass]
+
+
+# A move pair leaves files younger than this for the next run: a photo or
+# video still being written, a download in progress. rclone also refuses to
+# delete a file that changed during its upload, but a file that is only
+# half there when the run starts would be uploaded - and deleted - as such.
+MOVE_MIN_AGE = "1m"
+
+
+def _move_args(local_dir, remote_target, filters_path):
+    """The rclone run of an "upload and delete from device" pair.
+
+    --ignore-times: every file is uploaded, never taken as "already there".
+    Without it rclone move deletes a local file without uploading it when
+    the remote side holds one it considers equal - and on a backend without
+    modtimes or hashes (Seafile) that is any file of the same size, so a
+    local edit of the same length would be lost. Uploading always costs
+    traffic only for files still on the device, which after a successful
+    run are none. rclone deletes a file only after its upload was verified
+    (size, plus a checksum where the remote has one).
+
+    No --delete-empty-src-dirs: folders such as DCIM/Camera must stay,
+    apps expect them.
+    """
+    return ["move", local_dir, remote_target,
+            "-v", "--stats", "0", "--stats-log-level", "NOTICE",
+            "--filter-from", filters_path,
+            "--ignore-times", "--min-age", MOVE_MIN_AGE]
 
 
 def _pull_pass(args):
@@ -553,31 +748,68 @@ def _record_report(report, source, done):
     return added
 
 
+class _ConnectionLost(Exception):
+    """rclone was stopped because the network went away mid-run."""
+
+
+def _stop_rclone(proc):
+    """Ask rclone to stop (SIGINT, see STOP_GRACE), kill it if it does not."""
+    proc.send_signal(signal.SIGINT)
+    try:
+        proc.wait(timeout=STOP_GRACE)
+    except subprocess.TimeoutExpired:
+        log("rclone pid %d did not stop - killing it" % proc.pid)
+        proc.kill()
+        proc.wait()
+
+
 def _run_rclone(cmd, log_file, env, timeout):
     """Run one rclone pass and return its exit code.
 
     Like subprocess.run(timeout=...), but a run that overstays is first asked
     to stop (SIGINT, see STOP_GRACE) and only killed when it does not.
     Raises subprocess.TimeoutExpired either way.
+
+    Watches the network meanwhile (NET_POLL): without it a run that loses
+    the connection - flight mode in the middle of a big file - waits out
+    rclone's own retries and timeouts, which takes minutes. Raises
+    _ConnectionLost after stopping rclone the same graceful way.
     """
+    rule = settings_manager.get("network_rule")
+    deadline = time.time() + timeout
+    lost_checks = 0
     proc = subprocess.Popen(cmd, stdout=log_file, stderr=subprocess.STDOUT,
                             env=env)
     try:
-        return proc.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        log("rclone pid %d over time - asking it to stop" % proc.pid)
-        proc.send_signal(signal.SIGINT)
-        try:
-            proc.wait(timeout=STOP_GRACE)
-        except subprocess.TimeoutExpired:
-            log("rclone pid %d did not stop - killing it" % proc.pid)
-            proc.kill()
-            proc.wait()
+        while True:
+            left = deadline - time.time()
+            if left <= 0:
+                log("rclone pid %d over time - asking it to stop" % proc.pid)
+                _stop_rclone(proc)
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            try:
+                return proc.wait(timeout=min(NET_POLL, left))
+            except subprocess.TimeoutExpired:
+                pass
+            try:
+                allowed, reason = network.allowed_by_rule(rule)
+            except Exception as e:
+                # Unknown is not lost: rclone reports real errors itself.
+                allowed, reason = True, str(e)
+            lost_checks = 0 if allowed else lost_checks + 1
+            if lost_checks >= NET_LOST_CHECKS:
+                log("rclone pid %d: %s - stopping the run" % (proc.pid, reason))
+                log_file.write("\n# ferry: run stopped - %s\n" % reason)
+                log_file.flush()
+                _stop_rclone(proc)
+                raise _ConnectionLost(reason)
+    except (subprocess.TimeoutExpired, _ConnectionLost):
         raise
     except BaseException:
         # The caller is going away: do not leave an orphaned rclone behind.
-        proc.kill()
-        proc.wait()
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
         raise
 
 
@@ -764,7 +996,15 @@ def run_pair(pair_id, force=False, check_network=True):
         pair = sync_pairs.get_pair(pair_id)
     try:
         with _exclusive_run():
-            return _run_pair_locked(pair, force)
+            try:
+                return _run_pair_locked(pair, force)
+            except Exception as e:
+                # Without this the UI would show the pair as running until
+                # the page is reloaded.
+                log("pair %s: unexpected error: %s" % (pair_id, e))
+                _send("sync-status", {"pair": pair_id, "running": False,
+                                      "ok": False, "message": str(e)})
+                raise
     except _RunLockBusy:
         # A run is already in progress here or in the timer helper; the
         # pair keeps its previous state - no error, no notification.
@@ -778,11 +1018,29 @@ def _run_pair_locked(pair, force):
     pair_id = pair["id"]
     mode = sync_pairs.pair_mode(pair)
     two_way = (mode == sync_pairs.MODE_BISYNC)
-    _send("sync-status", {"pair": pair_id, "running": True, "message": "Syncing..."})
+    _set_run_state(running=pair_id, dequeue=pair_id)
+    _send("sync-status", {"pair": pair_id, "running": True,
+                          "name": sync_pairs.display_name(pair),
+                          "message": "Syncing..."})
     log("=== sync run start: %s %r (%s %s) %s %s %s force=%s ==="
         % (pair_id, sync_pairs.display_name(pair), mode, pair["type"],
            pair["local"],
            sync_pairs.mode_arrow(mode), pair["remote"], force))
+
+    # The remote root ("/") can be synced on backends whose root holds plain
+    # folders (Nextcloud, WebDAV, SFTP, ...). On Seafile the root is the list
+    # of libraries - not a folder rclone can sync into - so the editor does
+    # not offer it there; this catches a pair that got there anyway (an
+    # account switched to Seafile after the pair was made).
+    if not (pair["remote"] or "").strip("/") and _root_is_library_level():
+        log("pair %s targets the remote root of a library backend - not"
+            " running" % pair_id)
+        return _finish_run(pair_id,
+                           datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+                           False,
+                           "The root of this account holds libraries and"
+                           " cannot be synced - choose a library as the"
+                           " remote folder", {})
 
     # An encrypted library without its key cannot be synced: bisync would
     # spend its retries on errors and leave half a listing behind.
@@ -867,6 +1125,14 @@ def _run_pair_locked(pair, force):
                 "--filter-from", filters_path]
         passes = [_pull_pass(args)]
         once = (remote_target, local_dir)
+    elif mode == sync_pairs.MODE_MOVE:
+        # Never deletes on the remote side either (move only removes the
+        # source), so like the upload below it needs no bisync apparatus.
+        args = _move_args(local_dir, remote_target, filters_path)
+        passes = [args]
+        once = None
+        log("upload and delete from device - files are removed locally"
+            " after a verified upload")
     else:
         # One-way upload. copy (not sync) is deliberate: it never deletes on
         # the remote side, which is what a backup pair promises. That also
@@ -882,7 +1148,7 @@ def _run_pair_locked(pair, force):
                 "--filter-from", filters_path]
         passes = _push_passes(pair, args)
         once = (local_dir, remote_target)
-    if two_way or not pair.get("skip_transferred"):
+    if mode not in sync_pairs.SKIP_MODES or not pair.get("skip_transferred"):
         once = None
     else:
         # _transfer_once() builds its own rclone runs; the passes above are
@@ -949,6 +1215,16 @@ def _run_pair_locked(pair, force):
                     break
     except subprocess.TimeoutExpired:
         return _finish_run(pair_id, now, False, "Sync timed out", {})
+    except _ConnectionLost as e:
+        # bisync stopped gracefully (--resilient/--recover), nothing to
+        # repair. "unreachable" makes a full run skip the remaining pairs
+        # and keeps the notification to one per outage.
+        log("pair %s: connection lost - %s" % (pair_id, e))
+        return _finish_run(pair_id, now, False,
+                           "Connection lost (%s) - Ferry will continue at"
+                           " the next sync" % e,
+                           {"filters_hash": filters_hash,
+                            "unreachable": True})
     except _UnlistableNames as e:
         # Everything else was copied; only the named file(s) are missing.
         log("pair %s: %s" % (pair_id, e))
@@ -1038,6 +1314,10 @@ def _finish_run(pair_id, timestamp, ok, message, extra_fields):
             if previous.get("unreachable"):
                 log("pair %s still unreachable - already notified"
                     % pair_id)
+            elif _batch_outage is not None:
+                # Announced once at the end of the full run, together
+                # with the pairs it did not get to.
+                _batch_outage.append(name)
             else:
                 notify.send("Ferry: sync failed",
                             "%s: %s" % (name, message))
@@ -1046,6 +1326,7 @@ def _finish_run(pair_id, timestamp, ok, message, extra_fields):
                 % pair_id)
         else:
             notify.send("Ferry: sync failed", "%s: %s" % (name, message))
+    _set_run_state(running="")
     _send("sync-status", {"pair": pair_id, "running": False,
                           "ok": ok, "message": message})
     return pair if pair else {"ok": ok, "message": message}
@@ -1060,6 +1341,7 @@ def run_pair_async(pair_id, force=False):
 
 def run_all_now():
     """Synchronous full run, honoring the network rule. Used by the timer helper and the async UI wrapper."""
+    global _batch_outage
     allowed, reason = network.allowed_by_rule(settings_manager.get("network_rule"))
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     if not allowed:
@@ -1079,16 +1361,38 @@ def run_all_now():
         with _exclusive_run():
             pairs = sync_pairs.list_pairs()
             log("global sync run: %d pair(s)" % len(pairs))
-            for pair in pairs:
-                if pair.get("paused"):
-                    log("skipping paused pair %s" % pair["id"])
-                    results.append(pair_result(pair, {"paused": True}))
-                    continue
-                results.append(pair_result(
-                    pair, run_pair(pair["id"], check_network=False)))
-            sync_pairs.clear_last_skip()
+            # Every pair that will run is marked as waiting up front, so the
+            # list shows the whole run - not only the one pair that happens
+            # to be running, which for small changes is over too quickly to
+            # be seen at all.
+            queued = [p["id"] for p in pairs if not p.get("paused")]
+            _set_run_state(queued=queued)
+            _send("sync-queued", {"pairs": queued})
+            _batch_outage = []
+            try:
+                stop_reason, not_synced = _run_pairs(pairs, results)
+            finally:
+                outage, _batch_outage = _batch_outage, None
             timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
             sync_pairs.set_last_global_run(timestamp)
+            if stop_reason and not_synced:
+                # Banner in the app: "Last sync skipped: ..."
+                sync_pairs.set_last_skip("%s - %d pair(s) not synced (%s)"
+                                         % (stop_reason, not_synced,
+                                            timestamp))
+                log("global sync run stopped: %s - %d pair(s) not synced"
+                    % (stop_reason, not_synced))
+            else:
+                sync_pairs.clear_last_skip()
+            if outage:
+                # Only pairs that were reachable before count here (see
+                # _finish_run), so an outage that lasts over several timer
+                # runs is announced once.
+                text = "%s: %s" % (", ".join(outage), stop_reason
+                                   or "Server not reachable")
+                if not_synced:
+                    text += " - %d more pair(s) not synced" % not_synced
+                notify.send("Ferry: sync stopped", text)
     except _RunLockBusy:
         # Same as the network skip: no error, no notification, try again at
         # the next timer tick.
@@ -1096,9 +1400,66 @@ def run_all_now():
                                     "skipped": True, "reason": BUSY_REASON})
         log("global sync run skipped: %s" % BUSY_REASON)
         return {"skipped": True, "reason": BUSY_REASON}
-    _send("sync-all-finished", {"timestamp": timestamp})
+    finished = {"timestamp": timestamp}
+    if stop_reason:
+        finished.update({"stopped": True, "reason": stop_reason})
+    _send("sync-all-finished", finished)
     log("global sync run finished")
     return {"skipped": False, "results": results}
+
+
+def _run_pairs(pairs, results):
+    """Run the pairs of a full run one after another.
+
+    The network is checked again before every pair after the first (the
+    first was checked by run_all_now): a connection that drops mid-run -
+    flight mode, Wi-Fi gone with the Wi-Fi only rule - ends the run instead
+    of letting every remaining pair wait for its own timeouts. The same
+    happens after a pair that could not reach the server: all pairs share
+    the one account, so the next ones would fail the same way.
+
+    Appends one result per pair to results; returns (stop_reason, number
+    of pairs not run because of it). stop_reason is "" for a full run.
+    """
+    rule = settings_manager.get("network_rule")
+    stop_reason = ""
+    not_synced = 0
+    first = True
+    for pair in pairs:
+        if pair.get("paused"):
+            log("skipping paused pair %s" % pair["id"])
+            results.append(pair_result(pair, {"paused": True}))
+            continue
+        if not stop_reason and not first:
+            allowed, reason = network.allowed_by_rule(rule)
+            if not allowed:
+                stop_reason = reason
+        first = False
+        if stop_reason:
+            not_synced += 1
+            results.append(pair_result(pair, {
+                "skipped": True, "message": "Not synced: %s" % stop_reason}))
+            _set_run_state(dequeue=pair["id"])
+            continue
+        try:
+            outcome = run_pair(pair["id"], check_network=False)
+        except Exception as e:
+            # One broken pair must not end the run for the others -
+            # nor leave them marked as waiting in the UI, which only
+            # clears its queue on sync-all-finished.
+            log("pair %s failed unexpectedly: %s" % (pair["id"], e))
+            outcome = {"ok": False, "message": str(e)}
+        results.append(pair_result(pair, outcome))
+        # A pair that never got to _run_pair_locked (skipped) is
+        # still in the queue.
+        _set_run_state(dequeue=pair["id"])
+        if isinstance(outcome, dict) and outcome.get("unreachable") \
+                and "last_ok" in outcome and not outcome.get("last_ok"):
+            # Tell a dropped connection from a server that is down - the
+            # banner then names what the user can do something about.
+            allowed, reason = network.allowed_by_rule(rule)
+            stop_reason = reason if not allowed else "server not reachable"
+    return stop_reason, not_synced
 
 
 def pair_result(pair, outcome):

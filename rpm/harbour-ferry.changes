@@ -8,6 +8,25 @@
 # * date Author's Name <author's email> version-release
 # - Summary of changes
 
+* Fri Dec 11 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-1
+- ADDED: new sync mode "Upload and delete from device"
+- ADDED: hang diagnosis - "kill -USR1 <pid>" writes the stack of every Python thread to logs/stack-dump.log (see README)
+- FIX: connection lost during a sync (e.g. flight mode)
+- ADDED: start page setting - choose on which main tab the app starts
+- ADDED: background sync every 10 minutes and every 24 hours at midnight
+- ADDED: sync the remote root folder (all backends except Seafile, whose root holds the libraries) - with a hint that this may sync a large number of files
+- FIX: files in the remote root are shown in the remote tab (Nextcloud, WebDAV, ...); uploads into the root are possible
+- ADDED: sync status per pair - waiting pairs are marked, the running pair shows a spinner
+- FIX: a pair still transferring (e.g. a large file) no longer shows the green check mark of its previous run
+- FIX: runs of the background timer are now shown in the app
+- ADDED: landscape mode - all pages can be rotated
+- ADDED: Filen backend support (email, password and API key from the Filen CLI - works with 2FA)
+- FIX: an account whose stored configuration can no longer be decrypted can be set up again
+- FIX: two-way pairs kept after replacing an unreadable configuration resync on their next run instead of failing once
+- FIX: logs/stack-dump.log is kept when an account is removed or switched
+- FIX: the cover notices a background sync that starts while it is visible
+- FIX: an unreadable account configuration is only replaced when Sailfish Secrets answers
+
 * Mon Nov 2 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.6-1
 - CHANGED: sync pairs in the local syncs - sorted by name
 - ADDED: rename files and folders in the remote browser

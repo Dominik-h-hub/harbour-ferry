@@ -20,11 +20,13 @@ TIMER_UNIT = "harbour-ferry-sync.timer"
 # runs as soon as the device wakes (observed on the Fairphone 4).
 INTERVALS = {
     "5min": "*:0/5",
+    "10min": "*:0/10",
     "15min": "*:0/15",
     "30min": "*:0/30",
     "1h": "*-*-* *:00:00",
     "6h": "*-*-* 0/6:00:00",
     "12h": "*-*-* 0,12:00:00",
+    "24h": "*-*-* 00:00:00",
 }
 
 

@@ -15,6 +15,7 @@ import io.thp.pyotherside 1.5
 
 Dialog {
     id: page
+    allowedOrientations: Orientation.All
 
     property var backends: []
     property var fields: []
@@ -25,6 +26,10 @@ Dialog {
     // An account is stored, but for a different backend than the selected one:
     // saving will replace it and wipe the sync pairs.
     property bool switchesBackend: false
+    // An rclone.conf exists but cannot be read (usually its password is no
+    // longer available). Saving creates the account anew; removing it has to
+    // stay possible, because that is the way out when saving refuses.
+    property bool configUnreadable: false
 
     // What the stored account points at, kept to notice an edit of it.
     property string storedUrl: ""
@@ -54,9 +59,37 @@ Dialog {
                 ? page.backends[backendCombo.currentIndex].terms : ({})
     }
 
-    canAccept: page.valuesRev >= 0
-               && !!formValues["url"] && !!formValues["user"]
-               && (accountExists || !!formValues["pass"])
+    canAccept: page.valuesRev >= 0 && page.requiredFilled()
+
+    // Whether a field has to be filled before the form can be saved. A
+    // backend says so per field ("required": true always, "new" only for a
+    // new account - an empty secret on an existing one keeps the stored
+    // value). Without that key the old rule applies: url and user always,
+    // the password for a new account. Filen needs the explicit form, it has
+    // no url field at all.
+    function fieldRequired(field) {
+        if (field.required !== undefined) {
+            return field.required === true
+                   || (field.required === "new" && !page.accountExists);
+        }
+        if (field.key === "url" || field.key === "user") {
+            return true;
+        }
+        return field.key === "pass" && !page.accountExists;
+    }
+
+    function requiredFilled() {
+        if (page.fields.length === 0) {
+            return false;
+        }
+        for (var i = 0; i < page.fields.length; i++) {
+            var f = page.fields[i];
+            if (page.fieldRequired(f) && !page.formValues[f.key]) {
+                return false;
+            }
+        }
+        return true;
+    }
 
     // Replace (not push): the dialog leaves the stack, so 'back' on the
     // result page lands on the settings/main page again.
@@ -83,7 +116,7 @@ Dialog {
         PullDownMenu {
             MenuItem {
                 text: qsTr("Remove account")
-                visible: page.accountExists
+                visible: page.accountExists || page.configUnreadable
                 onClicked: remorse.execute(qsTr("Removing account and all sync pairs"), function() {
                     python.removeAccount();
                 })
@@ -141,6 +174,16 @@ Dialog {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
                 text: qsTr("With 2FA the server issued a login token; the password itself is not stored. Enter it again only to re-authenticate.")
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: page.configUnreadable
+                wrapMode: Text.WordWrap
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.errorColor
+                text: qsTr("The stored account cannot be read. Enter the account again to set it up anew - the old configuration is kept as a backup file. The sync pairs stay.")
             }
 
             Label {
@@ -213,12 +256,28 @@ Dialog {
 
     Component {
         id: passwordComponent
-        PasswordField {
+        Column {
             width: column.width
-            label: backendFields.label(field)
-            placeholderText: backendFields.placeholder(field)
-            text: page.formValues[field.key] || ""
-            onTextChanged: page.setValue(field.key, text)
+
+            PasswordField {
+                width: parent.width
+                label: backendFields.label(field)
+                placeholderText: backendFields.placeholder(field)
+                text: page.formValues[field.key] || ""
+                onTextChanged: page.setValue(field.key, text)
+            }
+
+            // Same as below the text fields: Filen's API key needs a word on
+            // where it comes from. Nothing is drawn without a description.
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                visible: !!backendFields.description(field)
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeExtraSmall
+                color: Theme.secondaryHighlightColor
+                text: backendFields.description(field)
+            }
         }
     }
 
@@ -240,6 +299,7 @@ Dialog {
         function loadFields(backendId) {
             call('backend_manager.get_fields', [backendId], function(fieldDefs) {
                 call('config_manager.get_account_summary', [], function(summary) {
+                    page.configUnreadable = !!(summary && summary.error);
                     var values = {};
                     for (var i = 0; i < fieldDefs.length; i++) {
                         var f = fieldDefs[i];

@@ -12,6 +12,7 @@ import io.thp.pyotherside 1.5
 
 Dialog {
     id: page
+    allowedOrientations: Orientation.All
 
     property string accountUser: ""
     property string accountUrl: ""
@@ -99,11 +100,13 @@ Dialog {
                 menu: ContextMenu {
                     MenuItem { text: qsTr("Manual only") }
                     MenuItem { text: qsTr("Every 5 minutes") }
+                    MenuItem { text: qsTr("Every 10 minutes") }
                     MenuItem { text: qsTr("Every 15 minutes") }
                     MenuItem { text: qsTr("Every 30 minutes") }
                     MenuItem { text: qsTr("Every hour") }
                     MenuItem { text: qsTr("Every 6 hours") }
                     MenuItem { text: qsTr("Every 12 hours") }
+                    MenuItem { text: qsTr("Every 24 hours (at 00:00)") }
                 }
             }
 
@@ -147,6 +150,18 @@ Dialog {
                 font.family: "monospace"
                 font.pixelSize: Theme.fontSizeSmall
                 placeholderText: qsTr("e.g. *.tmp")
+            }
+
+            SectionHeader { text: qsTr("Display") }
+
+            ComboBox {
+                id: startTabCombo
+                label: qsTr("Start page")
+                description: qsTr("Tab shown when the app starts")
+                menu: ContextMenu {
+                    MenuItem { text: qsTr("Local syncs") }
+                    MenuItem { text: qsTr("Remote") }
+                }
             }
 
             SectionHeader { text: qsTr("Support") }
@@ -289,7 +304,7 @@ Dialog {
     Python {
         id: python
 
-        property var intervalKeys: ["manual", "5min", "15min", "30min", "1h", "6h", "12h"]
+        property var intervalKeys: ["manual", "5min", "10min", "15min", "30min", "1h", "6h", "12h", "24h"]
 
         function refreshSummary() {
             if (!page.modulesReady) {
@@ -324,6 +339,7 @@ Dialog {
                 intervalCombo.currentIndex =
                     Math.max(0, intervalKeys.indexOf(settings.interval));
                 networkCombo.currentIndex = settings.network_rule === "any" ? 1 : 0;
+                startTabCombo.currentIndex = settings.start_tab === "remote" ? 1 : 0;
                 maxDeleteSlider.value = settings.max_delete;
                 excludesArea.text = settings.excludes.join("\n");
                 page.settingsLoaded = true;
@@ -336,6 +352,7 @@ Dialog {
             call('settings_manager.apply_all_background', [{
                 interval: intervalKeys[intervalCombo.currentIndex],
                 network_rule: networkCombo.currentIndex === 1 ? "any" : "wifi",
+                start_tab: startTabCombo.currentIndex === 1 ? "remote" : "local",
                 max_delete: Math.round(maxDeleteSlider.value),
                 excludes_text: excludesArea.text
             }], function() {});
