@@ -30,7 +30,7 @@ Ferry Sync is a native file sync and cloud browser app for Sailfish OS: connect 
 - **Download only (one-way)** (`rclone copy`) per sync pair — pulls a remote folder onto the device and never deletes anything locally
 - **Upload and delete from device** (`rclone move`) per sync pair
 - **Do not transfer again** (option for one-way pairs) — files already transferred are remembered and not transferred again
-- **Currently implemented backends**: **Seafile**, **Nextcloud**, **WebDAV**, **pCloud**, **Filen**, **SFTP** and **FTP/FTPS**
+- **Currently implemented backends**: **Seafile**, **Nextcloud**, **WebDAV**, **pCloud**, **Filen**, **Proton Drive** (beta), **SFTP** and **FTP/FTPS**
 - **Remote browser**: navigate your libraries/folders, create folders, upload, download, rename and delete
 - **Open files directly on the device**: built-in text viewer, text editor and image viewer
 - **file browser for uploads and sync pairs** — every folder below home, the SD card and the file system root; hidden files on demand, all file types, multi-select
@@ -99,6 +99,28 @@ so accounts with two-factor authentication work the same way as accounts
 without. After changing the Filen password, export a new key and enter it in
 the account form. Filen keeps modification times, so a conflict in a two-way
 pair is resolved in favour of the newer file.
+
+### Backend: Proton Drive (beta)
+
+[Proton Drive](https://proton.me/drive) is end-to-end encrypted, so Ferry uses
+rclone's native [`protondrive` backend](https://rclone.org/protondrive/).
+rclone calls it beta and Proton does not officially support it: keep a second
+copy of important files.
+
+- **Before the first login**, open Proton Drive once in a browser. This
+  creates the encryption keys that rclone needs.
+- **Two-factor authentication**: enter either a one-time code or the 2FA
+  secret key. A code is good for one login only, so syncing stops when Proton
+  ends the session. With the secret key Ferry logs in again by itself. The
+  key is stored in the encrypted configuration, but whoever gets hold of it
+  together with the password has both factors.
+- **Mailbox password**: only for accounts in two-password mode.
+- **"CAPTCHA" error**: Proton's bot protection blocked the login. Log in with
+  a browser on the same network and try again later.
+- **"Folder not found"**: rclone cannot open folders that were created or
+  renamed with the newer Proton desktop apps (3.x), although they show up in
+  the listing ([rclone #9622](https://github.com/rclone/rclone/issues/9622)).
+  Create the folder for a sync pair in Ferry instead.
 
 ## Supported Backends
 

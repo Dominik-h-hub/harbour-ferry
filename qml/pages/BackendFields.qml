@@ -52,6 +52,14 @@ QtObject {
         case "filen_api_key":
             //: Account form, Filen. The key that authenticates Ferry with the Filen service.
             return qsTr("API key");
+        case "proton_email":
+            return qsTr("Proton email address");
+        case "proton_otp_secret":
+            //: Account form, Proton Drive. The key behind the one-time codes, entered instead of a single code.
+            return qsTr("2FA secret key (instead of the code)");
+        case "proton_mailbox_password":
+            //: Account form, Proton Drive. "Mailbox password" is Proton's own term for the second password of an account in two-password mode.
+            return qsTr("Mailbox password");
         case "password":
             return qsTr("Password");
         case "password_app":
@@ -60,7 +68,8 @@ QtObject {
         case "use_2fa":
             return qsTr("Two-factor authentication (2FA)");
         case "otp":
-            //: Account form, Seafile. OTP: the one-time code from an authenticator app.
+        case "proton_otp":
+            //: Account form, Seafile and Proton Drive. OTP: the one-time code from an authenticator app.
             return qsTr("One-time code (OTP)");
         case "insecure_tls":
             return qsTr("Accept self-signed certificates");
@@ -85,6 +94,15 @@ QtObject {
         case "filen_api_key":
             //: Account form, Filen. "filen export-api-key" is a command and has to stay exactly as it is.
             return qsTr("Required. Create it with the Filen CLI: log in there and run \"filen export-api-key\". With the key Ferry does not log in itself, so it works with two-factor authentication as well. After changing the Filen password, export a new key.");
+        case "proton_otp":
+            //: Account form, Proton Drive, below the field for the one-time code.
+            return qsTr("Only with two-factor authentication. The code is good for one login: when Proton ends the session, syncing stops until you enter a new one here.");
+        case "proton_otp_secret":
+            //: Account form, Proton Drive, below the field for the 2FA secret key.
+            return qsTr("Recommended for background sync: Ferry can then log in again by itself. It is the key Proton shows next to the QR code when you set up two-factor authentication, not one of the 6-digit codes. Stored encrypted on this device.");
+        case "proton_mailbox_password":
+            //: Account form, Proton Drive. "Two-password mode" is Proton's own term.
+            return qsTr("Only for accounts in two-password mode. Leave it empty otherwise.");
         case "insecure_tls":
             //: Account form, warning below the certificate switch. Shown for every backend that speaks TLS.
             return qsTr("Only for a server whose certificate no public authority signed. Ferry then accepts any certificate. Use it only on a server you know.");

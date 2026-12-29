@@ -136,6 +136,7 @@ DISTFILES += qml/harbour-ferry.qml \
     qml/utilities/backends/pcloud.py \
     qml/utilities/backends/webdav.py \
     qml/utilities/backends/filen.py \
+    qml/utilities/backends/protondrive.py \
     helper/sync_helper.py \
     systemd/harbour-ferry-sync.service \
     systemd/harbour-ferry-sync.timer \

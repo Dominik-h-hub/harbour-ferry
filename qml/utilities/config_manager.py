@@ -35,9 +35,11 @@ _MAX_STATE_STEPS = 12
 
 # rclone options that hold a secret and go through --obscure. Most backends
 # call the password "pass"; rclone's filen backend calls it "password" and
-# has an "api_key" next to it. A secret written without --obscure would be
-# stored as given - and rclone, which reveals it on use, could not read it.
-_SECRET_OPTIONS = ("pass", "password", "api_key")
+# has an "api_key" next to it, protondrive a mailbox password and a 2FA
+# secret. A secret written without --obscure would be stored as given - and
+# rclone, which reveals it on use, could not read it.
+_SECRET_OPTIONS = ("pass", "password", "api_key", "mailbox_password",
+                   "otp_secret_key")
 
 # The rclone options a stored login password may sit under (see above).
 _PASSWORD_OPTIONS = ("pass", "password")
@@ -609,6 +611,12 @@ def _friendly_error(output, fallback=None):
     if "knownhosts:" in lowered:
         return ("The server's SSH host key is not trusted yet - please open"
                 " the account settings and save the account again.")
+    if "captcha" in lowered or "human verification" in lowered:
+        # Proton's bot protection: the credentials were not even checked, so
+        # "check your password" would send the user the wrong way.
+        return ("The service asks for a CAPTCHA, which Ferry cannot show."
+                " Log in once with a browser on the same network, wait a"
+                " while and try again.")
     if "no such host" in lowered or "name or service not known" in lowered:
         return "Server not found - please check the server URL."
     if "connection refused" in lowered:
