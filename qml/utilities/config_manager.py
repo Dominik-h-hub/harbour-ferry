@@ -141,6 +141,14 @@ def _rclone_env():
         # only reads its own option.
         env["RCLONE_NO_CHECK_CERTIFICATE"] = "true"
         env["RCLONE_FTP_NO_CHECK_CERTIFICATE"] = "true"
+    # FTPS uploads stay on TLS 1.2. With TLS 1.3 the server sends session
+    # tickets on the data connection, which an upload never reads; closing it
+    # with unread data resets the connection, and a server that is still
+    # busy reading answers "426 Data connection: ..." after the file was sent
+    # completely (seen with Synology's FTP server). Set here rather than in
+    # backends/ftp.py so that existing accounts get it too. No effect on
+    # plain FTP or any other backend.
+    env["RCLONE_FTP_DISABLE_TLS13"] = "true"
     return env
 
 
