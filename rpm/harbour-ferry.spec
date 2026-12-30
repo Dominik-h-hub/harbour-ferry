@@ -7,8 +7,8 @@ Name:       harbour-ferry
 %{!?qtc_make:%define qtc_make make}
 %{?qtc_builddir:%define _builddir %qtc_builddir}
 Summary:    File sync and cloud browser app
-Version:    0.7
-Release:    3
+Version:    0.8
+Release:    1
 Group:      Qt/Qt
 License:    Apache-2.0
 URL:        https://github.com/Dominik-h-hub/harbour-ferry
