@@ -207,7 +207,7 @@ not Ferry; started normally, the app is not affected.
 - Qt 5.6.3 (Sailfish OS Silica UI) + Python 3 backend via PyOtherSide — no C++,
   no Java
 - **rclone** as the one and only transfer and sync engine, bundled in the RPM
-  (aarch64, armv7hl, i486); currently v1.74.3, see
+  (aarch64, armv7hl, i486); currently v1.76.1, see
   [rclone-binaries/](rclone-binaries/README.md) for how to update it
 - Background sync as a short-lived systemd user timer — no permanent daemon, no
   battery drain

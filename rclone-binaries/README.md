@@ -14,5 +14,5 @@ file from each and replace the files above (keep the names). Verify with
 `file rclone-*`: aarch64 = ELF 64-bit ARM, armv7hl = ELF 32-bit ARM,
 i486 = ELF 32-bit Intel 80386.
 
-Current version: rclone v1.74.3. rclone is MIT-licensed; the license
+Current version: rclone v1.76.1. rclone is MIT-licensed; the license
 notice ships with the package.

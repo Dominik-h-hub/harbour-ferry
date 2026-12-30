@@ -10,6 +10,7 @@
 
 * Tue Dec 29 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-3
 - ADDED: Proton Drive backend support (beta)
+- CHANGED: bundled rclone updated from v1.74.3 to v1.76.1
 - FIX: FTPS uploads failing with "426 Data connection: No such file or directory"- FTPS now uses TLS 1.2
 
 * Mon Dec 21 2026 Dominik Heidinger <dominikh@atomicmail.io> 0.7-2

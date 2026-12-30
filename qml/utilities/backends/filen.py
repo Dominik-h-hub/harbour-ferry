@@ -6,7 +6,7 @@
 # Filen is end-to-end encrypted and offers neither WebDAV nor FTP, so none of
 # the other backends can reach it - rclone's own backend is the only way in.
 #
-# Login, as the bundled rclone (v1.74.3) does it: email, password AND an API
+# Login, as the bundled rclone (v1.76.1) does it: email, password AND an API
 # key. All three are required. That version has no login of its own - it
 # calls the Filen SDK with the API key only (sdk.NewWithAPIKey), there is no
 # config state machine and no question for a two-factor code. The password
@@ -16,7 +16,7 @@
 # This also settles two-factor authentication: with the API key, no login
 # takes place at all, so an account with 2FA works exactly like one without.
 #
-# Newer rclone versions (master, after v1.74.3) make the key optional: they
+# Newer rclone versions (after v1.76.1) make the key optional: they
 # log in with email and password, ask a "config_2fa" question in the config
 # state machine and store the key themselves. That question is only asked
 # when no key is given, and Ferry always gives one - so nothing here changes
@@ -79,7 +79,7 @@ BACKEND = {
     ],
 }
 
-# rclone v1.74.3 asks no questions for this backend. A newer one asks
+# rclone v1.76.1 asks no questions for this backend. A newer one asks
 # "config_2fa" only when no API key is given (see the header).
 AUTH_ANSWERS = {}
 
